@@ -22,7 +22,7 @@ input,select,textarea{width:100%;padding:11px;margin-bottom:10px;border:1px soli
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
 .mlbl{background:#e3f2fd;border:1px dashed #0a3d62;color:#0a3d62;padding:9px;text-align:center;border-radius:7px;font-size:0.82rem;font-weight:bold;display:block;cursor:pointer}
 .itm{background:#f8fafc;padding:12px;border-left:4px solid #1e8449;margin-top:10px;border-radius:6px;border:1px solid #ddd}
-img.prev, video.prev{max-width:100%;max-height:200px;margin-top:8px;border-radius:6px;display:block}
+img.prev,video.prev{max-width:100%;max-height:200px;margin-top:8px;border-radius:6px;display:block}
 .doc-box{background:#eef7f2;padding:10px;border-radius:8px;border:1px solid #1e8449;margin-top:10px}
 </style>
 </head>
@@ -30,17 +30,14 @@ img.prev, video.prev{max-width:100%;max-height:200px;margin-top:8px;border-radiu
 
 <div class="hd"><h3>ካማሺ ዞን ትምህርት፣ አቅም ግንባታና ሲቪል ሰርቪስ መምሪያ</h3></div>
 
-<!-- የመግቢያ (Login) ሳጥን -->
 <div id="lBox" class="bx">
 <h3 style="text-align:center;color:#0a3d62;margin-bottom:12px">🔐 የዞንና የወረዳዎች መግቢያ</h3>
-<input type="text" id="u" placeholder="የተጠቃሚ ስም (admin)">
-<input type="password" id="p" placeholder="የይለፍ ቃል (1234)">
+<input type="text" id="u" value="admin" placeholder="የተጠቃሚ ስም">
+<input type="password" id="p" value="1234" placeholder="የይለፍ ቃል">
 <button type="button" class="btn" onclick="go()">ግባ (Login)</button>
 <button type="button" class="btn gold" onclick="openD()">⚡ በዋና አስተዳዳሪ በፍጥነት ግባ</button>
-<a href="index.html" style="display:block;text-align:center;margin-top:8px;color:#0a3d62;text-decoration:none;font-weight:bold">← ወደ ዋናው ገጽ ተመለስ</a>
 </div>
 
-<!-- ዋናው ዳሽቦርድ (Dashboard) -->
 <div id="dash">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;background:#fff;padding:10px 15px;border-radius:8px">
 <strong>👋 እንኳን ደህና መጡ (Admin)</strong>
@@ -53,7 +50,6 @@ img.prev, video.prev{max-width:100%;max-height:200px;margin-top:8px;border-radiu
 <button type="button" class="tb" onclick="tab('s3',this)">🔗 ሸር ማድረጊያ</button>
 </div>
 
-<!-- 1. የዘርፎች ቅጽ -->
 <div id="s1" class="card">
 <h4 style="color:#0a3d62;margin-bottom:10px">🏢 የዘርፎች መጻጻፊያና ፋይል መላኪያ</h4>
 <select id="sec">
@@ -80,7 +76,6 @@ img.prev, video.prev{max-width:100%;max-height:200px;margin-top:8px;border-radiu
 <div id="dOut"></div>
 </div>
 
-<!-- 2. የተማሪዎች ቅጽ -->
 <div id="s2" class="card" style="display:none">
 <h4 style="color:#0a3d62;margin-bottom:10px">🎓 የተማሪዎች መመዝገቢያ (Excel & Word)</h4>
 <select id="st">
@@ -100,127 +95,65 @@ img.prev, video.prev{max-width:100%;max-height:200px;margin-top:8px;border-radiu
 <div id="sOut"></div>
 </div>
 
-<!-- 3. ሸር ማድረጊያ -->
 <div id="s3" class="card" style="display:none">
 <h4 style="color:#0a3d62;margin-bottom:10px">🔗 ፖርታሉን ለወረዳዎችና ለባለሙያዎች ማጋሪያ</h4>
-<p style="font-size:0.9rem;margin-bottom:10px">የድረ-ገጹን ሊንክ ኮፒ በማድረግ በቴሌግራም ወይም በዋትስአፕ ይላኩ፦</p>
 <input type="text" id="linkBox" readonly style="background:#f8fafc;color:#0a3d62;font-weight:bold">
 <button type="button" class="btn" onclick="copyLink()">📋 ሊንኩን ኮፒ አድርግ (Copy Link)</button>
 </div>
 </div>
 
 <script>
-let curFile = null, curType = '', curSFile = '';
-
-// 1. የመግቢያ (Login) ተግባር
-function go() {
-    let u = document.getElementById('u').value.trim();
-    let p = document.getElementById('p').value.trim();
-    if (u === 'admin' && p === '1234') {
-        openD();
-    } else {
-        alert('የተሳሳተ የተጠቃሚ ስም ወይም የይለፍ ቃል! (admin / 1234 ይጠቀሙ)');
-    }
+var cF=null,cT='',cSF='';
+function go(){
+  var u=document.getElementById('u').value.trim();
+  var p=document.getElementById('p').value.trim();
+  if(u==='admin'&&p==='1234'){openD();}else{alert('ስህተት! የተጠቃሚ ስም admin እና የይለፍ ቃል 1234 ይጠቀሙ።');}
 }
-
-// ዳሽቦርዱን መክፈት
-function openD() {
-    document.getElementById('lBox').style.display = 'none';
-    document.getElementById('dash').style.display = 'block';
-    document.getElementById('linkBox').value = window.location.href;
-    loadSaved();
+function openD(){
+  document.getElementById('lBox').style.display='none';
+  document.getElementById('dash').style.display='block';
+  document.getElementById('linkBox').value=window.location.href;
+  if(localStorage.getItem('k_d'))document.getElementById('dOut').innerHTML=localStorage.getItem('k_d');
+  if(localStorage.getItem('k_s'))document.getElementById('sOut').innerHTML=localStorage.getItem('k_s');
 }
-
-// በታቦች (Tabs) መካከል መቀያየር
-function tab(id, el) {
-    document.getElementById('s1').style.display = 'none';
-    document.getElementById('s2').style.display = 'none';
-    document.getElementById('s3').style.display = 'none';
-    document.getElementById(id).style.display = 'block';
-    document.querySelectorAll('.tb').forEach(b => b.classList.remove('act'));
-    el.classList.add('act');
+function tab(id,el){
+  ['s1','s2','s3'].forEach(function(x){document.getElementById(x).style.display='none';});
+  document.getElementById(id).style.display='block';
+  document.querySelectorAll('.tb').forEach(function(b){b.classList.remove('act');});
+  el.classList.add('act');
 }
-
-// የዘርፎች ፋይል መምረጫ
-function addF(inp, type) {
-    if (inp.files && inp.files[0]) {
-        curFile = inp.files[0];
-        curType = type;
-        document.getElementById('fInfo').innerText = '✅ የተመረጠ ፋይል: ' + curFile.name;
-    }
+function addF(inp,t){
+  if(inp.files&&inp.files[0]){cF=inp.files[0];cT=t;document.getElementById('fInfo').innerText='✅ ተመርጧል: '+cF.name;}
 }
-
-// የዘርፎች መረጃ መመዝገቢያ
-function svD() {
-    let sec = document.getElementById('sec').value;
-    let dt = document.getElementById('dt').value.trim();
-    let db = document.getElementById('db').value.trim();
-    if (!dt && !db && !curFile) {
-        alert('እባክዎ ርዕስ፣ መልዕክት ወይም ፋይል ያስገቡ!');
-        return;
-    }
-    let mediaHtml = '';
-    if (curFile) {
-        let url = URL.createObjectURL(curFile);
-        if (curType === 'img') mediaHtml = `<img src="${url}" class="prev">`;
-        else if (curType === 'vid') mediaHtml = `<video src="${url}" controls class="prev"></video>`;
-        else mediaHtml = `<div class="doc-box">📁 ፋይል: <strong>${curFile.name}</strong></div>`;
-    }
-    let html = `<div class="itm">
-        <small style="color:#0a3d62;font-weight:bold">${sec} • ${new Date().toLocaleDateString('am-ET')}</small>
-        <h4 style="margin:4px 0">${dt || 'ያለ ርዕስ'}</h4>
-        <p style="font-size:0.9rem">${db}</p>
-        ${mediaHtml}
-    </div>`;
-    let out = document.getElementById('dOut');
-    out.innerHTML = html + out.innerHTML;
-    localStorage.setItem('kamashi_dOut', out.innerHTML);
-    
-    // ቅጹን ማጽዳት
-    document.getElementById('dt').value = '';
-    document.getElementById('db').value = '';
-    document.getElementById('fInfo').innerText = '';
-    curFile = null;
+function svD(){
+  var sec=document.getElementById('sec').value,dt=document.getElementById('dt').value.trim(),db=document.getElementById('db').value.trim();
+  if(!dt&&!db&&!cF){alert('እባክዎ ርዕስ፣ መልዕክት ወይም ፋይል ያስገቡ!');return;}
+  var m='';
+  if(cF){
+    var url=URL.createObjectURL(cF);
+    if(cT==='img')m='<img src="'+url+'" class="prev">';
+    else if(cT==='vid')m='<video src="'+url+'" controls class="prev"></video>';
+    else m='<div class="doc-box">📁 ፋይል: <strong>'+cF.name+'</strong></div>';
+  }
+  var h='<div class="itm"><small style="color:#0a3d62;font-weight:bold">'+sec+'</small><h4>'+(dt||'ያለ ርዕስ')+'</h4><p>'+db+'</p>'+m+'</div>';
+  var out=document.getElementById('dOut');out.innerHTML=h+out.innerHTML;
+  localStorage.setItem('k_d',out.innerHTML);
+  document.getElementById('dt').value='';document.getElementById('db').value='';document.getElementById('fInfo').innerText='';cF=null;
 }
-
-// የተማሪዎች ፋይል መምረጫ
-function addSF(inp, type) {
-    if (inp.files && inp.files[0]) {
-        curSFile = type + ': ' + inp.files[0].name;
-        document.getElementById('sfInfo').innerText = '✅ የተመረጠ: ' + curSFile;
-    }
+function addSF(inp,t){
+  if(inp.files&&inp.files[0]){cSF=t+': '+inp.files[0].name;document.getElementById('sfInfo').innerText='✅ ተመርጧል: '+cSF;}
 }
-
-// የተማሪዎች መረጃ መመዝገቢያ
-function svS() {
-    let st = document.getElementById('st').value;
-    let sn = document.getElementById('sn').value.trim();
-    let sg = document.getElementById('sg').value.trim();
-    let sno = document.getElementById('sno').value.trim();
-    if (!sn && !curSFile) {
-        alert('እባክዎ የተማሪውን ስም ወይም Excel/Word ፋይል ያስገቡ!');
-        return;
-    }
-    let html = `<div class="itm">
-        <small style="color:#1e8449;font-weight:bold">${st}</small>
-        <h4 style="margin:4px 0">${sn || 'በፋይል የተጫነ ዝርዝር'} ${sg ? '('+sg+')' : ''}</h4>
-        <p style="font-size:0.9rem">${sno}</p>
-        ${curSFile ? `<div class="doc-box">📊 ${curSFile}</div>` : ''}
-    </div>`;
-    let out = document.getElementById('sOut');
-    out.innerHTML = html + out.innerHTML;
-    localStorage.setItem('kamashi_sOut', out.innerHTML);
-
-    document.getElementById('sn').value = '';
-    document.getElementById('sg').value = '';
-    document.getElementById('sno').value = '';
-    document.getElementById('sfInfo').innerText = '';
-    curSFile = '';
+function svS(){
+  var st=document.getElementById('st').value,sn=document.getElementById('sn').value.trim(),sg=document.getElementById('sg').value.trim(),sno=document.getElementById('sno').value.trim();
+  if(!sn&&!cSF){alert('እባክዎ የተማሪውን ስም ወይም ፋይል ያስገቡ!');return;}
+  var h='<div class="itm"><small style="color:#1e8449;font-weight:bold">'+st+'</small><h4>'+(sn||'በፋይል የተጫነ')+' '+(sg?'('+sg+')':'')+'</h4><p>'+sno+'</p>'+(cSF?'<div class="doc-box">📊 '+cSF+'</div>':'')+'</div>';
+  var out=document.getElementById('sOut');out.innerHTML=h+out.innerHTML;
+  localStorage.setItem('k_s',out.innerHTML);
+  document.getElementById('sn').value='';document.getElementById('sg').value='';document.getElementById('sno').value='';document.getElementById('sfInfo').innerText='';cSF='';
 }
-
-// ቀደም ሲል የተመዘገቡትን መረጃዎች መጫን
-function loadSaved() {
-    if (localStorage.getItem('kamashi_dOut')) {
-        document.getElementById('dOut').innerHTML = localStorage.getItem('kamashi_dOut');
-    }
-    if (localStorage.getItem('kamashi_sOut')) {
+function copyLink(){
+  var b=document.getElementById('linkBox');b.select();navigator.clipboard.writeText(b.value);alert('✅ ሊንኩ ኮፒ ተደርጓል!');
+}
+</script>
+</body>
+</html>
