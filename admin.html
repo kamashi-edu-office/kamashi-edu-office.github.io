@@ -8,21 +8,21 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
 body{background:#f0f4f8;color:#222}
 .hd{background:#0a3d62;color:#fff;padding:14px;text-align:center}
-.bx{max-width:420px;margin:25px auto;background:#fff;padding:20px;border-radius:10px;width:92%}
+.bx{max-width:420px;margin:25px auto;background:#fff;padding:20px;border-radius:10px;width:92%;box-shadow:0 4px 10px rgba(0,0,0,0.08)}
 input,select,textarea{width:100%;padding:11px;margin-bottom:10px;border:1px solid #bbb;border-radius:7px;font-size:1rem}
-.btn{width:100%;padding:12px;background:#0a3d62;color:#fff;border:none;border-radius:7px;font-weight:bold;cursor:pointer;margin-bottom:8px}
+.btn{width:100%;padding:12px;background:#0a3d62;color:#fff;border:none;border-radius:7px;font-weight:bold;cursor:pointer;margin-bottom:8px;font-size:0.95rem}
 .gold{background:#f1c40f;color:#111}
 .grn{background:#1e8449}
 .red{background:#c0392b;width:auto;padding:6px 12px}
 #dash{display:none;max-width:800px;margin:12px auto;padding:0 10px}
-.card{background:#fff;padding:15px;border-radius:10px;margin-bottom:12px}
+.card{background:#fff;padding:15px;border-radius:10px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,0.05)}
 .tabs{display:flex;gap:6px;margin-bottom:12px}
 .tb{flex:1;padding:10px 4px;border:1px solid #0a3d62;background:#fff;color:#0a3d62;font-weight:bold;border-radius:7px;font-size:0.82rem;cursor:pointer}
 .tb.act{background:#0a3d62;color:#fff}
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
 .mlbl{background:#e3f2fd;border:1px dashed #0a3d62;color:#0a3d62;padding:9px;text-align:center;border-radius:7px;font-size:0.82rem;font-weight:bold;display:block;cursor:pointer}
 .itm{background:#f8fafc;padding:12px;border-left:4px solid #1e8449;margin-top:10px;border-radius:6px;border:1px solid #ddd}
-img.prev{max-width:100%;max-height:200px;margin-top:8px;border-radius:6px;display:block}
+img.prev, video.prev{max-width:100%;max-height:200px;margin-top:8px;border-radius:6px;display:block}
 .doc-box{background:#eef7f2;padding:10px;border-radius:8px;border:1px solid #1e8449;margin-top:10px}
 </style>
 </head>
@@ -30,17 +30,19 @@ img.prev{max-width:100%;max-height:200px;margin-top:8px;border-radius:6px;displa
 
 <div class="hd"><h3>ካማሺ ዞን ትምህርት፣ አቅም ግንባታና ሲቪል ሰርቪስ መምሪያ</h3></div>
 
+<!-- የመግቢያ (Login) ሳጥን -->
 <div id="lBox" class="bx">
-<h3 style="text-align:center;color:#0a3d62;margin-bottom:12px">🔐 የመስሪያ ቤቶች መግቢያ</h3>
+<h3 style="text-align:center;color:#0a3d62;margin-bottom:12px">🔐 የዞንና የወረዳዎች መግቢያ</h3>
 <input type="text" id="u" placeholder="የተጠቃሚ ስም (admin)">
 <input type="password" id="p" placeholder="የይለፍ ቃል (1234)">
 <button type="button" class="btn" onclick="go()">ግባ (Login)</button>
 <button type="button" class="btn gold" onclick="openD()">⚡ በዋና አስተዳዳሪ በፍጥነት ግባ</button>
-<a href="index.html" style="display:block;text-align:center;margin-top:8px;color:#0a3d62">← ወደ ዋናው ገጽ ተመለስ</a>
+<a href="index.html" style="display:block;text-align:center;margin-top:8px;color:#0a3d62;text-decoration:none;font-weight:bold">← ወደ ዋናው ገጽ ተመለስ</a>
 </div>
 
+<!-- ዋናው ዳሽቦርድ (Dashboard) -->
 <div id="dash">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;background:#fff;padding:10px 15px;border-radius:8px">
 <strong>👋 እንኳን ደህና መጡ (Admin)</strong>
 <button type="button" class="btn red" onclick="location.reload()">ውጣ</button>
 </div>
@@ -51,6 +53,7 @@ img.prev{max-width:100%;max-height:200px;margin-top:8px;border-radius:6px;displa
 <button type="button" class="tb" onclick="tab('s3',this)">🔗 ሸር ማድረጊያ</button>
 </div>
 
+<!-- 1. የዘርፎች ቅጽ -->
 <div id="s1" class="card">
 <h4 style="color:#0a3d62;margin-bottom:10px">🏢 የዘርፎች መጻጻፊያና ፋይል መላኪያ</h4>
 <select id="sec">
@@ -77,6 +80,7 @@ img.prev{max-width:100%;max-height:200px;margin-top:8px;border-radius:6px;displa
 <div id="dOut"></div>
 </div>
 
+<!-- 2. የተማሪዎች ቅጽ -->
 <div id="s2" class="card" style="display:none">
 <h4 style="color:#0a3d62;margin-bottom:10px">🎓 የተማሪዎች መመዝገቢያ (Excel & Word)</h4>
 <select id="st">
@@ -93,31 +97,130 @@ img.prev{max-width:100%;max-height:200px;margin-top:8px;border-radius:6px;displa
 </div>
 <p id="sfInfo" style="color:#1e8449;font-size:0.85rem;font-weight:bold;margin-bottom:8px"></p>
 <button type="button" class="btn grn" onclick="svS()">💾 የተማሪውን መረጃ መዝግብ</button>
-<div class="doc-box">
-<p style="font-size:0.85rem;font-weight:bold;color:#0a3d62;margin-bottom:8px">📥 የተመዘገቡ ተማሪዎችን በፋይል ማውረጃ (Create Excel & Word)፦</p>
-<div class="mgrid" style="margin-bottom:0">
-<button type="button" class="btn" style="background:#1e8449;margin:0;font-size:0.85rem" onclick="expX()">📊 Excel ፍጠር (.csv)</button>
-<button type="button" class="btn" style="background:#0a3d62;margin:0;font-size:0.85rem" onclick="expW()">📄 Word ፍጠር (.doc)</button>
-</div>
-</div>
 <div id="sOut"></div>
 </div>
 
+<!-- 3. ሸር ማድረጊያ -->
 <div id="s3" class="card" style="display:none">
-<h4 style="color:#0a3d62;margin-bottom:10px">🔗 ፖርታሉን ለሌሎች ያጋሩ (Share)</h4>
-<button type="button" class="btn" onclick="shAll()">📤 በስልክዎ ላይ ባሉ አፖች አጋራ</button>
-<a href="https://t.me" target="_blank" class="btn" style="display:block;text-align:center;text-decoration:none;background:#0088cc">✈️ በTelegram አጋራ</a>
-<a href="https://whatsapp.com" target="_blank" class="btn" style="display:block;text-align:center;text-decoration:none;background:#25D366">📱 በWhatsApp አጋራ</a>
+<h4 style="color:#0a3d62;margin-bottom:10px">🔗 ፖርታሉን ለወረዳዎችና ለባለሙያዎች ማጋሪያ</h4>
+<p style="font-size:0.9rem;margin-bottom:10px">የድረ-ገጹን ሊንክ ኮፒ በማድረግ በቴሌግራም ወይም በዋትስአፕ ይላኩ፦</p>
+<input type="text" id="linkBox" readonly style="background:#f8fafc;color:#0a3d62;font-weight:bold">
+<button type="button" class="btn" onclick="copyLink()">📋 ሊንኩን ኮፒ አድርግ (Copy Link)</button>
 </div>
 </div>
 
 <script>
-var cF=null,sF="";
-function go(){if(document.getElementById("u").value.trim()==="admin"&&document.getElementById("p").value.trim()==="1234")openD();else alert("የተሳሳተ መረጃ!");}
-function openD(){document.getElementById("lBox").style.display="none";document.getElementById("dash").style.display="block";ld();}
-function tab(id,b){document.getElementById("s1").style.display="none";document.getElementById("s2").style.display="none";document.getElementById("s3").style.display="none";var t=document.querySelectorAll(".tb");for(var i=0;i<t.length;i++)t[i].classList.remove("act");document.getElementById(id).style.display="block";b.classList.add("act");}
-function addF(inp,ty){if(!inp.files||!inp.files.length)return;var f=inp.files[0];document.getElementById("fInfo").innerText="📎 የተመረጠ፦ "+f.name;if(ty==="img"){var r=new FileReader();r.onload=function(e){var im=new Image();im.onload=function(){var c=document.createElement("canvas");var w=400;c.width=w;c.height=im.height*(w/im.width);c.getContext("2d").drawImage(im,0,0,c.width,c.height);cF={ty:"img",nm:f.name,dt:c.toDataURL("image/jpeg",0.6)};};im.src=e.target.result;};r.readAsDataURL(f);}else{cF={ty:ty,nm:f.name,dt:""};}}
-function addSF(inp,tp){if(!inp.files||!inp.files.length)return;sF=tp+" ፋይል: "+inp.files[0].name;document.getElementById("sfInfo").innerText="📎 የተጫነ "+sF;}
-function svD(){var s=document.getElementById("sec").value,t=document.getElementById("dt").value,b=document.getElementById("db").value;if(!t||!b)return alert("ርዕስና መልዕክት ይሙሉ!");var l=JSON.parse(localStorage.getItem("kd")||"[]");l.unshift({id:Date.now(),s:s,t:t,b:b,f:cF,d:new Date().toLocaleDateString()});try{localStorage.setItem("kd",JSON.stringify(l));}catch(e){return alert("ቦታ ሞልቷል!");}document.getElementById("dt").value="";document.getElementById("db").value="";document.getElementById("fInfo").innerText="";cF=null;ld();}
-function svS(){var ty=document.getElementById("st").value,n=document.getElementById("sn").value,g=document.getElementById("sg").value,no=document.getElementById("sno").value;if(!n&&!sF)return alert("የተማሪውን ስም ወይም ፋይል ያስገቡ!");var l=JSON.parse(localStorage.getItem("ks")||"[]");l.unshift({id:Date.now(),ty:ty,n:n||"በፋይል የገባ መረጃ",g:g||"-",no:no,sf:sF,d:new Date().toLocaleDateString()});localStorage.setItem("ks",JSON.stringify(l));document.getElementById("sn").value="";document.getElementById("sg").value="";document.getElementById("sno").value="";document.getElementById("sfInfo").innerText="";sF="";ld();}
-function expX(){var l=JSON.parse(localStorage.getItem("ks")||"[]");if(!l.length)return alert("መጀመሪያ የተማሪ መረጃ ይመዝግቡ!");var csv="\uFEFFየቅጽ አይነት,የተማሪው ሙሉ ስም,ክፍል እና ት/ቤት,ማብራሪያ,ቀን\n"+l.map(function(i){return '"'+i.ty+'","'+i.n+'","'+i.g+'","'+i.no+'","'+i.d+'"';}).join("\n");var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8;"}));a.download="Kamashi_Students.csv";a.click();}
+let curFile = null, curType = '', curSFile = '';
+
+// 1. የመግቢያ (Login) ተግባር
+function go() {
+    let u = document.getElementById('u').value.trim();
+    let p = document.getElementById('p').value.trim();
+    if (u === 'admin' && p === '1234') {
+        openD();
+    } else {
+        alert('የተሳሳተ የተጠቃሚ ስም ወይም የይለፍ ቃል! (admin / 1234 ይጠቀሙ)');
+    }
+}
+
+// ዳሽቦርዱን መክፈት
+function openD() {
+    document.getElementById('lBox').style.display = 'none';
+    document.getElementById('dash').style.display = 'block';
+    document.getElementById('linkBox').value = window.location.href;
+    loadSaved();
+}
+
+// በታቦች (Tabs) መካከል መቀያየር
+function tab(id, el) {
+    document.getElementById('s1').style.display = 'none';
+    document.getElementById('s2').style.display = 'none';
+    document.getElementById('s3').style.display = 'none';
+    document.getElementById(id).style.display = 'block';
+    document.querySelectorAll('.tb').forEach(b => b.classList.remove('act'));
+    el.classList.add('act');
+}
+
+// የዘርፎች ፋይል መምረጫ
+function addF(inp, type) {
+    if (inp.files && inp.files[0]) {
+        curFile = inp.files[0];
+        curType = type;
+        document.getElementById('fInfo').innerText = '✅ የተመረጠ ፋይል: ' + curFile.name;
+    }
+}
+
+// የዘርፎች መረጃ መመዝገቢያ
+function svD() {
+    let sec = document.getElementById('sec').value;
+    let dt = document.getElementById('dt').value.trim();
+    let db = document.getElementById('db').value.trim();
+    if (!dt && !db && !curFile) {
+        alert('እባክዎ ርዕስ፣ መልዕክት ወይም ፋይል ያስገቡ!');
+        return;
+    }
+    let mediaHtml = '';
+    if (curFile) {
+        let url = URL.createObjectURL(curFile);
+        if (curType === 'img') mediaHtml = `<img src="${url}" class="prev">`;
+        else if (curType === 'vid') mediaHtml = `<video src="${url}" controls class="prev"></video>`;
+        else mediaHtml = `<div class="doc-box">📁 ፋይል: <strong>${curFile.name}</strong></div>`;
+    }
+    let html = `<div class="itm">
+        <small style="color:#0a3d62;font-weight:bold">${sec} • ${new Date().toLocaleDateString('am-ET')}</small>
+        <h4 style="margin:4px 0">${dt || 'ያለ ርዕስ'}</h4>
+        <p style="font-size:0.9rem">${db}</p>
+        ${mediaHtml}
+    </div>`;
+    let out = document.getElementById('dOut');
+    out.innerHTML = html + out.innerHTML;
+    localStorage.setItem('kamashi_dOut', out.innerHTML);
+    
+    // ቅጹን ማጽዳት
+    document.getElementById('dt').value = '';
+    document.getElementById('db').value = '';
+    document.getElementById('fInfo').innerText = '';
+    curFile = null;
+}
+
+// የተማሪዎች ፋይል መምረጫ
+function addSF(inp, type) {
+    if (inp.files && inp.files[0]) {
+        curSFile = type + ': ' + inp.files[0].name;
+        document.getElementById('sfInfo').innerText = '✅ የተመረጠ: ' + curSFile;
+    }
+}
+
+// የተማሪዎች መረጃ መመዝገቢያ
+function svS() {
+    let st = document.getElementById('st').value;
+    let sn = document.getElementById('sn').value.trim();
+    let sg = document.getElementById('sg').value.trim();
+    let sno = document.getElementById('sno').value.trim();
+    if (!sn && !curSFile) {
+        alert('እባክዎ የተማሪውን ስም ወይም Excel/Word ፋይል ያስገቡ!');
+        return;
+    }
+    let html = `<div class="itm">
+        <small style="color:#1e8449;font-weight:bold">${st}</small>
+        <h4 style="margin:4px 0">${sn || 'በፋይል የተጫነ ዝርዝር'} ${sg ? '('+sg+')' : ''}</h4>
+        <p style="font-size:0.9rem">${sno}</p>
+        ${curSFile ? `<div class="doc-box">📊 ${curSFile}</div>` : ''}
+    </div>`;
+    let out = document.getElementById('sOut');
+    out.innerHTML = html + out.innerHTML;
+    localStorage.setItem('kamashi_sOut', out.innerHTML);
+
+    document.getElementById('sn').value = '';
+    document.getElementById('sg').value = '';
+    document.getElementById('sno').value = '';
+    document.getElementById('sfInfo').innerText = '';
+    curSFile = '';
+}
+
+// ቀደም ሲል የተመዘገቡትን መረጃዎች መጫን
+function loadSaved() {
+    if (localStorage.getItem('kamashi_dOut')) {
+        document.getElementById('dOut').innerHTML = localStorage.getItem('kamashi_dOut');
+    }
+    if (localStorage.getItem('kamashi_sOut')) {
