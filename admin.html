@@ -22,8 +22,9 @@ input,select,textarea{width:100%;padding:11px;margin-bottom:10px;border:1px soli
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
 .mlbl{background:#e3f2fd;border:1px dashed #0a3d62;color:#0a3d62;padding:9px;text-align:center;border-radius:7px;font-size:0.82rem;font-weight:bold;display:block;cursor:pointer}
 .itm{background:#f8fafc;padding:12px;border-left:4px solid #1e8449;margin-top:10px;border-radius:6px;border:1px solid #ddd}
-img.prev,video.prev{max-width:100%;max-height:200px;margin-top:8px;border-radius:6px;display:block}
-.doc-box{background:#eef7f2;padding:10px;border-radius:8px;border:1px solid #1e8449;margin-top:10px}
+.del-btn{background:#c0392b;color:#fff;border:none;padding:4px 8px;border-radius:4px;font-size:0.75rem;cursor:pointer;float:right}
+img.prev,video.prev{max-width:100%;max-height:260px;margin-top:8px;border-radius:6px;display:block;background:#000}
+.doc-box{background:#eef7f2;padding:10px;border-radius:8px;border:1px solid #1e8449;margin-top:8px;font-size:0.9rem}
 </style>
 </head>
 <body>
@@ -103,18 +104,24 @@ img.prev,video.prev{max-width:100%;max-height:200px;margin-top:8px;border-radius
 </div>
 
 <script>
-var cF=null,cT='',cSF='';
+var dbObj=null,cBlob=null,cType='',cName='',cSF='';
+var req=indexedDB.open('KamashiPortalDB',1);
+req.onupgradeneeded=function(e){
+  var d=e.target.result;
+  if(!d.objectStoreNames.contains('posts'))d.createObjectStore('posts',{keyPath:'id'});
+};
+req.onsuccess=function(e){dbObj=e.target.result;};
+
 function go(){
-  var u=document.getElementById('u').value.trim();
-  var p=document.getElementById('p').value.trim();
-  if(u==='admin'&&p==='1234'){openD();}else{alert('ስህተት! የተጠቃሚ ስም admin እና የይለፍ ቃል 1234 ይጠቀሙ።');}
+  var u=document.getElementById('u').value.trim(),p=document.getElementById('p').value.trim();
+  if(u==='admin'&&p==='1234'){openD();}else{alert('ስህተት! admin እና 1234 ይጠቀሙ።');}
 }
 function openD(){
   document.getElementById('lBox').style.display='none';
   document.getElementById('dash').style.display='block';
   document.getElementById('linkBox').value=window.location.href;
-  if(localStorage.getItem('k_d'))document.getElementById('dOut').innerHTML=localStorage.getItem('k_d');
-  if(localStorage.getItem('k_s'))document.getElementById('sOut').innerHTML=localStorage.getItem('k_s');
+  renderPosts();
+  if(localStorage.getItem('k_s3'))document.getElementById('sOut').innerHTML=localStorage.getItem('k_s3');
 }
 function tab(id,el){
   ['s1','s2','s3'].forEach(function(x){document.getElementById(x).style.display='none';});
@@ -123,37 +130,76 @@ function tab(id,el){
   el.classList.add('act');
 }
 function addF(inp,t){
-  if(inp.files&&inp.files[0]){cF=inp.files[0];cT=t;document.getElementById('fInfo').innerText='✅ ተመርጧል: '+cF.name;}
+  if(inp.files&&inp.files[0]){
+    var f=inp.files[0];cType=t;cName=f.name;
+    var mb=(f.size/(1024*1024)).toFixed(2);
+    document.getElementById('fInfo').innerText='⏳ መጠኑን በመቀነስ ላይ ('+mb+' MB)...';
+    if(t==='img'){
+      var r=new FileReader();
+      r.onload=function(e){
+        var img=new Image();
+        img.onload=function(){
+          var cv=document.createElement('canvas'),mx=720,w=img.width,h=img.height;
+          if(w>mx){h=Math.round(h*mx/w);w=mx;}
+          cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);
+          cv.toBlob(function(b){
+            cBlob=b;
+            var kb=Math.round(b.size/1024);
+            document.getElementById('fInfo').innerText='✅ ፎቶው ቀንሷል (ከ '+mb+'MB ወደ '+kb+'KB)';
+          },'image/jpeg',0.65);
+        };
+        img.src=e.target.result;
+      };
+      r.readAsDataURL(f);
+    }else if(t==='vid'){
+      if(f.size>25*1024*1024){
+        alert('ቪዲዮው በጣም ትልቅ ነው (ከ25MB በላይ)። እባክዎ አጠር ያለ ቪዲዮ ይምረጡ።');
+        document.getElementById('fInfo').innerText='';return;
+      }
+      cBlob=f;
+      document.getElementById('fInfo').innerText='✅ ቪዲዮው ተዘጋጅቷል ('+mb+' MB): '+cName;
+    }else{
+      cBlob=f;
+      document.getElementById('fInfo').innerText='✅ ፋይሉ ተመርጧል: '+cName;
+    }
+  }
 }
 function svD(){
   var sec=document.getElementById('sec').value,dt=document.getElementById('dt').value.trim(),db=document.getElementById('db').value.trim();
-  if(!dt&&!db&&!cF){alert('እባክዎ ርዕስ፣ መልዕክት ወይም ፋይል ያስገቡ!');return;}
-  var m='';
-  if(cF){
-    var url=URL.createObjectURL(cF);
-    if(cT==='img')m='<img src="'+url+'" class="prev">';
-    else if(cT==='vid')m='<video src="'+url+'" controls class="prev"></video>';
-    else m='<div class="doc-box">📁 ፋይል: <strong>'+cF.name+'</strong></div>';
-  }
-  var h='<div class="itm"><small style="color:#0a3d62;font-weight:bold">'+sec+'</small><h4>'+(dt||'ያለ ርዕስ')+'</h4><p>'+db+'</p>'+m+'</div>';
-  var out=document.getElementById('dOut');out.innerHTML=h+out.innerHTML;
-  localStorage.setItem('k_d',out.innerHTML);
-  document.getElementById('dt').value='';document.getElementById('db').value='';document.getElementById('fInfo').innerText='';cF=null;
+  if(!dt&&!db&&!cBlob){alert('እባክዎ ርዕስ፣ መልዕክት ወይም ፋይል ያስገቡ!');return;}
+  var post={id:Date.now(),sec:sec,dt:dt||'ያለ ርዕስ',db:db,type:cType,name:cName,blob:cBlob};
+  var tx=dbObj.transaction(['posts'],'readwrite');
+  tx.objectStore('posts').add(post);
+  tx.oncomplete=function(){
+    document.getElementById('dt').value='';document.getElementById('db').value='';document.getElementById('fInfo').innerText='';
+    cBlob=null;cType='';cName='';
+    renderPosts();
+  };
+}
+function renderPosts(){
+  if(!dbObj)return;
+  var out=document.getElementById('dOut');out.innerHTML='';
+  var tx=dbObj.transaction(['posts'],'readonly');
+  tx.objectStore('posts').openCursor(null,'prev').onsuccess=function(e){
+    var cur=e.target.result;
+    if(cur){
+      var p=cur.value,m='';
+      if(p.blob){
+        var url=URL.createObjectURL(p.blob);
+        if(p.type==='img')m='<img src="'+url+'" class="prev">';
+        else if(p.type==='vid')m='<video src="'+url+'" controls playsinline preload="metadata" class="prev"></video>';
+        else m='<div class="doc-box">📁 ፋይል: <a href="'+url+'" download="'+p.name+'"><strong>'+p.name+' (አውርድ)</strong></a></div>';
+      }
+      var div=document.createElement('div');div.className='itm';
+      div.innerHTML='<button type="button" class="del-btn" onclick="delPost('+p.id+')">🗑️ አጥፋ</button><small style="color:#0a3d62;font-weight:bold">'+p.sec+'</small><h4 style="margin:4px 0">'+p.dt+'</h4><p style="font-size:0.9rem">'+p.db+'</p>'+m;
+      out.appendChild(div);
+      cur.continue();
+    }
+  };
+}
+function delPost(id){
+  var tx=dbObj.transaction(['posts'],'readwrite');
+  tx.objectStore('posts').delete(id);
+  tx.oncomplete=function(){renderPosts();};
 }
 function addSF(inp,t){
-  if(inp.files&&inp.files[0]){cSF=t+': '+inp.files[0].name;document.getElementById('sfInfo').innerText='✅ ተመርጧል: '+cSF;}
-}
-function svS(){
-  var st=document.getElementById('st').value,sn=document.getElementById('sn').value.trim(),sg=document.getElementById('sg').value.trim(),sno=document.getElementById('sno').value.trim();
-  if(!sn&&!cSF){alert('እባክዎ የተማሪውን ስም ወይም ፋይል ያስገቡ!');return;}
-  var h='<div class="itm"><small style="color:#1e8449;font-weight:bold">'+st+'</small><h4>'+(sn||'በፋይል የተጫነ')+' '+(sg?'('+sg+')':'')+'</h4><p>'+sno+'</p>'+(cSF?'<div class="doc-box">📊 '+cSF+'</div>':'')+'</div>';
-  var out=document.getElementById('sOut');out.innerHTML=h+out.innerHTML;
-  localStorage.setItem('k_s',out.innerHTML);
-  document.getElementById('sn').value='';document.getElementById('sg').value='';document.getElementById('sno').value='';document.getElementById('sfInfo').innerText='';cSF='';
-}
-function copyLink(){
-  var b=document.getElementById('linkBox');b.select();navigator.clipboard.writeText(b.value);alert('✅ ሊንኩ ኮፒ ተደርጓል!');
-}
-</script>
-</body>
-</html>
