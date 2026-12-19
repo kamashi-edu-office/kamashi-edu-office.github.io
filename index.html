@@ -40,29 +40,27 @@
         .section-title h2 { font-size: 1.5rem; color: var(--primary); margin-bottom: 8px; }
         .underline { width: 60px; height: 3px; background-color: var(--secondary); margin: auto; }
 
-        /* የዘርፍ መምረጫ ታቦች (Sector Tabs) */
         .sector-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 25px; }
         .tab-btn { padding: 10px 16px; border: 2px solid var(--primary); background: var(--white); color: var(--primary); font-weight: bold; border-radius: 25px; cursor: pointer; font-size: 0.88rem; transition: 0.2s; }
         .tab-btn.active, .tab-btn:hover { background: var(--primary); color: var(--white); }
         
-        .sector-content { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .sector-content { display: none; }
         .sector-content.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
         .card { background: var(--bg-light); padding: 20px; border-radius: 8px; border-top: 4px solid var(--primary); box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
         .card h3 { color: var(--primary); margin-bottom: 8px; font-size: 1.05rem; }
 
-        /* ሞዳል (Modal) ለዲጂታል ቅጾች */
         .modal { display: none; position: fixed; z-index: 999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); align-items: center; justify-content: center; padding: 15px; }
         .modal-box { background: var(--white); padding: 25px; border-radius: 10px; width: 100%; max-width: 480px; position: relative; box-shadow: 0 5px 20px rgba(0,0,0,0.2); }
         .close-btn { position: absolute; right: 15px; top: 10px; font-size: 1.5rem; cursor: pointer; color: #666; font-weight: bold; }
-        .modal-box h3 { color: var(--primary); margin-bottom: 15px; border-bottom: 2px solid var(--bg-light); padding-bottom: 8px; }
+        .modal-box h3 { color: var(--primary); margin-bottom: 10px; border-bottom: 2px solid var(--bg-light); padding-bottom: 8px; }
         .modal-box input, .modal-box select, .modal-box textarea { width: 100%; padding: 10px; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 5px; font-size: 0.92rem; }
 
         .bg-alt { background-color: var(--bg-light); max-width: 100%; }
         .bg-alt .inner { max-width: 1200px; margin: auto; }
         .white-card { background: var(--white); padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border-top: 4px solid var(--secondary); }
+        footer { background: var(--primary); color: var(--white); text-align: center; padding: 20px 5%; font-size: 0.9rem; margin-top: 30px; }
 
         @media (max-width: 768px) {
             .menu-btn { display: block; }
@@ -87,13 +85,13 @@
                     <p>ዘመናዊ ባለብዙ ዘርፍ ዲጂታል የመረጃ መለዋወጫ ፖርታል</p>
                 </div>
             </div>
-            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+            <button type="button" class="menu-btn" onclick="toggleMenu()">☰</button>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#home" onclick="toggleMenu()">ዋና ገጽ</a></li>
                 <li><a href="#sectors" onclick="toggleMenu()">የተቋማት ዘርፎች</a></li>
                 <li><a href="#about" onclick="toggleMenu()">ስለ ሲስተሙ</a></li>
                 <li><a href="#contact" onclick="toggleMenu()">ያግኙን</a></li>
-                <li><a href="#" onclick="openModal('የአስተዳዳሪ መግቢያ (Admin Login)', 'አስተዳዳሪ')" style="background:#0d47a1; color:#ffffff; padding:6px 12px; border-radius:4px;">🔐 መግቢያ</a></li>
+                <li><a href="javascript:void(0)" onclick="openModal('የአስተዳዳሪ መግቢያ (Admin Login)', 'አስተዳዳሪ')" style="background:#0d47a1; color:#ffffff; padding:6px 12px; border-radius:4px;">🔐 መግቢያ</a></li>
             </ul>
         </div>
     </header>
@@ -104,7 +102,6 @@
         <a href="#sectors" class="btn">ዘርፍዎን መርጠው አገልግሎቶችን ይመልከቱ</a>
     </div>
 
-    <!-- ዋናው ባለብዙ ዘርፍ አገልግሎቶች ክፍል -->
     <section id="sectors">
         <div class="section-title">
             <h2>የተቋማት ዘርፎች እና ዲጂታል አገልግሎቶች</h2>
@@ -113,43 +110,43 @@
         </div>
 
         <div class="sector-tabs">
-            <button class="tab-btn active" onclick="showSector('schools', this)">🎓 ትምህርት (1ኛ-12ኛ ክፍል)</button>
-            <button class="tab-btn" onclick="showSector('colleges', this)">🏛️ ኮሌጆችና ከፍተኛ ትምህርት</button>
-            <button class="tab-btn" onclick="showSector('health', this)">🏥 ጤና ጣቢያዎችና ክሊኒኮች</button>
-            <button class="tab-btn" onclick="showSector('municipality', this)">🏢 ማዘጋጃ ቤት</button>
-            <button class="tab-btn" onclick="showSector('agriculture', this)">🌾 ግብርና ቢሮ</button>
+            <button type="button" class="tab-btn active" onclick="showSector('schools', this)">🎓 ትምህርት (1ኛ-12ኛ ክፍል)</button>
+            <button type="button" class="tab-btn" onclick="showSector('colleges', this)">🏛️ ኮሌጆችና ከፍተኛ ትምህርት</button>
+            <button type="button" class="tab-btn" onclick="showSector('health', this)">🏥 ጤና ጣቢያዎችና ክሊኒኮች</button>
+            <button type="button" class="tab-btn" onclick="showSector('municipality', this)">🏢 ማዘጋጃ ቤት</button>
+            <button type="button" class="tab-btn" onclick="showSector('agriculture', this)">🌾 ግብርና ቢሮ</button>
         </div>
 
-        <!-- 1. ትምህርት ቤቶች (1ኛ - 12ኛ ክፍል) -->
         <div id="schools" class="sector-content active">
             <div class="grid">
                 <div class="card">
                     <h3>📝 የተማሪዎች ኦንላይን ምዝገባ</h3>
                     <p>አዲስ ተማሪዎችን መመዝገብ፣ የነባር ተማሪዎችን መረጃ መያዝ እና ትምህርት ያቋረጡ ተማሪዎችን መከታተል።</p>
-                    <button class="btn-sm" onclick="openModal('የተማሪዎች ኦንላይን መመዝገቢያ ቅጽ', 'ትምህርት ቤት')">ቅጹን ይክፈቱ</button>
+                    <button type="button" class="btn-sm" onclick="openModal('የተማሪዎች ኦንላይን መመዝገቢያ ቅጽ', 'ትምህርት ቤት')">ቅጹን ይክፈቱ</button>
                 </div>
                 <div class="card">
                     <h3>📊 የውጤትና የአቴንዳንስ ክትትል</h3>
                     <p>የተማሪዎችን የፈተና ውጤት፣ የክፍል መገኘት (Attendance) እና የስነ-ምግባር መረጃ ለወላጆች ማሳወቅ።</p>
-                    <button class="btn-sm" onclick="openModal('የተማሪዎች ውጤትና አቴንዳንስ መላኪያ', 'ትምህርት ቤት')">መረጃ ይላኩ</button>
+                    <button type="button" class="btn-sm" onclick="openModal('የተማሪዎች ውጤትና አቴንዳንስ መላኪያ', 'ትምህርት ቤት')">መረጃ ይላኩ</button>
                 </div>
                 <div class="card">
                     <h3>👨‍🏫 የመምህራን ሙያ ፈቃድና ሪፖርት</h3>
                     <p>የመምህራን ምዘና፣ የሙያ ፈቃድ እድሳት እና የትምህርት ቤቶች ወቅታዊ ሪፖርት መለዋወጫ።</p>
-                    <button class="btn-sm" onclick="openModal('የመምህራን ሙያ ፈቃድ እና ሪፖርት ቅጽ', 'ትምህርት ቤት')">ሪፖርት ያስገቡ</button>
+                    <button type="button" class="btn-sm" onclick="openModal('የመምህራን ሙያ ፈቃድ እና ሪፖርት ቅጽ', 'ትምህርት ቤት')">ሪፖርት ያስገቡ</button>
                 </div>
             </div>
         </div>
 
-        <!-- 2. ኮሌጆችና ከፍተኛ ትምህርት -->
         <div id="colleges" class="sector-content">
             <div class="grid">
                 <div class="card">
                     <h3>🎓 የኮሌጅ አዲስ አመልካቾች ምዝገባ</h3>
                     <p>ለግልና ለመንግስት ኮሌጆች ተማሪዎች በዲግሪ እና በቴክኒክና ሙያ ዘርፎች በኦንላይን የሚመዘገቡበት።</p>
-                    <button class="btn-sm" onclick="openModal('የኮሌጅ ተማሪዎች ማመልከቻ ቅጽ', 'ኮሌጅ')">አሁን ይመዝገቡ</button>
+                    <button type="button" class="btn-sm" onclick="openModal('የኮሌጅ ተማሪዎች ማመልከቻ ቅጽ', 'ኮሌጅ')">አሁን ይመዝገቡ</button>
                 </div>
                 <div class="card">
                     <h3>💳 የትምህርት ክፍያና ምዝገባ ክትትል</h3>
                     <p>የሴሚስተር ምዝገባ፣ የኮርስ መምረጫ እና የወርሃዊ ክፍያ (Tuition Fee) ደረሰኝ ማረጋገጫ።</p>
-                    <button class="btn-sm" onclick="openModal('የኮሌጅ ክፍያ እና ኮርስ ምዝገባ ቅጽ', 'ኮሌጅ')">ቅጹን ይክፈቱ</button>
+                    <button type="button" class="btn-sm" onclick="openModal('የኮሌጅ ክፍያ እና ኮርስ ምዝገባ ቅጽ', 'ኮሌጅ')">ቅጹን ይክፈቱ</button>
+                </div>
+                <div class="card">
