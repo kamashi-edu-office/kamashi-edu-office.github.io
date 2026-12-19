@@ -21,7 +21,7 @@
         .hero { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: var(--white); text-align: center; padding: 50px 5%; }
         .hero h2 { font-size: 1.6rem; margin-bottom: 10px; }
         .hero p { font-size: 0.95rem; max-width: 750px; margin: 0 auto 20px; }
-        .btn { display: inline-block; padding: 10px 20px; background: var(--accent); color: var(--text-dark); text-decoration: none; font-weight: bold; border-radius: 5px; }
+        .btn { display: inline-block; padding: 10px 20px; background: var(--accent); color: var(--text-dark); text-decoration: none; font-weight: bold; border-radius: 5px; border: none; cursor: pointer; }
         .btn-sm { padding: 8px 16px; font-size: 0.85rem; margin-top: 10px; background: var(--primary); color: var(--white); border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
         section { padding: 40px 5%; max-width: 1200px; margin: auto; }
         .section-title { text-align: center; margin-bottom: 20px; }
@@ -35,10 +35,15 @@
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
         .card { background: var(--bg-light); padding: 18px; border-radius: 8px; border-top: 4px solid var(--primary); }
         .card h3 { color: var(--primary); margin-bottom: 6px; font-size: 1.05rem; }
-        .modal { display: none; position: fixed; z-index: 999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; padding: 15px; }
-        .modal-box { background: var(--white); padding: 22px; border-radius: 10px; width: 100%; max-width: 450px; position: relative; }
-        .close-btn { position: absolute; right: 15px; top: 10px; font-size: 1.5rem; cursor: pointer; font-weight: bold; }
+        .modal { display: none; position: fixed; z-index: 999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); align-items: center; justify-content: center; padding: 15px; overflow-y: auto; }
+        .modal-box { background: var(--white); padding: 22px; border-radius: 10px; width: 100%; max-width: 480px; position: relative; max-height: 90vh; overflow-y: auto; }
+        .admin-box { max-width: 900px; }
+        .close-btn { position: absolute; right: 15px; top: 10px; font-size: 1.6rem; cursor: pointer; font-weight: bold; color: #555; }
         .modal-box input, .modal-box textarea { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 0.85rem; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: var(--primary); color: var(--white); }
+        tr:nth-child(even) { background: #f9f9f9; }
         footer { background: var(--primary); color: var(--white); text-align: center; padding: 18px; font-size: 0.88rem; margin-top: 25px; }
         @media (max-width: 768px) {
             .menu-btn { display: block; }
@@ -65,7 +70,7 @@
             <ul class="nav-links" id="navLinks">
                 <li><a href="#home" onclick="toggleMenu()">ዋና ገጽ</a></li>
                 <li><a href="#sectors" onclick="toggleMenu()">የተቋማት ዘርፎች</a></li>
-                <li><a href="javascript:void(0)" onclick="openModal('የአስተዳዳሪ መግቢያ', 'አስተዳዳሪ')" style="background:#0d47a1; color:#fff; padding:6px 12px; border-radius:4px;">🔐 መግቢያ</a></li>
+                <li><a href="javascript:void(0)" onclick="openAdmin()" style="background:#0d47a1; color:#fff; padding:6px 12px; border-radius:4px;">🔐 መግቢያ (<span id="msgCount">0</span>)</a></li>
             </ul>
         </div>
     </header>
@@ -100,77 +105,6 @@
                 <div class="card"><h3>📜 ትራንስክሪፕት ጥያቄ</h3><p>ኦፊሻል ትራንስክሪፕት እና የትምህርት ማስረጃ መጠየቂያ።</p><button type="button" class="btn-sm" onclick="openModal('ትራንስክሪፕት መጠየቂያ', 'ኮሌጅ')">ጥያቄ ያቅርቡ</button></div>
             </div>
         </div>
-        <div id="health" class="sector-content">
-            <div class="grid">
-                <div class="card"><h3>🩺 የታካሚዎች ቀጠሮ</h3><p>ወረፋ ሳይጠብቁ የህክምና ቀጠሮ በኦንላይን መያዣ።</p><button type="button" class="btn-sm" onclick="openModal('የህክምና ቀጠሮ መያዣ', 'ጤና ጣቢያ')">ቀጠሮ ይያዙ</button></div>
-                <div class="card"><h3>💊 የመድኃኒት ሪፖርት</h3><p>ከጤና ኬላዎች የሚላክ የመድኃኒት ክምችት እና እጥረት ሪፖርት።</p><button type="button" class="btn-sm" onclick="openModal('የመድኃኒት ፍላጎት ሪፖርት', 'ጤና ጣቢያ')">ሪፖርት ይላኩ</button></div>
-                <div class="card"><h3>👶 የእናቶችና ህጻናት ክትባት</h3><p>የክትባት ቀጠሮ እና የወሊድ አገልግሎት ወርሃዊ መረጃ።</p><button type="button" class="btn-sm" onclick="openModal('የክትባት መረጃ መመዝገቢያ', 'ጤና ጣቢያ')">መረጃ ያስገቡ</button></div>
-            </div>
-        </div>
-        <div id="municipality" class="sector-content">
-            <div class="grid">
-                <div class="card"><h3>🪪 መታወቂያና ወሳኝ ኩነት</h3><p>የነዋሪነት መታወቂያ፣ የልደትና የጋብቻ ሰርተፍኬት መጠየቂያ።</p><button type="button" class="btn-sm" onclick="openModal('የመታወቂያ/ወሳኝ ኩነት ጥያቄ', 'ማዘጋጃ ቤት')">ማመልከቻ ይሙሉ</button></div>
-                <div class="card"><h3>🏗️ የመሬትና ግንባታ ፈቃድ</h3><p>የግንባታ ፈቃድ እድሳት እና የቦታ ይዞታ ማረጋገጫ ጥያቄ።</p><button type="button" class="btn-sm" onclick="openModal('የግንባታ ፈቃድ ጥያቄ', 'ማዘጋጃ ቤት')">ጥያቄ ያቅርቡ</button></div>
-                <div class="card"><h3>🏪 የንግድ ፈቃድና ቅሬታ</h3><p>የንግድ ቦታ እድሳት እና የመሰረተ ልማት ቅሬታ ማቅረቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የንግድ ፈቃድ/ቅሬታ ቅጽ', 'ማዘጋጃ ቤት')">ቅሬታ ይላኩ</button></div>
-            </div>
-        </div>
-        <div id="agriculture" class="sector-content">
-            <div class="grid">
-                <div class="card"><h3>🌱 የማዳበሪያና ዘር ፍላጎት</h3><p>የአርሶ አደሮችን የግብዓት ፍላጎት ከቀበሌ መሰብሰቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የማዳበሪያና ዘር ፍላጎት ቅጽ', 'ግብርና ቢሮ')">ፍላጎት ይመዝግቡ</button></div>
-                <div class="card"><h3>🐄 የእንስሳት ጤና ሪፖርት</h3><p>የእንስሳት ህክምና እና የክትባት ዘመቻ ፈጣን ሪፖርት።</p><button type="button" class="btn-sm" onclick="openModal('የእንስሳት ጤና ሪፖርት', 'ግብርና ቢሮ')">ሪፖርት ይላኩ</button></div>
-                <div class="card"><h3>🌾 የሰብል ምርታማነት</h3><p>የወቅቱን የሰብል ሁኔታ እና የምርት ግምት መረጃ መላኪያ።</p><button type="button" class="btn-sm" onclick="openModal('የሰብል ምርታማነት ሪፖርት', 'ግብርና ቢሮ')">መረጃ ያስገቡ</button></div>
-            </div>
-        </div>
-    </section>
-
-    <footer><p>© 2026 ዘመናዊ ባለብዙ ዘርፍ ዲጂታል ፖርታል | መብቱ በህግ የተጠበቀ ነው።</p></footer>
-
-    <div id="formModal" class="modal">
-        <div class="modal-box">
-            <span class="close-btn" onclick="closeModal()">&times;</span>
-            <h3 id="modalTitle">ዲጂታል ቅጽ</h3>
-            <p id="modalSector" style="color:#2e7d32; font-weight:bold; margin-bottom:12px; font-size:0.9rem;"></p>
-            <form onsubmit="submitForm(event)">
-                <input type="text" id="fName" placeholder="ሙሉ ስም / የተቋሙ ስም" required>
-                <input type="tel" placeholder="ስልክ ቁጥር (09...)" required>
-                <input type="text" placeholder="ወረዳ / ቀበሌ / ቅርንጫፍ" required>
-                <textarea rows="3" placeholder="ዝርዝር መረጃውን እዚህ ይጻፉ..." required></textarea>
-                <button type="submit" class="btn" style="width:100%;">መረጃውን አስገባ (Submit)</button>
-            </form>
-        </div>
-    </div>
-
-    <script>
-        function toggleMenu() {
-            document.getElementById('navLinks').classList.toggle('active');
-        }
-        function showSector(sectorId, btnElement) {
-            var contents = document.querySelectorAll('.sector-content');
-            for (var i = 0; i < contents.length; i++) { contents[i].classList.remove('active'); }
-            var buttons = document.querySelectorAll('.tab-btn');
-            for (var j = 0; j < buttons.length; j++) { buttons[j].classList.remove('active'); }
-            document.getElementById(sectorId).classList.add('active');
-            btnElement.classList.add('active');
-        }
-        function openModal(title, sector) {
-            document.getElementById('modalTitle').innerText = title;
-            document.getElementById('modalSector').innerText = "ዘርፍ፦ " + sector;
-            document.getElementById('formModal').style.display = 'flex';
-        }
-        function closeModal() {
-            document.getElementById('formModal').style.display = 'none';
-        }
-        function submitForm(event) {
-            event.preventDefault();
-            var name = document.getElementById('fName').value;
-            var title = document.getElementById('modalTitle').innerText;
-            alert("✅ እናመሰግናለን " + name + "!\n\nየ«" + title + "» መረጃዎ በተሳካ ሁኔታ ተልኳል።");
-            event.target.reset();
-            closeModal();
-        }
-    </script>
-</body>
-</html>
         <div id="health" class="sector-content">
             <div class="grid">
                 <div class="card"><h3>🩺 የታካሚዎች ቀጠሮ</h3><p>ወረፋ ሳይጠብቁ የህክምና ቀጠሮ በኦንላይን መያዣ።</p><button type="button" class="btn-sm" onclick="openModal('የህክምና ቀጠሮ መያዣ', 'ጤና ጣቢያ')">ቀጠሮ ይያዙ</button></div>
