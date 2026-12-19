@@ -171,3 +171,157 @@
     </script>
 </body>
 </html>
+        <div id="health" class="sector-content">
+            <div class="grid">
+                <div class="card"><h3>🩺 የታካሚዎች ቀጠሮ</h3><p>ወረፋ ሳይጠብቁ የህክምና ቀጠሮ በኦንላይን መያዣ።</p><button type="button" class="btn-sm" onclick="openModal('የህክምና ቀጠሮ መያዣ', 'ጤና ጣቢያ')">ቀጠሮ ይያዙ</button></div>
+                <div class="card"><h3>💊 የመድኃኒት ሪፖርት</h3><p>ከጤና ኬላዎች የሚላክ የመድኃኒት ክምችት እና እጥረት ሪፖርት።</p><button type="button" class="btn-sm" onclick="openModal('የመድኃኒት ፍላጎት ሪፖርት', 'ጤና ጣቢያ')">ሪፖርት ይላኩ</button></div>
+                <div class="card"><h3>👶 የእናቶችና ህጻናት ክትባት</h3><p>የክትባት ቀጠሮ እና የወሊድ አገልግሎት ወርሃዊ መረጃ።</p><button type="button" class="btn-sm" onclick="openModal('የክትባት መረጃ መመዝገቢያ', 'ጤና ጣቢያ')">መረጃ ያስገቡ</button></div>
+            </div>
+        </div>
+        <div id="municipality" class="sector-content">
+            <div class="grid">
+                <div class="card"><h3>🪪 መታወቂያና ወሳኝ ኩነት</h3><p>የነዋሪነት መታወቂያ፣ የልደትና የጋብቻ ሰርተፍኬት መጠየቂያ።</p><button type="button" class="btn-sm" onclick="openModal('የመታወቂያ/ወሳኝ ኩነት ጥያቄ', 'ማዘጋጃ ቤት')">ማመልከቻ ይሙሉ</button></div>
+                <div class="card"><h3>🏗️ የመሬትና ግንባታ ፈቃድ</h3><p>የግንባታ ፈቃድ እድሳት እና የቦታ ይዞታ ማረጋገጫ ጥያቄ።</p><button type="button" class="btn-sm" onclick="openModal('የግንባታ ፈቃድ ጥያቄ', 'ማዘጋጃ ቤት')">ጥያቄ ያቅርቡ</button></div>
+                <div class="card"><h3>🏪 የንግድ ፈቃድና ቅሬታ</h3><p>የንግድ ቦታ እድሳት እና የመሰረተ ልማት ቅሬታ ማቅረቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የንግድ ፈቃድ/ቅሬታ ቅጽ', 'ማዘጋጃ ቤት')">ቅሬታ ይላኩ</button></div>
+            </div>
+        </div>
+        <div id="agriculture" class="sector-content">
+            <div class="grid">
+                <div class="card"><h3>🌱 የማዳበሪያና ዘር ፍላጎት</h3><p>የአርሶ አደሮችን የግብዓት ፍላጎት ከቀበሌ መሰብሰቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የማዳበሪያና ዘር ፍላጎት ቅጽ', 'ግብርና ቢሮ')">ፍላጎት ይመዝግቡ</button></div>
+                <div class="card"><h3>🐄 የእንስሳት ጤና ሪፖርት</h3><p>የእንስሳት ህክምና እና የክትባት ዘመቻ ፈጣን ሪፖርት።</p><button type="button" class="btn-sm" onclick="openModal('የእንስሳት ጤና ሪፖርት', 'ግብርና ቢሮ')">ሪፖርት ይላኩ</button></div>
+                <div class="card"><h3>🌾 የሰብል ምርታማነት</h3><p>የወቅቱን የሰብል ሁኔታ እና የምርት ግምት መረጃ መላኪያ።</p><button type="button" class="btn-sm" onclick="openModal('የሰብል ምርታማነት ሪፖርት', 'ግብርና ቢሮ')">መረጃ ያስገቡ</button></div>
+            </div>
+        </div>
+    </section>
+
+    <footer><p>© 2026 ዘመናዊ ባለብዙ ዘርፍ ዲጂታል ፖርታል | መብቱ በህግ የተጠበቀ ነው።</p></footer>
+
+    <!-- የመረጃ መሙያ ቅጽ (Form Modal) -->
+    <div id="formModal" class="modal">
+        <div class="modal-box">
+            <span class="close-btn" onclick="closeModal('formModal')">&times;</span>
+            <h3 id="modalTitle" style="color:#0d47a1;">ዲጂታል ቅጽ</h3>
+            <p id="modalSector" style="color:#2e7d32; font-weight:bold; margin-bottom:12px; font-size:0.9rem;"></p>
+            <form onsubmit="submitForm(event)">
+                <input type="text" id="fName" placeholder="ሙሉ ስም / የተቋሙ ስም" required>
+                <input type="tel" id="fPhone" placeholder="ስልክ ቁጥር (09...)" required>
+                <input type="text" id="fLocation" placeholder="ወረዳ / ቀበሌ / ቅርንጫፍ" required>
+                <textarea id="fDetails" rows="3" placeholder="ዝርዝር መረጃውን እዚህ ይጻፉ..." required></textarea>
+                <button type="submit" class="btn" style="width:100%;">መረጃውን አስገባ (Submit)</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- የአስተዳዳሪ (Admin) መግቢያ እና መረጃ መመልከቻ -->
+    <div id="adminModal" class="modal">
+        <div class="modal-box admin-box">
+            <span class="close-btn" onclick="closeModal('adminModal')">&times;</span>
+            <h3 style="color:#0d47a1; margin-bottom:10px;">🔐 የአስተዳዳሪ (Admin) መረጃ መቆጣጠሪያ ገጽ</h3>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+                <button type="button" class="btn-sm" style="background:#2e7d32;" onclick="exportExcel()">📥 ወደ Excel አውርድ</button>
+                <button type="button" class="btn-sm" style="background:#c62828;" onclick="clearData()">🗑️ ሁሉንም መረጃ አጥፋ</button>
+            </div>
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr><th>ቀን</th><th>ዘርፍ</th><th>የቅጽ አይነት</th><th>ስም</th><th>ስልክ</th><th>አድራሻ</th><th>ዝርዝር መረጃ</th></tr>
+                    </thead>
+                    <tbody id="adminTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var ADMIN_PASS = "1234"; // የአስተዳዳሪ የይለፍ ቃል (Password)
+
+        function updateCount() {
+            var list = JSON.parse(localStorage.getItem('portal_records') || '[]');
+            document.getElementById('msgCount').innerText = list.length;
+        }
+        updateCount();
+
+        function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
+
+        function showSector(sectorId, btnElement) {
+            var contents = document.querySelectorAll('.sector-content');
+            for (var i = 0; i < contents.length; i++) { contents[i].classList.remove('active'); }
+            var buttons = document.querySelectorAll('.tab-btn');
+            for (var j = 0; j < buttons.length; j++) { buttons[j].classList.remove('active'); }
+            document.getElementById(sectorId).classList.add('active');
+            btnElement.classList.add('active');
+        }
+
+        function openModal(title, sector) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalSector').innerText = sector;
+            document.getElementById('formModal').style.display = 'flex';
+        }
+
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        function submitForm(event) {
+            event.preventDefault();
+            var record = {
+                date: new Date().toLocaleDateString('am-ET'),
+                sector: document.getElementById('modalSector').innerText,
+                formType: document.getElementById('modalTitle').innerText,
+                name: document.getElementById('fName').value,
+                phone: document.getElementById('fPhone').value,
+                location: document.getElementById('fLocation').value,
+                details: document.getElementById('fDetails').value
+            };
+            var list = JSON.parse(localStorage.getItem('portal_records') || '[]');
+            list.unshift(record);
+            localStorage.setItem('portal_records', JSON.stringify(list));
+            updateCount();
+            alert("✅ መረጃዎ በተሳካ ሁኔታ ተመዝግቧል! «🔐 መግቢያ» ውስጥ ማየት ይችላሉ።");
+            event.target.reset();
+            closeModal('formModal');
+        }
+
+        function openAdmin() {
+            var pass = prompt("የአስተዳዳሪ የይለፍ ቃል (Password) ያስገቡ (ለሙከራ: 1234)፦");
+            if (pass === ADMIN_PASS) {
+                var list = JSON.parse(localStorage.getItem('portal_records') || '[]');
+                var tbody = document.getElementById('adminTableBody');
+                tbody.innerHTML = "";
+                if (list.length === 0) {
+                    tbody.innerHTML = "<tr><td colspan='7' style='text-align:center;'>እስካሁን የገባ ምንም መረጃ የለም።</td></tr>";
+                } else {
+                    for (var i = 0; i < list.length; i++) {
+                        var r = list[i];
+                        tbody.innerHTML += "<tr><td>" + r.date + "</td><td>" + r.sector + "</td><td>" + r.formType + "</td><td>" + r.name + "</td><td>" + r.phone + "</td><td>" + r.location + "</td><td>" + r.details + "</td></tr>";
+                    }
+                }
+                document.getElementById('adminModal').style.display = 'flex';
+            } else if (pass !== null) {
+                alert("❌ የተሳሳተ የይለፍ ቃል!");
+            }
+        }
+
+        function exportExcel() {
+            var list = JSON.parse(localStorage.getItem('portal_records') || '[]');
+            if (list.length === 0) { alert("የሚወርድ መረጃ የለም!"); return; }
+            var csv = "\uFEFFቀን,ዘርፍ,የቅጽ አይነት,ስም,ስልክ,አድራሻ,ዝርዝር መረጃ\n";
+            for (var i = 0; i < list.length; i++) {
+                var r = list[i];
+                csv += '"' + r.date + '","' + r.sector + '","' + r.formType + '","' + r.name + '","' + r.phone + '","' + r.location + '","' + r.details + '"\n';
+            }
+            var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            var link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = "Portal_Reports.csv";
+            link.click();
+        }
+
+        function clearData() {
+            if (confirm("እርግጠኛ ነዎት ሁሉንም የተመዘገቡ መረጃዎች ማጥፋት ይፈልጋሉ?")) {
+                localStorage.removeItem('portal_records');
+                updateCount();
+                closeModal('adminModal');
+            }
+        }
+    </script>
+</body>
+</html>
