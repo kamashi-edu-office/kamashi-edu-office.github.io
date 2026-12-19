@@ -3,150 +3,171 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ዘመናዊ ባለብዙ ዘርፍ ዲጂታል የመረጃ መለዋወጫ ፖርታል</title>
+    <title>ዘመናዊ ባለብዙ ዘርፍ ዲጂታል ፖርታል</title>
     <style>
-        :root {
-            --primary: #0d47a1;
-            --secondary: #2e7d32;
-            --accent: #fbc02d;
-            --bg-light: #f4f7f6;
-            --text-dark: #222222;
-            --white: #ffffff;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; scroll-behavior: smooth; }
-        body { color: var(--text-dark); background-color: var(--white); line-height: 1.6; }
-        
-        .top-bar { background-color: var(--secondary); color: var(--white); padding: 6px 5%; font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-        header { background-color: var(--white); box-shadow: 0 2px 6px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        :root { --primary: #0d47a1; --secondary: #2e7d32; --accent: #fbc02d; --bg-light: #f4f7f6; --text-dark: #222; --white: #fff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, sans-serif; scroll-behavior: smooth; }
+        body { color: var(--text-dark); background: var(--white); line-height: 1.6; }
+        .top-bar { background: var(--secondary); color: var(--white); padding: 6px 5%; font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; }
+        header { background: var(--white); box-shadow: 0 2px 6px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
         .navbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 5%; max-width: 1200px; margin: auto; }
         .logo { display: flex; align-items: center; gap: 10px; }
-        .logo-icon { background-color: var(--primary); color: var(--white); width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
-        .logo-text h1 { font-size: 1rem; color: var(--primary); line-height: 1.3; }
+        .logo-icon { background: var(--primary); color: var(--white); width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+        .logo-text h1 { font-size: 1rem; color: var(--primary); }
         .logo-text p { font-size: 0.78rem; color: var(--secondary); font-weight: bold; }
-        
         .nav-links { list-style: none; display: flex; gap: 15px; align-items: center; }
         .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 0.9rem; }
         .menu-btn { display: none; background: none; border: 1px solid var(--primary); color: var(--primary); padding: 5px 10px; border-radius: 4px; font-size: 1.1rem; cursor: pointer; }
-        
-        .hero { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: var(--white); text-align: center; padding: 55px 5%; }
-        .hero h2 { font-size: 1.7rem; margin-bottom: 12px; }
-        .hero p { font-size: 0.98rem; max-width: 780px; margin: 0 auto 22px auto; }
-        .btn { display: inline-block; padding: 10px 22px; background-color: var(--accent); color: var(--text-dark); text-decoration: none; font-weight: bold; border-radius: 5px; border: none; cursor: pointer; font-size: 0.92rem; }
-        .btn-sm { padding: 8px 16px; font-size: 0.85rem; margin-top: 12px; background-color: var(--primary); color: var(--white); border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
-        .btn-sm:hover { background-color: var(--secondary); }
-
-        section { padding: 45px 5%; max-width: 1200px; margin: auto; }
-        .section-title { text-align: center; margin-bottom: 25px; }
-        .section-title h2 { font-size: 1.5rem; color: var(--primary); margin-bottom: 8px; }
-        .underline { width: 60px; height: 3px; background-color: var(--secondary); margin: auto; }
-
-        .sector-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 25px; }
-        .tab-btn { padding: 10px 16px; border: 2px solid var(--primary); background: var(--white); color: var(--primary); font-weight: bold; border-radius: 25px; cursor: pointer; font-size: 0.88rem; transition: 0.2s; }
-        .tab-btn.active, .tab-btn:hover { background: var(--primary); color: var(--white); }
-        
+        .hero { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: var(--white); text-align: center; padding: 50px 5%; }
+        .hero h2 { font-size: 1.6rem; margin-bottom: 10px; }
+        .hero p { font-size: 0.95rem; max-width: 750px; margin: 0 auto 20px; }
+        .btn { display: inline-block; padding: 10px 20px; background: var(--accent); color: var(--text-dark); text-decoration: none; font-weight: bold; border-radius: 5px; }
+        .btn-sm { padding: 8px 16px; font-size: 0.85rem; margin-top: 10px; background: var(--primary); color: var(--white); border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        section { padding: 40px 5%; max-width: 1200px; margin: auto; }
+        .section-title { text-align: center; margin-bottom: 20px; }
+        .section-title h2 { font-size: 1.45rem; color: var(--primary); }
+        .underline { width: 60px; height: 3px; background: var(--secondary); margin: 8px auto; }
+        .sector-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 20px; }
+        .tab-btn { padding: 9px 14px; border: 2px solid var(--primary); background: var(--white); color: var(--primary); font-weight: bold; border-radius: 25px; cursor: pointer; font-size: 0.85rem; }
+        .tab-btn.active { background: var(--primary); color: var(--white); }
         .sector-content { display: none; }
         .sector-content.active { display: block; }
-
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-        .card { background: var(--bg-light); padding: 20px; border-radius: 8px; border-top: 4px solid var(--primary); box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-        .card h3 { color: var(--primary); margin-bottom: 8px; font-size: 1.05rem; }
-
-        .modal { display: none; position: fixed; z-index: 999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); align-items: center; justify-content: center; padding: 15px; }
-        .modal-box { background: var(--white); padding: 25px; border-radius: 10px; width: 100%; max-width: 480px; position: relative; box-shadow: 0 5px 20px rgba(0,0,0,0.2); }
-        .close-btn { position: absolute; right: 15px; top: 10px; font-size: 1.5rem; cursor: pointer; color: #666; font-weight: bold; }
-        .modal-box h3 { color: var(--primary); margin-bottom: 10px; border-bottom: 2px solid var(--bg-light); padding-bottom: 8px; }
-        .modal-box input, .modal-box select, .modal-box textarea { width: 100%; padding: 10px; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 5px; font-size: 0.92rem; }
-
-        .bg-alt { background-color: var(--bg-light); max-width: 100%; }
-        .bg-alt .inner { max-width: 1200px; margin: auto; }
-        .white-card { background: var(--white); padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border-top: 4px solid var(--secondary); }
-        footer { background: var(--primary); color: var(--white); text-align: center; padding: 20px 5%; font-size: 0.9rem; margin-top: 30px; }
-
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+        .card { background: var(--bg-light); padding: 18px; border-radius: 8px; border-top: 4px solid var(--primary); }
+        .card h3 { color: var(--primary); margin-bottom: 6px; font-size: 1.05rem; }
+        .modal { display: none; position: fixed; z-index: 999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; padding: 15px; }
+        .modal-box { background: var(--white); padding: 22px; border-radius: 10px; width: 100%; max-width: 450px; position: relative; }
+        .close-btn { position: absolute; right: 15px; top: 10px; font-size: 1.5rem; cursor: pointer; font-weight: bold; }
+        .modal-box input, .modal-box textarea { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        footer { background: var(--primary); color: var(--white); text-align: center; padding: 18px; font-size: 0.88rem; margin-top: 25px; }
         @media (max-width: 768px) {
             .menu-btn { display: block; }
-            .nav-links { display: none; flex-direction: column; position: absolute; top: 66px; left: 0; width: 100%; background: var(--white); padding: 15px 5%; box-shadow: 0 4px 8px rgba(0,0,0,0.1); align-items: flex-start; }
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; width: 100%; background: var(--white); padding: 15px 5%; box-shadow: 0 4px 8px rgba(0,0,0,0.1); align-items: flex-start; }
             .nav-links.active { display: flex; }
         }
     </style>
 </head>
 <body>
-
     <div class="top-bar">
-        <span>📍 [የተቋሙ አድራሻ / ከተማ / ክልል እዚህ ይገባል]</span>
+        <span>📍 [የተቋሙ አድራሻ እዚህ ይገባል]</span>
         <span>📞 +251 9XX XXX XXX | ሰኞ - አርብ: 2:30 - 11:30</span>
     </div>
-
     <header>
         <div class="navbar">
             <div class="logo">
                 <div class="logo-icon">🏛️</div>
                 <div class="logo-text">
-                    <h1>[የተቋሙ / የመስሪያ ቤቱ ስም እዚህ ይገባል]</h1>
-                    <p>ዘመናዊ ባለብዙ ዘርፍ ዲጂታል የመረጃ መለዋወጫ ፖርታል</p>
+                    <h1>[የተቋሙ / የመስሪያ ቤቱ ስም]</h1>
+                    <p>ዘመናዊ ባለብዙ ዘርፍ ዲጂታል ፖርታል</p>
                 </div>
             </div>
             <button type="button" class="menu-btn" onclick="toggleMenu()">☰</button>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#home" onclick="toggleMenu()">ዋና ገጽ</a></li>
                 <li><a href="#sectors" onclick="toggleMenu()">የተቋማት ዘርፎች</a></li>
-                <li><a href="#about" onclick="toggleMenu()">ስለ ሲስተሙ</a></li>
-                <li><a href="#contact" onclick="toggleMenu()">ያግኙን</a></li>
-                <li><a href="javascript:void(0)" onclick="openModal('የአስተዳዳሪ መግቢያ (Admin Login)', 'አስተዳዳሪ')" style="background:#0d47a1; color:#ffffff; padding:6px 12px; border-radius:4px;">🔐 መግቢያ</a></li>
+                <li><a href="javascript:void(0)" onclick="openModal('የአስተዳዳሪ መግቢያ', 'አስተዳዳሪ')" style="background:#0d47a1; color:#fff; padding:6px 12px; border-radius:4px;">🔐 መግቢያ</a></li>
             </ul>
         </div>
     </header>
-
     <div class="hero" id="home">
         <h2>ቀልጣፋ፣ ወረቀት አልባ እና ዘመናዊ ዲጂታል አገልግሎት ለሁሉም ተቋማት!</h2>
-        <p>ይህ ዲጂታል ፖርታል ከ1ኛ ደረጃ እስከ ከፍተኛ ትምህርት ተቋማት፣ ለግል ኮሌጆች፣ ለጤና ጣቢያዎች፣ ለማዘጋጃ ቤቶች እና ለግብርና ቢሮዎች የተሟላ የመረጃ ልውውጥና የአገልግሎት አሰጣጥ ስርዓት ያቀርባል።</p>
-        <a href="#sectors" class="btn">ዘርፍዎን መርጠው አገልግሎቶችን ይመልከቱ</a>
+        <p>ለትምህርት ቤቶች (1ኛ-12ኛ)፣ ለኮሌጆች፣ ለጤና ጣቢያዎች፣ ለማዘጋጃ ቤቶች እና ለግብርና ቢሮዎች የተሟላ የመረጃ ልውውጥ ስርዓት።</p>
+        <a href="#sectors" class="btn">ዘርፍዎን ይምረጡ</a>
     </div>
-
     <section id="sectors">
         <div class="section-title">
             <h2>የተቋማት ዘርፎች እና ዲጂታል አገልግሎቶች</h2>
             <div class="underline"></div>
-            <p style="margin-top:8px; font-size:0.9rem; color:#555;">የሚፈልጉትን የተቋም አይነት ከታች ይምረጡ</p>
         </div>
-
         <div class="sector-tabs">
-            <button type="button" class="tab-btn active" onclick="showSector('schools', this)">🎓 ትምህርት (1ኛ-12ኛ ክፍል)</button>
-            <button type="button" class="tab-btn" onclick="showSector('colleges', this)">🏛️ ኮሌጆችና ከፍተኛ ትምህርት</button>
-            <button type="button" class="tab-btn" onclick="showSector('health', this)">🏥 ጤና ጣቢያዎችና ክሊኒኮች</button>
+            <button type="button" class="tab-btn active" onclick="showSector('schools', this)">🎓 ትምህርት (1ኛ-12ኛ)</button>
+            <button type="button" class="tab-btn" onclick="showSector('colleges', this)">🏛️ ኮሌጆች</button>
+            <button type="button" class="tab-btn" onclick="showSector('health', this)">🏥 ጤና ጣቢያ</button>
             <button type="button" class="tab-btn" onclick="showSector('municipality', this)">🏢 ማዘጋጃ ቤት</button>
             <button type="button" class="tab-btn" onclick="showSector('agriculture', this)">🌾 ግብርና ቢሮ</button>
         </div>
-
         <div id="schools" class="sector-content active">
             <div class="grid">
-                <div class="card">
-                    <h3>📝 የተማሪዎች ኦንላይን ምዝገባ</h3>
-                    <p>አዲስ ተማሪዎችን መመዝገብ፣ የነባር ተማሪዎችን መረጃ መያዝ እና ትምህርት ያቋረጡ ተማሪዎችን መከታተል።</p>
-                    <button type="button" class="btn-sm" onclick="openModal('የተማሪዎች ኦንላይን መመዝገቢያ ቅጽ', 'ትምህርት ቤት')">ቅጹን ይክፈቱ</button>
-                </div>
-                <div class="card">
-                    <h3>📊 የውጤትና የአቴንዳንስ ክትትል</h3>
-                    <p>የተማሪዎችን የፈተና ውጤት፣ የክፍል መገኘት (Attendance) እና የስነ-ምግባር መረጃ ለወላጆች ማሳወቅ።</p>
-                    <button type="button" class="btn-sm" onclick="openModal('የተማሪዎች ውጤትና አቴንዳንስ መላኪያ', 'ትምህርት ቤት')">መረጃ ይላኩ</button>
-                </div>
-                <div class="card">
-                    <h3>👨‍🏫 የመምህራን ሙያ ፈቃድና ሪፖርት</h3>
-                    <p>የመምህራን ምዘና፣ የሙያ ፈቃድ እድሳት እና የትምህርት ቤቶች ወቅታዊ ሪፖርት መለዋወጫ።</p>
-                    <button type="button" class="btn-sm" onclick="openModal('የመምህራን ሙያ ፈቃድ እና ሪፖርት ቅጽ', 'ትምህርት ቤት')">ሪፖርት ያስገቡ</button>
-                </div>
+                <div class="card"><h3>📝 የተማሪዎች ኦንላይን ምዝገባ</h3><p>አዲስ፣ ነባር እና ትምህርት ያቋረጡ ተማሪዎች መረጃ መመዝገቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የተማሪዎች ኦንላይን ምዝገባ', 'ትምህርት ቤት')">ቅጹን ይክፈቱ</button></div>
+                <div class="card"><h3>📊 የውጤትና የአቴንዳንስ ክትትል</h3><p>የተማሪዎችን ውጤት እና መገኘት ለወላጆች ማሳወቂያ።</p><button type="button" class="btn-sm" onclick="openModal('የውጤትና አቴንዳንስ መላኪያ', 'ትምህርት ቤት')">መረጃ ይላኩ</button></div>
+                <div class="card"><h3>👨‍🏫 የመምህራን ሙያ ፈቃድ</h3><p>የመምህራን ምዘና እና የሙያ ፈቃድ እድሳት ሪፖርት።</p><button type="button" class="btn-sm" onclick="openModal('የመምህራን ሙያ ፈቃድ ቅጽ', 'ትምህርት ቤት')">ሪፖርት ያስገቡ</button></div>
             </div>
         </div>
-
         <div id="colleges" class="sector-content">
             <div class="grid">
-                <div class="card">
-                    <h3>🎓 የኮሌጅ አዲስ አመልካቾች ምዝገባ</h3>
-                    <p>ለግልና ለመንግስት ኮሌጆች ተማሪዎች በዲግሪ እና በቴክኒክና ሙያ ዘርፎች በኦንላይን የሚመዘገቡበት።</p>
-                    <button type="button" class="btn-sm" onclick="openModal('የኮሌጅ ተማሪዎች ማመልከቻ ቅጽ', 'ኮሌጅ')">አሁን ይመዝገቡ</button>
-                </div>
-                <div class="card">
-                    <h3>💳 የትምህርት ክፍያና ምዝገባ ክትትል</h3>
-                    <p>የሴሚስተር ምዝገባ፣ የኮርስ መምረጫ እና የወርሃዊ ክፍያ (Tuition Fee) ደረሰኝ ማረጋገጫ።</p>
-                    <button type="button" class="btn-sm" onclick="openModal('የኮሌጅ ክፍያ እና ኮርስ ምዝገባ ቅጽ', 'ኮሌጅ')">ቅጹን ይክፈቱ</button>
-                </div>
-                <div class="card">
+                <div class="card"><h3>🎓 የኮሌጅ አመልካቾች ምዝገባ</h3><p>በዲግሪ እና በቴክኒክና ሙያ ዘርፎች በኦንላይን መመዝገቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የኮሌጅ ማመልከቻ ቅጽ', 'ኮሌጅ')">አሁን ይመዝገቡ</button></div>
+                <div class="card"><h3>💳 የትምህርት ክፍያ ክትትል</h3><p>የሴሚስተር ምዝገባ እና የወርሃዊ ክፍያ ደረሰኝ ማረጋገጫ።</p><button type="button" class="btn-sm" onclick="openModal('የኮሌጅ ክፍያ መመዝገቢያ', 'ኮሌጅ')">ቅጹን ይክፈቱ</button></div>
+                <div class="card"><h3>📜 ትራንስክሪፕት ጥያቄ</h3><p>ኦፊሻል ትራንስክሪፕት እና የትምህርት ማስረጃ መጠየቂያ።</p><button type="button" class="btn-sm" onclick="openModal('ትራንስክሪፕት መጠየቂያ', 'ኮሌጅ')">ጥያቄ ያቅርቡ</button></div>
+            </div>
+        </div>
+        <div id="health" class="sector-content">
+            <div class="grid">
+                <div class="card"><h3>🩺 የታካሚዎች ቀጠሮ</h3><p>ወረፋ ሳይጠብቁ የህክምና ቀጠሮ በኦንላይን መያዣ።</p><button type="button" class="btn-sm" onclick="openModal('የህክምና ቀጠሮ መያዣ', 'ጤና ጣቢያ')">ቀጠሮ ይያዙ</button></div>
+                <div class="card"><h3>💊 የመድኃኒት ሪፖርት</h3><p>ከጤና ኬላዎች የሚላክ የመድኃኒት ክምችት እና እጥረት ሪፖርት።</p><button type="button" class="btn-sm" onclick="openModal('የመድኃኒት ፍላጎት ሪፖርት', 'ጤና ጣቢያ')">ሪፖርት ይላኩ</button></div>
+                <div class="card"><h3>👶 የእናቶችና ህጻናት ክትባት</h3><p>የክትባት ቀጠሮ እና የወሊድ አገልግሎት ወርሃዊ መረጃ።</p><button type="button" class="btn-sm" onclick="openModal('የክትባት መረጃ መመዝገቢያ', 'ጤና ጣቢያ')">መረጃ ያስገቡ</button></div>
+            </div>
+        </div>
+        <div id="municipality" class="sector-content">
+            <div class="grid">
+                <div class="card"><h3>🪪 መታወቂያና ወሳኝ ኩነት</h3><p>የነዋሪነት መታወቂያ፣ የልደትና የጋብቻ ሰርተፍኬት መጠየቂያ።</p><button type="button" class="btn-sm" onclick="openModal('የመታወቂያ/ወሳኝ ኩነት ጥያቄ', 'ማዘጋጃ ቤት')">ማመልከቻ ይሙሉ</button></div>
+                <div class="card"><h3>🏗️ የመሬትና ግንባታ ፈቃድ</h3><p>የግንባታ ፈቃድ እድሳት እና የቦታ ይዞታ ማረጋገጫ ጥያቄ።</p><button type="button" class="btn-sm" onclick="openModal('የግንባታ ፈቃድ ጥያቄ', 'ማዘጋጃ ቤት')">ጥያቄ ያቅርቡ</button></div>
+                <div class="card"><h3>🏪 የንግድ ፈቃድና ቅሬታ</h3><p>የንግድ ቦታ እድሳት እና የመሰረተ ልማት ቅሬታ ማቅረቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የንግድ ፈቃድ/ቅሬታ ቅጽ', 'ማዘጋጃ ቤት')">ቅሬታ ይላኩ</button></div>
+            </div>
+        </div>
+        <div id="agriculture" class="sector-content">
+            <div class="grid">
+                <div class="card"><h3>🌱 የማዳበሪያና ዘር ፍላጎት</h3><p>የአርሶ አደሮችን የግብዓት ፍላጎት ከቀበሌ መሰብሰቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የማዳበሪያና ዘር ፍላጎት ቅጽ', 'ግብርና ቢሮ')">ፍላጎት ይመዝግቡ</button></div>
+                <div class="card"><h3>🐄 የእንስሳት ጤና ሪፖርት</h3><p>የእንስሳት ህክምና እና የክትባት ዘመቻ ፈጣን ሪፖርት።</p><button type="button" class="btn-sm" onclick="openModal('የእንስሳት ጤና ሪፖርት', 'ግብርና ቢሮ')">ሪፖርት ይላኩ</button></div>
+                <div class="card"><h3>🌾 የሰብል ምርታማነት</h3><p>የወቅቱን የሰብል ሁኔታ እና የምርት ግምት መረጃ መላኪያ።</p><button type="button" class="btn-sm" onclick="openModal('የሰብል ምርታማነት ሪፖርት', 'ግብርና ቢሮ')">መረጃ ያስገቡ</button></div>
+            </div>
+        </div>
+    </section>
+
+    <footer><p>© 2026 ዘመናዊ ባለብዙ ዘርፍ ዲጂታል ፖርታል | መብቱ በህግ የተጠበቀ ነው።</p></footer>
+
+    <div id="formModal" class="modal">
+        <div class="modal-box">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 id="modalTitle">ዲጂታል ቅጽ</h3>
+            <p id="modalSector" style="color:#2e7d32; font-weight:bold; margin-bottom:12px; font-size:0.9rem;"></p>
+            <form onsubmit="submitForm(event)">
+                <input type="text" id="fName" placeholder="ሙሉ ስም / የተቋሙ ስም" required>
+                <input type="tel" placeholder="ስልክ ቁጥር (09...)" required>
+                <input type="text" placeholder="ወረዳ / ቀበሌ / ቅርንጫፍ" required>
+                <textarea rows="3" placeholder="ዝርዝር መረጃውን እዚህ ይጻፉ..." required></textarea>
+                <button type="submit" class="btn" style="width:100%;">መረጃውን አስገባ (Submit)</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+        function showSector(sectorId, btnElement) {
+            var contents = document.querySelectorAll('.sector-content');
+            for (var i = 0; i < contents.length; i++) { contents[i].classList.remove('active'); }
+            var buttons = document.querySelectorAll('.tab-btn');
+            for (var j = 0; j < buttons.length; j++) { buttons[j].classList.remove('active'); }
+            document.getElementById(sectorId).classList.add('active');
+            btnElement.classList.add('active');
+        }
+        function openModal(title, sector) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalSector').innerText = "ዘርፍ፦ " + sector;
+            document.getElementById('formModal').style.display = 'flex';
+        }
+        function closeModal() {
+            document.getElementById('formModal').style.display = 'none';
+        }
+        function submitForm(event) {
+            event.preventDefault();
+            var name = document.getElementById('fName').value;
+            var title = document.getElementById('modalTitle').innerText;
+            alert("✅ እናመሰግናለን " + name + "!\n\nየ«" + title + "» መረጃዎ በተሳካ ሁኔታ ተልኳል።");
+            event.target.reset();
+            closeModal();
+        }
+    </script>
+</body>
+</html>
