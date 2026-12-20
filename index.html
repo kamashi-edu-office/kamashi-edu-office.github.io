@@ -296,3 +296,192 @@
                 formType: "ቅፅ ጡም/1",
                 name: fullName.trim(),
                 phone: document.getElementById('t_rPhone').value,
+        <div id="schools" class="sector-content"><div class="grid"><div class="card"><h3>📝 የተማሪዎች ምዝገባ</h3><p>አዲስ፣ ነባርና ያቋረጡ ተማሪዎች መመዝገቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የተማሪዎች ምዝገባ', 'ትምህርት')">ቅጹን ይክፈቱ</button></div><div class="card"><h3>📊 የውጤትና አቴንዳንስ</h3><p>የተማሪዎች ውጤትና መገኘት ማሳወቂያ።</p><button type="button" class="btn-sm" onclick="openModal('የውጤትና አቴንዳንስ', 'ትምህርት')">መረጃ ይላኩ</button></div></div></div>
+        <div id="colleges" class="sector-content"><div class="grid"><div class="card"><h3>🎓 የኮሌጅ ምዝገባ</h3><p>በዲግሪና ቴክኒክና ሙያ መመዝገቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የኮሌጅ ምዝገባ', 'ኮሌጅ')">ይመዝገቡ</button></div><div class="card"><h3>💳 ክፍያና ትራንስክሪፕት</h3><p>የክፍያ ደረሰኝና የትምህርት ማስረጃ ጥያቄ።</p><button type="button" class="btn-sm" onclick="openModal('የኮሌጅ ክፍያ/ማስረጃ', 'ኮሌጅ')">ጥያቄ ያቅርቡ</button></div></div></div>
+        <div id="health" class="sector-content"><div class="grid"><div class="card"><h3>🩺 የታካሚ ቀጠሮ</h3><p>የህክምና ቀጠሮ መያዣ።</p><button type="button" class="btn-sm" onclick="openModal('የታካሚ ቀጠሮ', 'ጤና ጣቢያ')">ቀጠሮ ይያዙ</button></div><div class="card"><h3>💊 የመድኃኒት ሪፖርት</h3><p>የመድኃኒት ክምችትና እጥረት ሪፖርት።</p><button type="button" class="btn-sm" onclick="openModal('የመድኃኒት ሪፖርት', 'ጤና ጣቢያ')">ሪፖርት ይላኩ</button></div></div></div>
+        <div id="municipality" class="sector-content"><div class="grid"><div class="card"><h3>🪪 መታወቂያና ወሳኝ ኩነት</h3><p>የነዋሪነት መታወቂያ፣ ልደትና ጋብቻ ምዝገባ።</p><button type="button" class="btn-sm" onclick="openModal('መታወቂያ/ወሳኝ ኩነት', 'ማዘጋጃ ቤት')">ያመልክቱ</button></div><div class="card"><h3>🏗️ መሬትና ንግድ ፈቃድ</h3><p>የግንባታና ንግድ ፈቃድ ጥያቄ።</p><button type="button" class="btn-sm" onclick="openModal('መሬትና ንግድ ፈቃድ', 'ማዘጋጃ ቤት')">ጥያቄ ይላኩ</button></div></div></div>
+        <div id="agriculture" class="sector-content"><div class="grid"><div class="card"><h3>🌱 ማዳበሪያና ዘር ፍላጎት</h3><p>የአርሶ አደሮች ግብዓት ፍላጎት መመዝገቢያ።</p><button type="button" class="btn-sm" onclick="openModal('ማዳበሪያና ዘር ፍላጎት', 'ግብርና')">ይመዝግቡ</button></div><div class="card"><h3>🐄 እንስሳት ጤናና ሰብል</h3><p>የእንስሳት ክትባትና ሰብል ምርታማነት ሪፖርት።</p><button type="button" class="btn-sm" onclick="openModal('እንስሳት ጤናና ሰብል', 'ግብርና')">ሪፖርት ይላኩ</button></div></div></div>
+    </section>
+    <footer><p>© 2026 ባለብዙ ዘርፍ ዲጂታል ፖርታል</p></footer>
+
+    <!-- ሙሉ ቅፅ ጡም/1 (ሀ፣ ለ፣ ሐ ክፍሎች) -->
+    <div id="tum1Modal" class="modal">
+        <div class="modal-box">
+            <span class="close-btn" onclick="closeModal('tum1Modal')">&times;</span>
+            <div style="text-align:center; border-bottom:2px solid #0d47a1; padding-bottom:8px; margin-bottom:10px;">
+                <span style="font-size:1.8rem;">🇪🇹</span>
+                <p style="font-size:0.8rem; font-weight:bold; color:#0d47a1;">የኢትዮጵያ ፌደራላዊ ዴሞክራሲያዊ ሪፐብሊክ<br>የመንግስት ሰራተኞች ማህበራዊ ዋስትና ኤጀንሲ</p>
+                <h3 style="color:#2e7d32; font-size:0.98rem;">የመንግስት ሰራተኞች የግል፣ የአገልግሎትና ቤተሰብ ሁኔታ (ቅፅ ጡም/1)</h3>
+            </div>
+            <form onsubmit="submitTum1(event)">
+                <div class="form-row">
+                    <input type="text" id="t_pensionId" placeholder="የጡረታ መለያ ቁጥር" required>
+                    <input type="text" id="t_regNo" placeholder="ምዝገባ ቁጥር">
+                    <input type="text" id="t_branchRegNo" placeholder="የቅርንጫፍ መ/ቤት ምዝገባ ቁጥር">
+                </div>
+                <div class="photo-box">
+                    <label style="font-weight:bold; font-size:0.84rem; color:#0d47a1;">📸 የባለታሪኩ ፎቶግራፍ (ፎቶ ያንሱ / ይምረጡ)</label>
+                    <input type="file" accept="image/*" capture="user" onchange="previewImg(this, 'prevEmp')">
+                    <img id="prevEmp" class="photo-prev" alt="ፎቶ">
+                </div>
+                <div class="sec-head">1 & 2. የመስሪያ ቤቱ መረጃ</div>
+                <div class="form-row"><input type="text" id="t_orgName" placeholder="1. የድርጅቱ/መ/ቤቱ ስም" required><input type="text" id="t_orgPo" placeholder="ፖ.ሳ.ቁ"><input type="tel" id="t_orgPhone" placeholder="ስልክ ቁጥር"></div>
+                <div class="form-row"><input type="text" id="t_branchName" placeholder="2. የቅርንጫፍ መ/ቤት ስም"><input type="text" id="t_branchPo" placeholder="ፖ.ሳ.ቁ"><input type="tel" id="t_branchPhone" placeholder="ስልክ ቁጥር"></div>
+
+                <div class="sec-head">ሀ/ የሰራተኛው የግል ሁኔታ</div>
+                <div class="form-row">
+                    <input type="text" id="t_fullName" placeholder="3. ስም" required>
+                    <input type="text" id="t_title" placeholder="ማዕረግ">
+                    <select id="t_gender" required><option value="">ፆታ</option><option value="ወንድ">ወንድ</option><option value="ሴት">ሴት</option></select>
+                </div>
+                <div class="form-row"><input type="text" id="t_fatherName" placeholder="4. የአባት ሙሉ ስም" required><input type="text" id="t_motherName" placeholder="5. የእናት ሙሉ ስም" required></div>
+                <div class="form-row"><input type="number" id="t_bDay" placeholder="6. የልደት ቀን" min="1" max="31" required><input type="text" id="t_bMonth" placeholder="ወር" required><input type="number" id="t_bYear" placeholder="ዓ.ም" required></div>
+                <div class="form-row"><input type="text" id="t_bRegion" placeholder="7. የልደት ክልል" required><input type="text" id="t_bZone" placeholder="ዞን"><input type="text" id="t_bWoreda" placeholder="ወረዳ"><input type="text" id="t_bKebele" placeholder="ቀበሌ"></div>
+                <select id="t_citizenship" onchange="document.getElementById('citDoc').style.display=(this.value==='በህጋዊ ፈቃድ')?'block':'none'">
+                    <option value="በትውልድ">8. ዜግነት፦ በትውልድ</option>
+                    <option value="በህጋዊ ፈቃድ">8. ዜግነት፦ በህጋዊ ፈቃድ (ማስረጃ ይያያዝ)</option>
+                </select>
+                <div id="citDoc" class="photo-box" style="display:none; border-color:#2e7d32;"><label style="font-size:0.82rem; font-weight:bold;">📎 የህጋዊ ፈቃድ ማስረጃ (ፎቶ/ፋይል)</label><input type="file" accept="image/*,.pdf"></div>
+                <div class="form-row"><input type="text" id="t_rRegion" placeholder="9. መኖሪያ ክልል" required><input type="text" id="t_rZone" placeholder="ዞን"><input type="text" id="t_rWoreda" placeholder="ወረዳ"><input type="text" id="t_rKebele" placeholder="ቀበሌ"></div>
+                <div class="form-row"><input type="text" id="t_rPo" placeholder="ፖ.ሳ.ቁ"><input type="tel" id="t_rPhone" placeholder="የግል ስልክ ቁጥር" required></div>
+                <div class="sec-head">ለ/ የአገልግሎት ሁኔታ (10. አገልግሎት የተፈጸመባቸው መስሪያ ቤቶች)</div>
+                <div style="overflow-x:auto;">
+                    <table id="serviceTable">
+                        <thead>
+                            <tr>
+                                <th rowspan="3">ተ.ቁ</th>
+                                <th rowspan="3">የመስሪያ ቤቱ ስም</th>
+                                <th rowspan="3">የስራው መደብ</th>
+                                <th colspan="2">የወር ደመወዝ</th>
+                                <th colspan="6">የአገልግሎቱ ዘመን</th>
+                            </tr>
+                            <tr>
+                                <th rowspan="2">ብር</th>
+                                <th rowspan="2">ሳንቲም</th>
+                                <th colspan="3">መነሻ</th>
+                                <th colspan="3">መድረሻ</th>
+                            </tr>
+                            <tr>
+                                <th>ቀን</th><th>ወር</th><th>ዘመን</th>
+                                <th>ቀን</th><th>ወር</th><th>ዘመን</th>
+                            </tr>
+                        </thead>
+                        <tbody id="serviceBody">
+                            <tr>
+                                <td>1</td>
+                                <td><input type="text" class="s-org" placeholder="መ/ቤት"></td>
+                                <td><input type="text" class="s-pos" placeholder="መደብ"></td>
+                                <td><input type="number" class="s-birr" placeholder="ብር"></td>
+                                <td><input type="number" class="s-cent" placeholder="00"></td>
+                                <td><input type="number" placeholder="ቀን"></td><td><input type="text" placeholder="ወር"></td><td><input type="number" placeholder="ዓ.ም"></td>
+                                <td><input type="number" placeholder="ቀን"></td><td><input type="text" placeholder="ወር"></td><td><input type="number" placeholder="ዓ.ም"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button type="button" class="btn-sm" style="background:#2e7d32; margin-bottom:10px;" onclick="addServiceRow()">+ ሌላ መስሪያ ቤት ጨምር</button>
+
+                <div class="sec-head">ሐ/ የቤተሰብ ሁኔታ (የሚስት ወይም የባል መረጃ)</div>
+                <div class="photo-box">
+                    <label style="font-weight:bold; font-size:0.84rem; color:#0d47a1;">📸 የሚስት ወይም የባል ፎቶግራፍ (ፎቶ ያንሱ / ከፋይል ይጫኑ)</label>
+                    <input type="file" accept="image/*" capture="user" onchange="previewImg(this, 'prevSpouse')">
+                    <img id="prevSpouse" class="photo-prev" alt="የባል/ሚስት ፎቶ">
+                </div>
+                <input type="text" id="t_spouseName" placeholder="11. የሚስት / የባል ሙሉ ስም">
+                <div class="form-row">
+                    <input type="number" placeholder="12. የተወለደበት/ችበት ቀን" min="1" max="31">
+                    <input type="text" placeholder="ወር">
+                    <input type="number" placeholder="ዓ.ም">
+                </div>
+                <div class="form-row">
+                    <input type="text" placeholder="13. የሚሰራበት/የምትሰራበት መስሪያ ቤት ስም">
+                    <input type="text" placeholder="14. ጋብቻ የተፈጸመበት ስፍራ / መስሪያ ቤት">
+                </div>
+                <div class="photo-box" style="border-color:#2e7d32;">
+                    <label style="font-weight:bold; font-size:0.84rem; color:#2e7d32;">📎 የጋብቻ ውል / የምስክር ወረቀት ፎቶ ኮፒ (ፎቶ ያንሱ / ከፋይል ይጫኑ)</label>
+                    <input type="file" accept="image/*,.pdf" capture="environment">
+                </div>
+
+                <label style="font-size:0.85rem; font-weight:bold; color:#0d47a1;">ጋብቻው ሲፈጸም የነበሩ 4 ሽማግሌዎች (ስም፣ ፎቶ እና ዲጂታል ፊርማ/አሻራ)፦</label>
+                <div class="grid" style="margin:8px 0;">
+                    <div class="card" style="padding:10px;"><input type="text" placeholder="1ኛ ሽማግሌ ሙሉ ስም"><input type="file" accept="image/*" capture="user"><canvas id="sig1" class="sig-pad"></canvas><button type="button" onclick="clearSig('sig1')" style="font-size:0.75rem;">ፊርማ አጽዳ</button></div>
+                    <div class="card" style="padding:10px;"><input type="text" placeholder="2ኛ ሽማግሌ ሙሉ ስም"><input type="file" accept="image/*" capture="user"><canvas id="sig2" class="sig-pad"></canvas><button type="button" onclick="clearSig('sig2')" style="font-size:0.75rem;">ፊርማ አጽዳ</button></div>
+                    <div class="card" style="padding:10px;"><input type="text" placeholder="3ኛ ሽማግሌ ሙሉ ስም"><input type="file" accept="image/*" capture="user"><canvas id="sig3" class="sig-pad"></canvas><button type="button" onclick="clearSig('sig3')" style="font-size:0.75rem;">ፊርማ አጽዳ</button></div>
+                    <div class="card" style="padding:10px;"><input type="text" placeholder="4ኛ ሽማግሌ ሙሉ ስም"><input type="file" accept="image/*" capture="user"><canvas id="sig4" class="sig-pad"></canvas><button type="button" onclick="clearSig('sig4')" style="font-size:0.75rem;">ፊርማ አጽዳ</button></div>
+                </div>
+
+                <div class="sec-head">የልጆች ሁኔታ (15. ዕድሜያቸው ከ18 ዓመት በታች የሆኑ ልጆች)</div>
+                <div class="photo-box">
+                    <label style="font-weight:bold; font-size:0.84rem; color:#0d47a1;">📸 የልጆች ሁለት ጉርድ ፎቶ (ፎቶ ያንሱ / ከፋይል ይጫኑ)</label>
+                    <input type="file" accept="image/*" multiple capture="user">
+                </div>
+                <div style="overflow-x:auto;">
+                    <table id="childTable">
+                        <thead>
+                            <tr><th>ተ.ቁ</th><th>ሙሉ ስም</th><th>የልደት ቀን/ወር/ዓ.ም</th><th>ፆታ</th><th>የአባት ወይም የእናት ስም</th></tr>
+                        </thead>
+                        <tbody id="childBody">
+                            <tr>
+                                <td>1</td>
+                                <td><input type="text" placeholder="የልጁ ሙሉ ስም"></td>
+                                <td><input type="text" placeholder="ቀን/ወር/ዓ.ም"></td>
+                                <td><select><option value="">ፆታ</option><option value="ወንድ">ወንድ</option><option value="ሴት">ሴት</option></select></td>
+                                <td><input type="text" placeholder="የወላጅ ስም"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button type="button" class="btn-sm" style="background:#2e7d32; margin-bottom:12px;" onclick="addChildRow()">+ ሌላ ልጅ ጨምር</button>
+
+                <button type="submit" class="btn" style="width:100%; font-size:1rem;">ቅፅ ጡም/1 መዝግብና ላክ</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="formModal" class="modal">
+        <div class="modal-box" style="max-width:460px;">
+            <span class="close-btn" onclick="closeModal('formModal')">&times;</span>
+            <h3 id="modalTitle" style="color:#0d47a1;">ዲጂታል ቅጽ</h3>
+            <p id="modalSector" style="color:#2e7d32; font-weight:bold; margin-bottom:10px; font-size:0.9rem;"></p>
+            <form onsubmit="submitForm(event)">
+                <input type="text" id="fName" placeholder="ሙሉ ስም / የተቋሙ ስም" required>
+                <input type="tel" id="fPhone" placeholder="ስልክ ቁጥር (09...)" required>
+                <input type="text" id="fLocation" placeholder="ወረዳ / ቀበሌ" required>
+                <textarea id="fDetails" rows="3" placeholder="ዝርዝር መረጃ..." required></textarea>
+                <button type="submit" class="btn" style="width:100%;">መረጃውን አስገባ (Submit)</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="adminModal" class="modal">
+        <div class="modal-box" style="max-width:950px;">
+            <span class="close-btn" onclick="closeModal('adminModal')">&times;</span>
+            <h3 style="color:#0d47a1; margin-bottom:10px;">🔐 የአስተዳዳሪ (Admin) መረጃ መቆጣጠሪያ ገጽ</h3>
+            <div style="display:flex; gap:10px; margin-bottom:10px;">
+                <button type="button" class="btn-sm" style="background:#2e7d32;" onclick="exportExcel()">📥 ወደ Excel አውርድ</button>
+                <button type="button" class="btn-sm" style="background:#c62828;" onclick="clearData()">🗑️ ሁሉንም አጥፋ</button>
+            </div>
+            <div style="overflow-x:auto;"><table><thead><tr><th>ቀን</th><th>ዘርፍ</th><th>ቅጽ</th><th>ስም</th><th>ስልክ</th><th>አድራሻ</th><th>ዝርዝር</th></tr></thead><tbody id="adminTableBody"></tbody></table></div>
+        </div>
+    </div>
+
+    <script>
+        var ADMIN_PASS = "1234";
+        function updateCount() { document.getElementById('msgCount').innerText = JSON.parse(localStorage.getItem('portal_records') || '[]').length; }
+        updateCount();
+        function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
+        function showSector(id, btn) {
+            document.querySelectorAll('.sector-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active'); btn.classList.add('active');
+        }
+        function openModal(t, s) { document.getElementById('modalTitle').innerText = t; document.getElementById('modalSector').innerText = s; document.getElementById('formModal').style.display = 'flex'; }
+        function openTum1Modal() { document.getElementById('tum1Modal').style.display = 'flex'; initSigs(); }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+        function previewImg(inp, imgId) {
+            var img = document.getElementById(imgId);
+            if (inp.files && inp.files[0]) { var r = new FileReader(); r.onload = function(e) { img.src = e.target.result; img.style.display = 'block'; }; r.readAsDataURL(inp.files[0]); }
+        }
+        function addServiceRow() {
+            var tb = document.getElementById('serviceBody'); var n = tb.rows.length + 1;
+            var row = tb.insertRow();
