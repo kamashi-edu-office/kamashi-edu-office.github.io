@@ -1,120 +1,250 @@
 <!DOCTYPE html>
 <html lang="am">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ዘመናዊ ባለብዙ ዘርፍ ዲጂታል ፖርታል</title>
-<style>
-:root{--p:#0d47a1;--s:#2e7d32;--a:#fbc02d;--bg:#f4f7f6;--t:#222;--w:#fff}
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
-body{color:var(--t);background:var(--w);line-height:1.5}
-.top-bar{background:var(--s);color:var(--w);padding:6px 5%;font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap}
-header{background:var(--w);box-shadow:0 2px 6px rgba(0,0,0,.1);position:sticky;top:0;z-index:100}
-.navbar{display:flex;justify-content:space-between;align-items:center;padding:10px 5%;max-width:1200px;margin:auto}
-.logo{display:flex;align-items:center;gap:10px}
-.logo-icon{background:var(--p);color:var(--w);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
-.logo-text h1{font-size:.98rem;color:var(--p)}
-.logo-text p{font-size:.75rem;color:var(--s);font-weight:700}
-.nav-links{list-style:none;display:flex;gap:14px;align-items:center}
-.nav-links a{text-decoration:none;color:var(--t);font-weight:600;font-size:.88rem}
-.menu-btn{display:none;background:none;border:1px solid var(--p);color:var(--p);padding:5px 10px;border-radius:4px;font-size:1.1rem;cursor:pointer}
-.hero{background:linear-gradient(135deg,var(--p),var(--s));color:var(--w);text-align:center;padding:40px 5%}
-.hero h2{font-size:1.5rem;margin-bottom:8px}
-.hero p{font-size:.92rem;max-width:750px;margin:0 auto 18px}
-.btn{display:inline-block;padding:10px 20px;background:var(--a);color:var(--t);text-decoration:none;font-weight:700;border-radius:5px;border:none;cursor:pointer}
-.btn-sm{padding:7px 14px;font-size:.84rem;margin-top:8px;background:var(--p);color:var(--w);border:none;border-radius:4px;cursor:pointer;font-weight:700}
-section{padding:35px 5%;max-width:1200px;margin:auto}
-.section-title{text-align:center;margin-bottom:18px}
-.section-title h2{font-size:1.4rem;color:var(--p)}
-.underline{width:60px;height:3px;background:var(--s);margin:6px auto}
-.sector-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:18px}
-.tab-btn{padding:8px 13px;border:2px solid var(--p);background:var(--w);color:var(--p);font-weight:700;border-radius:25px;cursor:pointer;font-size:.83rem}
-.tab-btn.active{background:var(--p);color:var(--w)}
-.sector-content{display:none}
-.sector-content.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
-.card{background:var(--bg);padding:16px;border-radius:8px;border-top:4px solid var(--p)}
-.card h3{color:var(--p);margin-bottom:6px;font-size:1.02rem}
-.modal{display:none;position:fixed;z-index:999;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.65);align-items:center;justify-content:center;padding:8px;overflow-y:auto}
-.modal-box{background:var(--w);padding:18px;border-radius:10px;width:100%;max-width:850px;position:relative;max-height:94vh;overflow-y:auto}
-.close-btn{position:absolute;right:15px;top:8px;font-size:1.6rem;cursor:pointer;font-weight:700;color:#444}
-.modal-box input,.modal-box select,.modal-box textarea{width:100%;padding:8px;margin-bottom:8px;border:1px solid #ccc;border-radius:4px;font-size:.86rem}
-.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-.sec-head{background:#e3f2fd;color:var(--p);padding:7px 10px;font-weight:700;border-left:4px solid var(--p);margin:14px 0 8px;font-size:.9rem}
-.photo-box{border:2px dashed var(--p);padding:10px;text-align:center;border-radius:8px;background:#f9fbfd;margin-bottom:10px}
-.photo-prev{width:85px;height:95px;object-fit:cover;border:1px solid #888;display:none;margin:6px auto;border-radius:4px}
-table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.78rem}
-th,td{border:1px solid #bbb;padding:5px;text-align:center}
-th{background:var(--p);color:var(--w)}
-td input,td select{margin-bottom:0!important;padding:4px!important;font-size:.78rem!important}
-.sig-pad{border:1.5px solid #333;background:#fff;border-radius:4px;touch-action:none;width:100%;height:75px;display:block;cursor:crosshair}
-footer{background:var(--p);color:var(--w);text-align:center;padding:16px;font-size:.85rem;margin-top:25px}
-@media(max-width:768px){.menu-btn{display:block}.nav-links{display:none;flex-direction:column;position:absolute;top:60px;left:0;width:100%;background:var(--w);padding:15px 5%;box-shadow:0 4px 8px rgba(0,0,0,.1);align-items:flex-start}.nav-links.active{display:flex}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ዘመናዊ ባለብዙ ዘርፍ ዲጂታል ፖርታል</title>
+    <style>
+        :root { --primary: #0d47a1; --secondary: #2e7d32; --accent: #fbc02d; --bg-light: #f4f7f6; --text-dark: #222; --white: #fff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, sans-serif; scroll-behavior: smooth; }
+        body { color: var(--text-dark); background: var(--white); line-height: 1.6; }
+        .top-bar { background: var(--secondary); color: var(--white); padding: 6px 5%; font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; }
+        header { background: var(--white); box-shadow: 0 2px 6px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 5%; max-width: 1200px; margin: auto; }
+        .logo { display: flex; align-items: center; gap: 10px; }
+        .logo-icon { background: var(--primary); color: var(--white); width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+        .logo-text h1 { font-size: 1rem; color: var(--primary); }
+        .logo-text p { font-size: 0.78rem; color: var(--secondary); font-weight: bold; }
+        .nav-links { list-style: none; display: flex; gap: 15px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 0.9rem; }
+        .menu-btn { display: none; background: none; border: 1px solid var(--primary); color: var(--primary); padding: 5px 10px; border-radius: 4px; font-size: 1.1rem; cursor: pointer; }
+        .hero { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: var(--white); text-align: center; padding: 45px 5%; }
+        .hero h2 { font-size: 1.55rem; margin-bottom: 10px; }
+        .hero p { font-size: 0.95rem; max-width: 750px; margin: 0 auto 20px; }
+        .btn { display: inline-block; padding: 10px 20px; background: var(--accent); color: var(--text-dark); text-decoration: none; font-weight: bold; border-radius: 5px; border: none; cursor: pointer; }
+        .btn-sm { padding: 8px 16px; font-size: 0.85rem; margin-top: 10px; background: var(--primary); color: var(--white); border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        section { padding: 35px 5%; max-width: 1200px; margin: auto; }
+        .section-title { text-align: center; margin-bottom: 20px; }
+        .section-title h2 { font-size: 1.45rem; color: var(--primary); }
+        .underline { width: 60px; height: 3px; background: var(--secondary); margin: 8px auto; }
+        .sector-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 20px; }
+        .tab-btn { padding: 8px 13px; border: 2px solid var(--primary); background: var(--white); color: var(--primary); font-weight: bold; border-radius: 25px; cursor: pointer; font-size: 0.84rem; }
+        .tab-btn.active { background: var(--primary); color: var(--white); }
+        .sector-content { display: none; }
+        .sector-content.active { display: block; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+        .card { background: var(--bg-light); padding: 18px; border-radius: 8px; border-top: 4px solid var(--primary); }
+        .card h3 { color: var(--primary); margin-bottom: 6px; font-size: 1.05rem; }
+        .modal { display: none; position: fixed; z-index: 999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); align-items: center; justify-content: center; padding: 10px; overflow-y: auto; }
+        .modal-box { background: var(--white); padding: 20px; border-radius: 10px; width: 100%; max-width: 820px; position: relative; max-height: 92vh; overflow-y: auto; }
+        .close-btn { position: absolute; right: 15px; top: 10px; font-size: 1.6rem; cursor: pointer; font-weight: bold; color: #555; }
+        .modal-box input, .modal-box select, .modal-box textarea { width: 100%; padding: 8px; margin-bottom: 8px; border: 1px solid #ccc; border-radius: 5px; font-size: 0.88rem; }
+        .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+        .sec-head { background: #e3f2fd; color: var(--primary); padding: 7px 10px; font-weight: bold; border-left: 4px solid var(--primary); margin: 14px 0 8px; font-size: 0.9rem; }
+        .photo-box { border: 2px dashed var(--primary); padding: 10px; text-align: center; border-radius: 8px; background: #f9fbfd; margin-bottom: 10px; }
+        .photo-preview { width: 85px; height: 95px; object-fit: cover; border: 1px solid #999; display: none; margin: 6px auto; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.8rem; }
+        th, td { border: 1px solid #bbb; padding: 6px; text-align: center; }
+        th { background: var(--primary); color: var(--white); }
+        td input, td select { margin-bottom: 0 !important; padding: 5px !important; font-size: 0.8rem !important; }
+        .sig-pad { border: 1.5px solid #333; background: #fff; border-radius: 4px; touch-action: none; width: 100%; height: 75px; display: block; cursor: crosshair; }
+        footer { background: var(--primary); color: var(--white); text-align: center; padding: 18px; font-size: 0.88rem; margin-top: 25px; }
+        @media (max-width: 768px) {
+            .menu-btn { display: block; }
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; width: 100%; background: var(--white); padding: 15px 5%; box-shadow: 0 4px 8px rgba(0,0,0,0.1); align-items: flex-start; }
+            .nav-links.active { display: flex; }
+        }
+    </style>
 </head>
 <body>
-<div class="top-bar"><span>📍 [የተቋሙ አድራሻ እዚህ ይገባል]</span><span>📞 +251 9XX XXX XXX | ሰኞ - አርብ: 2:30 - 11:30</span></div>
-<header>
-<div class="navbar">
-<div class="logo"><div class="logo-icon">🏛️</div><div class="logo-text"><h1>[የተቋሙ / የመስሪያ ቤቱ ስም]</h1><p>ዘመናዊ ባለብዙ ዘርፍ ዲጂታል ፖርታል</p></div></div>
-<button type="button" class="menu-btn" onclick="toggleMenu()">☰</button>
-<ul class="nav-links" id="navLinks">
-<li><a href="#home" onclick="toggleMenu()">ዋና ገጽ</a></li>
-<li><a href="#sectors" onclick="toggleMenu()">የተቋማት ዘርፎች</a></li>
-<li><a href="javascript:void(0)" onclick="openAdmin()" style="background:#0d47a1;color:#fff;padding:6px 12px;border-radius:4px">🔐 መግቢያ (<span id="msgCount">0</span>)</a></li>
-</ul>
-</div>
-</header>
-<div class="hero" id="home">
-<h2>ቀልጣፋ፣ ወረቀት አልባ እና ዘመናዊ ዲጂታል አገልግሎት ለሁሉም ተቋማት!</h2>
-<p>ለሲቪል ሰርቪስ፣ ለትምህርት ቤቶች፣ ለኮሌጆች፣ ለጤና ጣቢያዎች፣ ለማዘጋጃ ቤቶች እና ለግብርና ቢሮዎች የተሟላ የመረጃ ልውውጥ ስርዓት።</p>
-<a href="#sectors" class="btn">ዘርፍዎን ይምረጡ</a>
-</div>
-<section id="sectors">
-<div class="section-title"><h2>የተቋማት ዘርፎች እና ዲጂታል አገልግሎቶች</h2><div class="underline"></div></div>
-<div class="sector-tabs">
-<button type="button" class="tab-btn active" onclick="showSector('civil',this)">👔 ሲቪል ሰርቪስ</button>
-<button type="button" class="tab-btn" onclick="showSector('schools',this)">🎓 ትምህርት (1ኛ-12ኛ)</button>
-<button type="button" class="tab-btn" onclick="showSector('colleges',this)">🏛️ ኮሌጆች</button>
-<button type="button" class="tab-btn" onclick="showSector('health',this)">🏥 ጤና ጣቢያ</button>
-<button type="button" class="tab-btn" onclick="showSector('municipality',this)">🏢 ማዘጋጃ ቤት</button>
-<button type="button" class="tab-btn" onclick="showSector('agriculture',this)">🌾 ግብርና ቢሮ</button>
-</div>
-<div id="civil" class="sector-content active">
-<div class="grid">
-<div class="card"><h3>🪪 ቅፅ ጡም/1 (የሰራተኞች የግል፣ አገልግሎትና ቤተሰብ ሁኔታ)</h3><p>ሙሉ ኦፊሻል የጡረታ መመዝገቢያ ቅጽ (ሀ፣ ለ እና ሐ ክፍሎች)።</p><button type="button" class="btn-sm" onclick="openTum1Modal()">ቅፅ ጡም/1 ይክፈቱ</button></div>
-<div class="card"><h3>📋 የሰራተኞች ምልመላና መረጣ ሪፖርት</h3><p>የአዲስ ቅጥር፣ የደረጃ እድገት እና የዝውውር አፈጻጸም መመዝገቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የሰራተኞች ምልመላ ሪፖርት','ሲቪል ሰርቪስ')">መረጃ ይላኩ</button></div>
-<div class="card"><h3>⚖️ ስነ-ምግባርና አፈጻጸም ክትትል</h3><p>የተገልጋይ እርካታ እና የሰራተኞች ምዘና ሪፖርት።</p><button type="button" class="btn-sm" onclick="openModal('የስነ-ምግባር ሪፖርት','ሲቪል ሰርቪስ')">ሪፖርት ያስገቡ</button></div>
-</div>
-</div>
-<div id="schools" class="sector-content">
-<div class="grid">
-<div class="card"><h3>📝 የተማሪዎች ኦንላይን ምዝገባ</h3><p>አዲስ፣ ነባር እና ትምህርት ያቋረጡ ተማሪዎች መመዝገቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የተማሪዎች ምዝገባ','ትምህርት ቤት')">ቅጹን ይክፈቱ</button></div>
-<div class="card"><h3>📊 የውጤትና አቴንዳንስ ክትትል</h3><p>የተማሪዎችን ውጤት እና መገኘት ለወላጆች ማሳወቂያ።</p><button type="button" class="btn-sm" onclick="openModal('የውጤትና አቴንዳንስ','ትምህርት ቤት')">መረጃ ይላኩ</button></div>
-<div class="card"><h3>👨‍🏫 የመምህራን ሙያ ፈቃድ</h3><p>የመምህራን ምዘና እና የሙያ ፈቃድ እድሳት ሪፖርት።</p><button type="button" class="btn-sm" onclick="openModal('የመምህራን ሙያ ፈቃድ','ትምህርት ቤት')">ሪፖርት ያስገቡ</button></div>
-</div>
-</div>
-<div id="colleges" class="sector-content">
-<div class="grid">
-<div class="card"><h3>🎓 የኮሌጅ አመልካቾች ምዝገባ</h3><p>በዲግሪ እና በቴክኒክና ሙያ ዘርፎች በኦንላይን መመዝገቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የኮሌጅ ምዝገባ','ኮሌጅ')">አሁን ይመዝገቡ</button></div>
-<div class="card"><h3>💳 የትምህርት ክፍያ ክትትል</h3><p>የሴሚስተር ምዝገባ እና የወርሃዊ ክፍያ ደረሰኝ ማረጋገጫ።</p><button type="button" class="btn-sm" onclick="openModal('የኮሌጅ ክፍያ','ኮሌጅ')">ቅጹን ይክፈቱ</button></div>
-<div class="card"><h3>📜 ትራንስክሪፕት ጥያቄ</h3><p>ኦፊሻል ትራንስክሪፕት እና የትምህርት ማስረጃ መጠየቂያ።</p><button type="button" class="btn-sm" onclick="openModal('ትራንስክሪፕት ጥያቄ','ኮሌጅ')">ጥያቄ ያቅርቡ</button></div>
-</div>
-</div>
-<div id="health" class="sector-content">
-<div class="grid">
-<div class="card"><h3>🩺 የታካሚዎች ቀጠሮ</h3><p>ወረፋ ሳይጠብቁ የህክምና ቀጠሮ በኦንላይን መያዣ።</p><button type="button" class="btn-sm" onclick="openModal('የህክምና ቀጠሮ','ጤና ጣቢያ')">ቀጠሮ ይያዙ</button></div>
-<div class="card"><h3>💊 የመድኃኒት ሪፖርት</h3><p>ከጤና ኬላዎች የሚላክ የመድኃኒት ክምችት እና እጥረት ሪፖርት።</p><button type="button" class="btn-sm" onclick="openModal('የመድኃኒት ሪፖርት','ጤና ጣቢያ')">ሪፖርት ይላኩ</button></div>
-<div class="card"><h3>👶 የእናቶችና ህጻናት ክትባት</h3><p>የክትባት ቀጠሮ እና የወሊድ አገልግሎት ወርሃዊ መረጃ።</p><button type="button" class="btn-sm" onclick="openModal('የክትባት መረጃ','ጤና ጣቢያ')">መረጃ ያስገቡ</button></div>
-</div>
-</div>
-<div id="municipality" class="sector-content">
-<div class="grid">
-<div class="card"><h3>🪪 መታወቂያና ወሳኝ ኩነት</h3><p>የነዋሪነት መታወቂያ፣ የልደትና የጋብቻ ሰርተፍኬት መጠየቂያ።</p><button type="button" class="btn-sm" onclick="openModal('መታወቂያና ወሳኝ ኩነት','ማዘጋጃ ቤት')">ማመልከቻ ይሙሉ</button></div>
-<div class="card"><h3>🏗️ የመሬትና ግንባታ ፈቃድ</h3><p>የግንባታ ፈቃድ እድሳት እና የቦታ ይዞታ ማረጋገጫ ጥያቄ።</p><button type="button" class="btn-sm" onclick="openModal('የግንባታ ፈቃድ','ማዘጋጃ ቤት')">ጥያቄ ያቅርቡ</button></div>
-<div class="card"><h3>🏪 የንግድ ፈቃድና ቅሬታ</h3><p>የንግድ ቦታ እድሳት እና የመሰረተ ልማት ቅሬታ ማቅረቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የንግድ ፈቃድ/ቅሬታ','ማዘጋጃ ቤት')">ቅሬታ ይላኩ</button></div>
-</div>
-</div>
-<div id="agriculture" class="sector-content">
-<div class="grid">
-<div class="card"><h3>🌱 የማዳበሪያና ዘር ፍላጎት</h3><p>የአርሶ አደሮችን የግብዓት ፍላጎት ከቀበሌ መሰብሰቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የማዳበሪያና ዘር ፍላጎት','ግብርና ቢሮ')">ፍላጎት ይመዝግቡ</button></div>
+    <div class="top-bar">
+        <span>📍 [የተቋሙ አድራሻ እዚህ ይገባል]</span>
+        <span>📞 +251 9XX XXX XXX | ሰኞ - አርብ: 2:30 - 11:30</span>
+    </div>
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <div class="logo-icon">🏛️</div>
+                <div class="logo-text">
+                    <h1>[የተቋሙ / የመስሪያ ቤቱ ስም]</h1>
+                    <p>ዘመናዊ ባለብዙ ዘርፍ ዲጂታል ፖርታል</p>
+                </div>
+            </div>
+            <button type="button" class="menu-btn" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" onclick="toggleMenu()">ዋና ገጽ</a></li>
+                <li><a href="#sectors" onclick="toggleMenu()">የተቋማት ዘርፎች</a></li>
+                <li><a href="javascript:void(0)" onclick="openAdmin()" style="background:#0d47a1; color:#fff; padding:6px 12px; border-radius:4px;">🔐 መግቢያ (<span id="msgCount">0</span>)</a></li>
+            </ul>
+        </div>
+    </header>
+    <div class="hero" id="home">
+        <h2>ቀልጣፋ፣ ወረቀት አልባ እና ዘመናዊ ዲጂታል አገልግሎት ለሁሉም ተቋማት!</h2>
+        <p>ለሲቪል ሰርቪስ፣ ለትምህርት ቤቶች፣ ለኮሌጆች፣ ለጤና ጣቢያዎች፣ ለማዘጋጃ ቤቶች እና ለግብርና ቢሮዎች የተሟላ የመረጃ ልውውጥ ስርዓት።</p>
+        <a href="#sectors" class="btn">ዘርፍዎን ይምረጡ</a>
+    </div>
+    <section id="sectors">
+        <div class="section-title">
+            <h2>የተቋማት ዘርፎች እና ዲጂታል አገልግሎቶች</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="sector-tabs">
+            <button type="button" class="tab-btn active" onclick="showSector('civil', this)">👔 ሲቪል ሰርቪስ</button>
+            <button type="button" class="tab-btn" onclick="showSector('schools', this)">🎓 ትምህርት (1ኛ-12ኛ)</button>
+            <button type="button" class="tab-btn" onclick="showSector('colleges', this)">🏛️ ኮሌጆች</button>
+            <button type="button" class="tab-btn" onclick="showSector('health', this)">🏥 ጤና ጣቢያ</button>
+            <button type="button" class="tab-btn" onclick="showSector('municipality', this)">🏢 ማዘጋጃ ቤት</button>
+            <button type="button" class="tab-btn" onclick="showSector('agriculture', this)">🌾 ግብርና ቢሮ</button>
+        </div>
+        <div id="civil" class="sector-content active">
+            <div class="grid">
+                <div class="card"><h3>🪪 ቅፅ ጡም/1 (የሰራተኞች የግል፣ አገልግሎትና ቤተሰብ ሁኔታ)</h3><p>ሙሉ ኦፊሻል የጡረታ መመዝገቢያ ቅጽ (ሀ፣ ለ እና ሐ ክፍሎች)።</p><button type="button" class="btn-sm" onclick="openTum1Modal()">ቅፅ ጡም/1 ይክፈቱ</button></div>
+                <div class="card"><h3>📋 የሰራተኞች ምልመላና መረጣ ሪፖርት</h3><p>የአዲስ ቅጥር፣ የደረጃ እድገት እና የዝውውር አፈጻጸም መመዝገቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የሰራተኞች ምልመላ ሪፖርት', 'ሲቪል ሰርቪስ')">መረጃ ይላኩ</button></div>
+                <div class="card"><h3>⚖️ ስነ-ምግባርና አፈጻጸም ክትትል</h3><p>የተገልጋይ እርካታ እና የሰራተኞች ምዘና ሪፖርት።</p><button type="button" class="btn-sm" onclick="openModal('የስነ-ምግባር ሪፖርት', 'ሲቪል ሰርቪስ')">ሪፖርት ያስገቡ</button></div>
+            </div>
+        </div>
+        <div id="schools" class="sector-content">
+            <div class="grid">
+                <div class="card"><h3>📝 የተማሪዎች ኦንላይን ምዝገባ</h3><p>አዲስ፣ ነባር እና ትምህርት ያቋረጡ ተማሪዎች መረጃ መመዝገቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የተማሪዎች ኦንላይን ምዝገባ', 'ትምህርት ቤት')">ቅጹን ይክፈቱ</button></div>
+                <div class="card"><h3>📊 የውጤትና የአቴንዳንስ ክትትል</h3><p>የተማሪዎችን ውጤት እና መገኘት ለወላጆች ማሳወቂያ።</p><button type="button" class="btn-sm" onclick="openModal('የውጤትና አቴንዳንስ መላኪያ', 'ትምህርት ቤት')">መረጃ ይላኩ</button></div>
+                <div class="card"><h3>👨‍🏫 የመምህራን ሙያ ፈቃድ</h3><p>የመምህራን ምዘና እና የሙያ ፈቃድ እድሳት ሪፖርት።</p><button type="button" class="btn-sm" onclick="openModal('የመምህራን ሙያ ፈቃድ ቅጽ', 'ትምህርት ቤት')">ሪፖርት ያስገቡ</button></div>
+            </div>
+        </div>
+        <div id="colleges" class="sector-content">
+            <div class="grid">
+                <div class="card"><h3>🎓 የኮሌጅ አመልካቾች ምዝገባ</h3><p>በዲግሪ እና በቴክኒክና ሙያ ዘርፎች በኦንላይን መመዝገቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የኮሌጅ ማመልከቻ ቅጽ', 'ኮሌጅ')">አሁን ይመዝገቡ</button></div>
+                <div class="card"><h3>💳 የትምህርት ክፍያ ክትትል</h3><p>የሴሚስተር ምዝገባ እና የወርሃዊ ክፍያ ደረሰኝ ማረጋገጫ።</p><button type="button" class="btn-sm" onclick="openModal('የኮሌጅ ክፍያ መመዝገቢያ', 'ኮሌጅ')">ቅጹን ይክፈቱ</button></div>
+                <div class="card"><h3>📜 ትራንስክሪፕት ጥያቄ</h3><p>ኦፊሻል ትራንስክሪፕት እና የትምህርት ማስረጃ መጠየቂያ።</p><button type="button" class="btn-sm" onclick="openModal('ትራንስክሪፕት መጠየቂያ', 'ኮሌጅ')">ጥያቄ ያቅርቡ</button></div>
+            </div>
+        </div>
+
+        <div id="health" class="sector-content">
+            <div class="grid">
+                <div class="card"><h3>🩺 የታካሚዎች ቀጠሮ</h3><p>ወረፋ ሳይጠብቁ የህክምና ቀጠሮ በኦንላይን መያዣ።</p><button type="button" class="btn-sm" onclick="openModal('የህክምና ቀጠሮ መያዣ', 'ጤና ጣቢያ')">ቀጠሮ ይያዙ</button></div>
+                <div class="card"><h3>💊 የመድኃኒት ሪፖርት</h3><p>ከጤና ኬላዎች የሚላክ የመድኃኒት ክምችት እና እጥረት ሪፖርት።</p><button type="button" class="btn-sm" onclick="openModal('የመድኃኒት ፍላጎት ሪፖርት', 'ጤና ጣቢያ')">ሪፖርት ይላኩ</button></div>
+                <div class="card"><h3>👶 የእናቶችና ህጻናት ክትባት</h3><p>የክትባት ቀጠሮ እና የወሊድ አገልግሎት ወርሃዊ መረጃ።</p><button type="button" class="btn-sm" onclick="openModal('የክትባት መረጃ መመዝገቢያ', 'ጤና ጣቢያ')">መረጃ ያስገቡ</button></div>
+            </div>
+        </div>
+
+        <div id="municipality" class="sector-content">
+            <div class="grid">
+                <div class="card"><h3>🪪 መታወቂያና ወሳኝ ኩነት</h3><p>የነዋሪነት መታወቂያ፣ የልደትና የጋብቻ ሰርተፍኬት መጠየቂያ።</p><button type="button" class="btn-sm" onclick="openModal('የመታወቂያ/ወሳኝ ኩነት ጥያቄ', 'ማዘጋጃ ቤት')">ማመልከቻ ይሙሉ</button></div>
+                <div class="card"><h3>🏗️ የመሬትና ግንባታ ፈቃድ</h3><p>የግንባታ ፈቃድ እድሳት እና የቦታ ይዞታ ማረጋገጫ ጥያቄ።</p><button type="button" class="btn-sm" onclick="openModal('የግንባታ ፈቃድ ጥያቄ', 'ማዘጋጃ ቤት')">ጥያቄ ያቅርቡ</button></div>
+                <div class="card"><h3>🏪 የንግድ ፈቃድና ቅሬታ</h3><p>የንግድ ቦታ እድሳት እና የመሰረተ ልማት ቅሬታ ማቅረቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የንግድ ፈቃድ/ቅሬታ ቅጽ', 'ማዘጋጃ ቤት')">ቅሬታ ይላኩ</button></div>
+            </div>
+        </div>
+
+        <div id="agriculture" class="sector-content">
+            <div class="grid">
+                <div class="card"><h3>🌱 የማዳበሪያና ዘር ፍላጎት</h3><p>የአርሶ አደሮችን የግብዓት ፍላጎት ከቀበሌ መሰብሰቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የማዳበሪያና ዘር ፍላጎት ቅጽ', 'ግብርና ቢሮ')">ፍላጎት ይመዝግቡ</button></div>
+                <div class="card"><h3>🐄 የእንስሳት ጤና ሪፖርት</h3><p>የእንስሳት ህክምና እና የክትባት ዘመቻ ፈጣን ሪፖርት።</p><button type="button" class="btn-sm" onclick="openModal('የእንስሳት ጤና ሪፖርት', 'ግብርና ቢሮ')">ሪፖርት ይላኩ</button></div>
+                <div class="card"><h3>🌾 የሰብል ምርታማነት</h3><p>የወቅቱን የሰብል ሁኔታ እና የምርት ግምት መረጃ መላኪያ።</p><button type="button" class="btn-sm" onclick="openModal('የሰብል ምርታማነት ሪፖርት', 'ግብርና ቢሮ')">መረጃ ያስገቡ</button></div>
+            </div>
+        </div>
+    </section>
+
+    <footer><p>© 2026 ዘመናዊ ባለብዙ ዘርፍ ዲጂታል ፖርታል | መብቱ በህግ የተጠበቀ ነው።</p></footer>
+
+    <div id="tum1Modal" class="modal">
+        <div class="modal-box">
+            <span class="close-btn" onclick="closeModal('tum1Modal')">&times;</span>
+            <div style="text-align:center; border-bottom:2px solid #0d47a1; padding-bottom:8px; margin-bottom:10px;">
+                <span style="font-size:2rem;">🇪🇹</span>
+                <p style="font-size:0.82rem; font-weight:bold; color:#0d47a1;">የኢትዮጵያ ፌደራላዊ ዴሞክራሲያዊ ሪፐብሊክ<br>የመንግስት ሰራተኞች ማህበራዊ ዋስትና ኤጀንሲ</p>
+                <h3 style="color:#2e7d32; font-size:1rem; margin-top:4px;">የመንግስት ሰራተኞች የግል፣ የአገልግሎትና ቤተሰብ ሁኔታ (ቅፅ ጡም/1)</h3>
+            </div>
+            <form onsubmit="submitTum1(event)">
+                <div class="form-row">
+                    <input type="text" id="t_pensionId" placeholder="የሰራተኛው የጡረታ መለያ ቁጥር" required>
+                    <input type="text" id="t_regNo" placeholder="ምዝገባ ቁጥር">
+                    <input type="text" id="t_branchRegNo" placeholder="የቅርንጫፍ መ/ቤት ምዝገባ ቁጥር">
+                </div>
+                <div class="photo-box">
+                    <label style="font-weight:bold; font-size:0.85rem; color:#0d47a1; display:block; margin-bottom:5px;">📸 የባለታሪኩ ፎቶግራፍ (ፎቶ ያንሱ ወይም ይምረጡ)</label>
+                    <input type="file" accept="image/*" capture="user" onchange="previewImg(this, 'prevEmployee')">
+                    <img id="prevEmployee" class="photo-preview" alt="የባለታሪኩ ፎቶ">
+                </div>
+                <div class="sec-head">1 & 2. የመስሪያ ቤቱ መረጃ</div>
+                <div class="form-row">
+                    <input type="text" id="t_orgName" placeholder="1. የድርጅቱ/የመ/ቤቱ ስም" required>
+                    <input type="text" id="t_orgPo" placeholder="ፖ.ሳ.ቁ">
+                    <input type="tel" id="t_orgPhone" placeholder="ስልክ ቁጥር">
+                </div>
+                <div class="form-row">
+                    <input type="text" id="t_branchName" placeholder="2. የቅርንጫፍ መ/ቤት ስም">
+                    <input type="text" id="t_branchPo" placeholder="ፖ.ሳ.ቁ">
+                    <input type="tel" id="t_branchPhone" placeholder="ስልክ ቁጥር">
+                </div>
+                <div class="sec-head">ሀ/ የሰራተኛው የግል ሁኔታ</div>
+                <div class="form-row">
+                    <input type="text" id="t_fullName" placeholder="3. ስም" required>
+                    <input type="text" id="t_title" placeholder="ማዕረግ (አቶ/ወ/ሮ/ወ/ሪት)">
+                    <select id="t_gender" required><option value="">ፆታ ይምረጡ</option><option value="ወንድ">ወንድ</option><option value="ሴት">ሴት</option></select>
+                </div>
+                <div class="form-row">
+                    <input type="text" id="t_fatherName" placeholder="4. የአባት ሙሉ ስም" required>
+                    <input type="text" id="t_motherName" placeholder="5. የእናት ሙሉ ስም" required>
+                </div>
+                <div class="form-row">
+                    <input type="number" id="t_bDay" placeholder="6. የልደት ቀን" min="1" max="31" required>
+                    <input type="text" id="t_bMonth" placeholder="ወር" required>
+                    <input type="number" id="t_bYear" placeholder="ዓ.ም" required>
+                </div>
+                <div class="form-row">
+                    <input type="text" id="t_bRegion" placeholder="7. የልደት ክልል" required>
+                    <input type="text" id="t_bZone" placeholder="ዞን">
+                    <input type="text" id="t_bWoreda" placeholder="ወረዳ">
+                    <input type="text" id="t_bKebele" placeholder="ቀበሌ">
+                </div>
+                <select id="t_citizenship" onchange="toggleCitizenDoc(this.value)" required>
+                    <option value="በትውልድ">8. ዜግነት፦ በትውልድ</option>
+                    <option value="በህጋዊ ፈቃድ">8. ዜግነት፦ በህጋዊ ፈቃድ (ማስረጃ ይያያዝ)</option>
+                </select>
+                <div id="citizenDocBox" class="photo-box" style="display:none; border-color:#2e7d32;">
+                    <label style="font-size:0.85rem; font-weight:bold; color:#2e7d32;">📎 የህጋዊ ፈቃድ ማስረጃ (ፎቶ/ፋይል)</label>
+                    <input type="file" accept="image/*,.pdf">
+                </div>
+                <div class="form-row">
+                    <input type="text" id="t_rRegion" placeholder="9. መኖሪያ ክልል" required>
+                    <input type="text" id="t_rZone" placeholder="ዞን">
+                    <input type="text" id="t_rWoreda" placeholder="ወረዳ">
+                    <input type="text" id="t_rKebele" placeholder="ቀበሌ">
+                </div>
+                <div class="form-row">
+                    <input type="text" id="t_rPo" placeholder="ፖ.ሳ.ቁ">
+                    <input type="tel" id="t_rPhone" placeholder="የግል ስልክ ቁጥር (09...)" required>
+                </div>
+
+                <div class="sec-head">ለ/ የአገልግሎት ሁኔታ (10. አገልግሎት የተፈጸመባቸው መስሪያ ቤቶች)</div>
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th rowspan="3">ተ.ቁ</th><th rowspan="3">የመስሪያ ቤቱ ስም</th><th rowspan="3">የስራው መደብ</th><th colspan="2">የወር ደመወዝ</th><th colspan="6">የአገልግሎቱ ዘመን</th>
+                            </tr>
+                            <tr>
+                                <th rowspan="2">ብር</th><th rowspan="2">ሳንቲም</th><th colspan="3">መነሻ</th><th colspan="3">መድረሻ</th>
+                            </tr>
+                            <tr>
+                                <th>ቀን</th><th>ወር</th><th>ዘመን</th><th>ቀን</th><th>ወር</th><th>ዘመን</th>
+                            </tr>
+                        </thead>
+                        <tbody id="serviceBody">
+                            <tr>
+                                <td>1</td><td><input type="text" placeholder="መ/ቤት"></td><td><input type="text" placeholder="መደብ"></td><td><input type="number" placeholder="ብር"></td><td><input type="number" placeholder="00"></td><td><input type="number" placeholder="ቀን"></td><td><input type="text" placeholder="ወር"></td><td><input type="number" placeholder="ዓ.ም"></td><td><input type="number" placeholder="ቀን"></td><td><input type="text" placeholder="ወር"></td><td><input type="number" placeholder="ዓ.ም"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button type="button" class="btn-sm" style="background:#2e7d32; margin-bottom:10px;" onclick="addServiceRow()">+ ሌላ መስሪያ ቤት ጨምር</button>
+
+                <div class="sec-head">ሐ/ የቤተሰብ ሁኔታ (የሚስት ወይም የባል መረጃ)</div>
+                <div class="photo-box">
+                    <label style="font-weight:bold; font-size:0.84rem; color:#0d47a1;">📸 የሚስት ወይም የባል ፎቶግራፍ (ፎቶ ያንሱ / ከፋይል ይጫኑ)</label>
+                    <input type="file" accept="image/*" capture="user" onchange="previewImg(this, 'prevSpouse')">
+                    <img id="prevSpouse" class="photo-preview" alt="የባል/ሚስት ፎቶ">
+                </div>
+                <input type="text" id="t_spouseName" placeholder="11. የሚስት / የባል ሙሉ ስም">
+                <div class="form-row">
+                    <input type="number" placeholder="12. የተወለደበት/ችበት ቀን" min="1" max="31">
+                    <input type="text" placeholder="ወር">
