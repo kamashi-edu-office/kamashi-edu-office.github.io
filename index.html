@@ -648,6 +648,182 @@
                         row.insertCell(3).innerText = item.name;
                         row.insertCell(4).innerText = item.phone;
                         row.insertCell(5).innerText = item.location;
+    <script>
+        var ADMIN_PASS = "1234";
+
+        function updateCount() {
+            var list = JSON.parse(localStorage.getItem('portal_records') || '[]');
+            var el = document.getElementById('msgCount');
+            if (el) el.innerText = list.length;
+        }
+        updateCount();
+
+        function toggleMenu() {
+            var nav = document.getElementById('navLinks');
+            if (nav) nav.classList.toggle('active');
+        }
+
+        function showSector(id, btn) {
+            var contents = document.querySelectorAll('.sector-content');
+            for (var i = 0; i < contents.length; i++) contents[i].classList.remove('active');
+            var buttons = document.querySelectorAll('.tab-btn');
+            for (var j = 0; j < buttons.length; j++) buttons[j].classList.remove('active');
+            var target = document.getElementById(id);
+            if (target) target.classList.add('active');
+            if (btn) btn.classList.add('active');
+        }
+
+        function openModal(t, s) {
+            document.getElementById('modalTitle').innerText = t;
+            document.getElementById('modalSector').innerText = s;
+            document.getElementById('formModal').style.display = 'flex';
+        }
+
+        function openTum1Modal() {
+            document.getElementById('tum1Modal').style.display = 'flex';
+            initSigs();
+        }
+
+        function closeModal(id) {
+            var m = document.getElementById(id);
+            if (m) m.style.display = 'none';
+        }
+
+        function previewImg(inp, imgId) {
+            var img = document.getElementById(imgId);
+            if (inp.files && inp.files[0] && img) {
+                var r = new FileReader();
+                r.onload = function(e) { img.src = e.target.result; img.style.display = 'block'; };
+                r.readAsDataURL(inp.files[0]);
+            }
+        }
+
+        function addServiceRow() {
+            var tb = document.getElementById('serviceBody');
+            if (!tb) return;
+            var n = tb.rows.length + 1;
+            var row = tb.insertRow();
+            row.insertCell(0).innerText = n;
+            var ph = ['መ/ቤት', 'መደብ', 'ብር', '00', 'ቀን', 'ወር', 'ዓ.ም', 'ቀን', 'ወር', 'ዓ.ም'];
+            for (var i = 0; i < ph.length; i++) {
+                var inp = document.createElement('input');
+                inp.type = (i >= 2 && i !== 5 && i !== 8) ? 'number' : 'text';
+                inp.placeholder = ph[i];
+                row.insertCell(i + 1).appendChild(inp);
+            }
+        }
+
+        function addChildRow() {
+            var tb = document.getElementById('childBody');
+            if (!tb) return;
+            var n = tb.rows.length + 1;
+            var row = tb.insertRow();
+            row.insertCell(0).innerText = n;
+            var i1 = document.createElement('input'); i1.type = 'text'; i1.placeholder = 'የልጁ ሙሉ ስም';
+            row.insertCell(1).appendChild(i1);
+            var i2 = document.createElement('input'); i2.type = 'text'; i2.placeholder = 'ቀን/ወር/ዓ.ም';
+            row.insertCell(2).appendChild(i2);
+            var sel = document.createElement('select');
+            sel.options.add(new Option('ፆታ', ''));
+            sel.options.add(new Option('ወንድ', 'ወንድ'));
+            sel.options.add(new Option('ሴት', 'ሴት'));
+            row.insertCell(3).appendChild(sel);
+            var i3 = document.createElement('input'); i3.type = 'text'; i3.placeholder = 'የወላጅ ስም';
+            row.insertCell(4).appendChild(i3);
+        }
+
+        function initSigs() {
+            var ids = ['sig1', 'sig2', 'sig3', 'sig4'];
+            for (var k = 0; k < ids.length; k++) {
+                (function(id) {
+                    var c = document.getElementById(id);
+                    if (!c) return;
+                    var ctx = c.getContext('2d'), draw = false;
+                    c.width = c.offsetWidth || 200;
+                    c.height = 80;
+                    function pos(e) {
+                        var r = c.getBoundingClientRect();
+                        var t = e.touches ? e.touches[0] : e;
+                        return { x: t.clientX - r.left, y: t.clientY - r.top };
+                    }
+                    c.onmousedown = c.ontouchstart = function(e) { draw = true; var p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
+                    c.onmousemove = c.ontouchmove = function(e) { if (!draw) return; var p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); };
+                    c.onmouseup = c.ontouchend = function() { draw = false; };
+                })(ids[k]);
+            }
+        }
+
+        function clearSig(id) {
+            var c = document.getElementById(id);
+            if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
+        }
+
+        function saveRecord(rec) {
+            var l = JSON.parse(localStorage.getItem('portal_records') || '[]');
+            l.unshift(rec);
+            localStorage.setItem('portal_records', JSON.stringify(l));
+            updateCount();
+        }
+
+        function submitTum1(e) {
+            e.preventDefault();
+            var title = document.getElementById('t_title') ? document.getElementById('t_title').value : '';
+            var fname = document.getElementById('t_fullName').value;
+            var father = document.getElementById('t_fatherName').value;
+            var spouse = document.getElementById('t_spouseName') ? document.getElementById('t_spouseName').value : '';
+            var det = "ጡረታ: " + document.getElementById('t_pensionId').value + " | መ/ቤት: " + document.getElementById('t_orgName').value + (spouse ? " | ባል/ሚስት: " + spouse : "");
+            saveRecord({
+                date: new Date().toLocaleDateString('am-ET'),
+                sector: "ሲቪል ሰርቪስ",
+                formType: "ቅፅ ጡም/1",
+                name: (title + " " + fname + " " + father).trim(),
+                phone: document.getElementById('t_rPhone').value,
+                location: document.getElementById('t_rRegion').value + "/" + document.getElementById('t_rWoreda').value,
+                details: det
+            });
+            alert("✅ ቅፅ ጡም/1 በተሳካ ሁኔታ ተመዝግቧል! «🔐 መግቢያ» ውስጥ ማየት ይችላሉ።");
+            e.target.reset();
+            closeModal('tum1Modal');
+        }
+
+        function submitForm(e) {
+            e.preventDefault();
+            saveRecord({
+                date: new Date().toLocaleDateString('am-ET'),
+                sector: document.getElementById('modalSector').innerText,
+                formType: document.getElementById('modalTitle').innerText,
+                name: document.getElementById('fName').value,
+                phone: document.getElementById('fPhone').value,
+                location: document.getElementById('fLocation').value,
+                details: document.getElementById('fDetails').value
+            });
+            alert("✅ መረጃዎ በተሳካ ሁኔታ ተመዝግቧል!");
+            e.target.reset();
+            closeModal('formModal');
+        }
+
+        function openAdmin() {
+            var pass = prompt("የይለፍ ቃል ያስገቡ (1234)፦");
+            if (pass === ADMIN_PASS) {
+                var l = JSON.parse(localStorage.getItem('portal_records') || '[]');
+                var tb = document.getElementById('adminTableBody');
+                tb.innerHTML = "";
+                if (l.length === 0) {
+                    var r0 = tb.insertRow();
+                    var c0 = r0.insertCell(0);
+                    c0.colSpan = 7;
+                    c0.style.textAlign = 'center';
+                    c0.innerText = "እስካሁን የገባ ምንም መረጃ የለም።";
+                } else {
+                    for (var i = 0; i < l.length; i++) {
+                        var item = l[i];
+                        var row = tb.insertRow();
+                        row.insertCell(0).innerText = item.date;
+                        row.insertCell(1).innerText = item.sector;
+                        row.insertCell(2).innerText = item.formType;
+                        row.insertCell(3).innerText = item.name;
+                        row.insertCell(4).innerText = item.phone;
+                        row.insertCell(5).innerText = item.location;
                         row.insertCell(6).innerText = item.details;
                     }
                 }
@@ -672,7 +848,7 @@
         }
 
         function clearData() {
-            if (confirm("እርግጠኛ ነዎት ሁሉንም የተመዘገቡ መረጃዎች ማጥፋት ይፈልጋሉ?")) {
+            if (confirm("ሁሉም መረጃ ይጥፋ?")) {
                 localStorage.removeItem('portal_records');
                 updateCount();
                 closeModal('adminModal');
