@@ -10,7 +10,7 @@ body{background:#f0f4f8;color:#1e293b}
 .top-bar{background:#15803d;color:#fff;font-size:.75rem;padding:6px 12px;display:flex;justify-content:space-between}
 .nav-hd{background:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cbd5e1}
 .menu-btn{background:#fff;border:1px solid #cbd5e1;padding:6px 12px;border-radius:6px;font-size:1.3rem;color:#0f3c68;cursor:pointer;font-weight:bold}
-.hero{background:linear-gradient(135deg,#0f3c68,#15803d);color:#fff;padding:26px 16px;text-align:center}
+.hero{background:linear-gradient(135deg,#0f3c68,#15803d);color:#fff;padding:24px 16px;text-align:center}
 .hero h2{font-size:1.25rem;margin-bottom:8px}
 .hero p{font-size:.84rem;opacity:.92;margin-bottom:14px}
 .hero-btn{background:#eab308;color:#111;border:none;padding:9px 20px;border-radius:7px;font-weight:bold;cursor:pointer}
@@ -32,8 +32,8 @@ input,select,textarea{width:100%;padding:9px;margin-bottom:9px;border:1px solid 
 table{width:100%;border-collapse:collapse;font-size:.75rem;text-align:center}
 th,td{border:1px solid #cbd5e1;padding:5px 3px;white-space:nowrap}
 th{background:#0f3c68;color:#fff}
-td input{width:48px;padding:3px;margin:0;text-align:center}
-.itm{background:#f8fafc;padding:10px;border-left:4px solid #15803d;margin-top:8px;border-radius:5px;border:1px solid #cbd5e1}
+td input{width:46px;padding:3px;margin:0;text-align:center}
+.itm{background:#f8fafc;padding:10px;border-left:4px solid #15803d;margin-top:8px;border-radius:5px;border:1px solid #cbd5e1;font-size:.85rem}
 .del{background:#dc2626;color:#fff;border:none;padding:3px 7px;border-radius:4px;float:right;cursor:pointer}
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
 .mlbl{background:#e0f2fe;border:1px dashed #0f3c68;color:#0f3c68;padding:8px;text-align:center;border-radius:6px;font-size:.8rem;font-weight:bold;display:block;cursor:pointer}
@@ -74,6 +74,7 @@ img.prev,video.prev{max-width:100%;max-height:220px;margin-top:6px;border-radius
     <button type="button" class="pill" onclick="setSec('oth',this)">🌾 ግብርና ቢሮ</button>
   </div>
 
+  <!-- 1. ሲቪል ሰርቪስ -->
   <div id="g-cs" class="grid s-grp">
     <div class="card">
       <h4>🪪 ቅፅ ጡም/1 (የሰራተኞች የግልና ቤተሰብ ሁኔታ)</h4>
@@ -83,7 +84,7 @@ img.prev,video.prev{max-width:100%;max-height:220px;margin-top:6px;border-radius
     <div class="card">
       <h4>📋 የሰራተኞች ምልመላና መረጣ ሪፖርት</h4>
       <p>የአዲስ ቅጥር፣ የደረጃ እድገት እና የዝውውር አፈጻጸም መመዝገቢያ።</p>
-      <button type="button" class="c-btn" onclick="openBox('b-admin')">መረጃ ይላኩ</button>
+      <button type="button" class="c-btn" onclick="openBox('b-hr')">መረጃ ይላኩ</button>
     </div>
     <div class="card">
       <h4>⚖️ ስነ-ምግባርና አፈጻጸም ክትትል</h4>
@@ -92,6 +93,7 @@ img.prev,video.prev{max-width:100%;max-height:220px;margin-top:6px;border-radius
     </div>
   </div>
 
+  <!-- 2. ትምህርት (1ኛ-12ኛ) -->
   <div id="g-edu" class="grid s-grp" style="display:none">
     <div class="card">
       <h4>🏫 የ12ኛ ክፍል ትምህርት ቤቶች ዝርዝር (18 ት/ቤቶች)</h4>
@@ -105,15 +107,16 @@ img.prev,video.prev{max-width:100%;max-height:220px;margin-top:6px;border-radius
     </div>
   </div>
 
+  <!-- 3. ሌሎች ዘርፎች -->
   <div id="g-oth" class="grid s-grp" style="display:none">
     <div class="card">
       <h4>📁 የዘርፉ መረጃና ፋይል መላኪያ</h4>
       <p>የተቋምዎን ወርሃዊ ሪፖርት እና ደብዳቤዎች እዚህ ይመዝግቡ።</p>
-      <button type="button" class="c-btn" onclick="openBox('b-admin')">ቅጹን ይክፈቱ</button>
+      <button type="button" class="c-btn" onclick="openBox('b-hr')">ቅጹን ይክፈቱ</button>
     </div>
   </div>
 
-  <!-- 1. የመግቢያ እና የዘርፎች መጻጻፊያ (ባለ ሶስት ሰረዝ ☰ ሲነካ የሚከፈት) -->
+  <!-- የመግቢያ (☰) እና የዘርፎች መጻጻፊያ -->
   <div id="b-admin" class="box">
     <div id="loginArea">
       <h4 style="color:#0f3c68;margin-bottom:8px">🔐 የዞንና የወረዳዎች መግቢያ</h4>
@@ -151,29 +154,18 @@ img.prev,video.prev{max-width:100%;max-height:220px;margin-top:6px;border-radius
       <div id="dOut"></div>
     </div>
     <div class="nav-row">
-      <button type="button" class="n-btn" style="background:#64748b;color:#fff" onclick="openBox('b-tum')">⬅ Back</button>
-      <button type="button" class="n-btn" style="background:#0f3c68;color:#fff" onclick="openBox('b-g12')">Next (12ኛ ክፍል) ➡</button>
+      <button type="button" class="n-btn" style="background:#64748b;color:#fff" onclick="openBox('b-eth')">⬅ Back</button>
+      <button type="button" class="n-btn" style="background:#0f3c68;color:#fff" onclick="openBox('b-tum')">Next (ቅፅ ጡም/1) ➡</button>
     </div>
   </div>
 
-  <!-- 2. የ12ኛ ክፍል ትምህርት ቤቶች ዝርዝር (18 ት/ቤቶች) -->
-  <div id="b-g12" class="box">
-    <h4 style="color:#0f3c68;margin-bottom:8px">🏫 የ12ኛ ክፍል ትምህርት ቤቶች ዝርዝር (Grade 12 School List)</h4>
-    <div style="display:flex;gap:6px;margin-bottom:6px">
-      <select id="wf" onchange="renderSch()" style="margin:0">
-        <option value="ALL">ሁሉም ወረዳዎች (18 ት/ቤቶች)</option>
-        <option value="MZHGA">MZHGA (ምዥጋ)</option>
-        <option value="KEMASH">KEMASH (ካማሺ)</option>
-        <option value="ZAYI">ZAYI (ዛይ)</option>
-        <option value="DEMBIE">DEMBIE (ደምቢ)</option>
-        <option value="SEDAL">SEDAL (ሰዳል)</option>
-      </select>
-      <button type="button" class="c-btn" onclick="dlSchCSV()">📥 Excel</button>
-    </div>
-    <div class="tbl-w" style="max-height:210px">
-      <table>
-        <thead><tr><th>#</th><th>Code</th><th>School Name</th><th>Character</th><th>Type</th><th>Modality</th><th>Woreda</th></tr></thead>
-        <tbody id="schB"></tbody>
-      </table>
-    </div>
+  <!-- ቅፅ ጡም/1 -->
+  <div id="b-tum" class="box">
+    <h4 style="color:#0f3c68;margin-bottom:8px">🪪 ቅፅ ጡም/1 (የሰራተኞች የግል፣ አገልግሎትና ቤተሰብ ሁኔታ)</h4>
+    <input type="text" id="t1" placeholder="1. የሰራተኛው ሙሉ ስም ከነአያት...">
+    <input type="text" id="t2" placeholder="2. የመንግስት መስሪያ ቤት ስም እና የስራ መደብ...">
+    <input type="text" id="t3" placeholder="3. የተቀጠሩበት ቀን እና ወርሃዊ ደመወዝ...">
+    <textarea id="t4" rows="2" placeholder="4. የትዳር አጋር እና የልጆች ዝርዝር..."></textarea>
+    <button type="button" class="btn-g" onclick="svQuick('ቅፅ ጡም/1', document.getElementById('t1').value+' | '+document.getElementById('t2').value, document.getElementById('t3').value+' - '+document.getElementById('t4').value)">💾 ቅፅ ጡም/1 መዝግብ</button>
     <div class="nav-row">
+      <button type="button" class="n-btn" style="background:#64748b;color:#fff" onclick="openBox('b-admin')">⬅ Back</button>
