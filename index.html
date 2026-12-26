@@ -7,52 +7,52 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
 body{background:#f0f4f8;color:#1e293b}
-.top-bar{background:#15803d;color:#fff;font-size:.75rem;padding:6px 12px;display:flex;justify-content:space-between}
-.nav-hd{background:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cbd5e1}
-.menu-btn{background:#fff;border:1px solid #cbd5e1;padding:6px 12px;border-radius:6px;font-size:1.3rem;color:#0f3c68;cursor:pointer;font-weight:bold}
+.top{background:#15803d;color:#fff;font-size:.75rem;padding:6px 12px;display:flex;justify-content:space-between}
+.hd{background:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cbd5e1}
+.mbtn{background:#fff;border:1px solid #cbd5e1;padding:6px 12px;border-radius:6px;font-size:1.3rem;color:#0f3c68;font-weight:bold}
 .hero{background:linear-gradient(135deg,#0f3c68,#15803d);color:#fff;padding:24px 16px;text-align:center}
-.hero h2{font-size:1.25rem;margin-bottom:8px}
-.hero p{font-size:.84rem;opacity:.92;margin-bottom:14px}
-.hero-btn{background:#eab308;color:#111;border:none;padding:9px 20px;border-radius:7px;font-weight:bold;cursor:pointer}
-.wrap{max-width:920px;margin:0 auto;padding:16px 12px}
+.hero h2{font-size:1.2rem;margin-bottom:8px}
+.hero p{font-size:.82rem;opacity:.92;margin-bottom:14px}
+.ybtn{background:#eab308;color:#111;border:none;padding:9px 20px;border-radius:7px;font-weight:bold}
+.wrap{max-width:900px;margin:0 auto;padding:15px 12px}
 .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:14px}
-.pill{padding:7px 12px;border-radius:18px;border:1px solid #94a3b8;background:#fff;color:#0f3c68;font-weight:bold;font-size:.8rem;cursor:pointer}
+.pill{padding:7px 12px;border-radius:18px;border:1px solid #94a3b8;background:#fff;color:#0f3c68;font-weight:bold;font-size:.8rem}
 .pill.act{background:#0f3c68;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
 .card{background:#fff;border-radius:9px;padding:14px;border:1px solid #cbd5e1}
 .card h4{color:#0f3c68;margin-bottom:6px;font-size:.95rem}
 .card p{font-size:.8rem;color:#475569;margin-bottom:10px}
-.c-btn{background:#0f3c68;color:#fff;border:none;padding:8px 13px;border-radius:6px;font-size:.8rem;font-weight:bold;cursor:pointer}
+.cbtn{background:#0f3c68;color:#fff;border:none;padding:8px 13px;border-radius:6px;font-size:.8rem;font-weight:bold}
 .box{display:none;background:#fff;border-radius:10px;padding:15px;margin-top:14px;border-top:4px solid #0f3c68;box-shadow:0 3px 10px rgba(0,0,0,.08)}
 input,select,textarea{width:100%;padding:9px;margin-bottom:9px;border:1px solid #94a3b8;border-radius:6px;font-size:.9rem}
-.btn-g{width:100%;padding:10px;background:#15803d;color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;margin-bottom:8px}
-.nav-row{display:flex;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #e2e8f0}
-.n-btn{flex:1;padding:9px;border:none;border-radius:6px;font-weight:bold;cursor:pointer}
-.tbl-w{overflow-x:auto;margin:8px 0;border:1px solid #cbd5e1}
-table{width:100%;border-collapse:collapse;font-size:.75rem;text-align:center}
+.gbtn{width:100%;padding:10px;background:#15803d;color:#fff;border:none;border-radius:6px;font-weight:bold;margin-bottom:8px}
+.nrow{display:flex;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #e2e8f0}
+.nbtn{flex:1;padding:9px;border:none;border-radius:6px;font-weight:bold;color:#fff}
+.tblw{overflow-x:auto;margin:8px 0;border:1px solid #cbd5e1}
+table{width:100%;border-collapse:collapse;font-size:.74rem;text-align:center}
 th,td{border:1px solid #cbd5e1;padding:5px 3px;white-space:nowrap}
 th{background:#0f3c68;color:#fff}
 td input{width:44px;padding:3px;margin:0;text-align:center}
 .itm{background:#f8fafc;padding:10px;border-left:4px solid #15803d;margin-top:8px;border-radius:5px;border:1px solid #cbd5e1;font-size:.85rem}
-.del{background:#dc2626;color:#fff;border:none;padding:3px 7px;border-radius:4px;float:right;cursor:pointer}
+.del{background:#dc2626;color:#fff;border:none;padding:3px 7px;border-radius:4px;float:right}
 </style>
 </head>
 <body>
 
-<div class="top-bar"><span>📍 ካማሺ ዞን ትምህርት፣ አቅም ግንባታና ሲቪል ሰርቪስ መምሪያ</span><span>ሰኞ - አርብ: 2:30 - 11:30</span></div>
+<div class="top"><span>📍 ካማሺ ዞን ትምህርት፣ አቅም ግንባታና ሲቪል ሰርቪስ መምሪያ</span><span>ሰኞ - አርብ: 2:30 - 11:30</span></div>
 
-<div class="nav-hd">
+<div class="hd">
   <div style="display:flex;align-items:center;gap:8px">
     <span style="background:#0f3c68;color:#fff;padding:7px;border-radius:7px">🏛️</span>
     <div><strong style="color:#0f3c68;font-size:.95rem;display:block">ካማሺ ዞን መምሪያ</strong><small style="color:#64748b;font-size:.72rem">ዘመናዊ ባለብዙ ዘርፍ ዲጂታል ፖርታል</small></div>
   </div>
-  <button type="button" class="menu-btn" onclick="openBox('b-admin')">☰</button>
+  <button type="button" class="mbtn" onclick="openBox('b-admin')">☰</button>
 </div>
 
 <div class="hero">
   <h2>ቀልጣፋ፣ ወረቀት አልባ እና ዘመናዊ ዲጂታል አገልግሎት ለሁሉም ተቋማት!</h2>
   <p>ለሲቪል ሰርቪስ፣ ለትምህርት ቤቶች፣ ለኮሌጆች፣ ለጤና ጣቢያዎች፣ ለማዘጋጃ ቤቶች እና ለግብርና ቢሮዎች የተሟላ የመረጃ ልውውጥ ስርዓት።</p>
-  <button type="button" class="hero-btn" onclick="document.getElementById('mainArea').scrollIntoView({behavior:'smooth'})">ዘርፍዎን ይምረጡ</button>
+  <button type="button" class="ybtn" onclick="document.getElementById('mainArea').scrollIntoView({behavior:'smooth'})">ዘርፍዎን ይምረጡ</button>
 </div>
 
 <div class="wrap" id="mainArea">
@@ -66,39 +66,40 @@ td input{width:44px;padding:3px;margin:0;text-align:center}
   </div>
 
   <div id="g-cs" class="grid s-grp">
-    <div class="card"><h4>🪪 ቅፅ ጡም/1 (የሰራተኞች የግልና ቤተሰብ ሁኔታ)</h4><p>ሙሉ ኦፊሴላዊ የጡረታ መመዝገቢያ ቅጽ (ሀ፣ ለ እና ሐ ክፍሎች)።</p><button type="button" class="c-btn" onclick="openBox('b-tum')">ቅፅ ጡም/1 ይክፈቱ</button></div>
-    <div class="card"><h4>📋 የሰራተኞች ምልመላና መረጣ ሪፖርት</h4><p>የአዲስ ቅጥር፣ የደረጃ እድገት እና የዝውውር አፈጻጸም መመዝገቢያ።</p><button type="button" class="c-btn" onclick="openBox('b-hr')">መረጃ ይላኩ</button></div>
-    <div class="card"><h4>⚖️ ስነ-ምግባርና አፈጻጸም ክትትል</h4><p>የተገልጋይ እርካታ እና የሰራተኞች ምዘና ሪፖርት።</p><button type="button" class="c-btn" onclick="openBox('b-eth')">ሪፖርት ያስገቡ</button></div>
+    <div class="card"><h4>🪪 ቅፅ ጡም/1 (የሰራተኞች የግልና ቤተሰብ ሁኔታ)</h4><p>ሙሉ ኦፊሴላዊ የጡረታ መመዝገቢያ ቅጽ (ሀ፣ ለ እና ሐ ክፍሎች)።</p><button type="button" class="cbtn" onclick="openBox('b-tum')">ቅፅ ጡም/1 ይክፈቱ</button></div>
+    <div class="card"><h4>📋 የሰራተኞች ምልመላና መረጣ ሪፖርት</h4><p>የአዲስ ቅጥር፣ የደረጃ እድገት እና የዝውውር አፈጻጸም መመዝገቢያ።</p><button type="button" class="cbtn" onclick="openBox('b-hr')">መረጃ ይላኩ</button></div>
+    <div class="card"><h4>⚖️ ስነ-ምግባርና አፈጻጸም ክትትል</h4><p>የተገልጋይ እርካታ እና የሰራተኞች ምዘና ሪፖርት።</p><button type="button" class="cbtn" onclick="openBox('b-eth')">ሪፖርት ያስገቡ</button></div>
   </div>
 
   <div id="g-edu" class="grid s-grp" style="display:none">
-    <div class="card"><h4>🏫 የ12ኛ ክፍል ትምህርት ቤቶች ዝርዝር (18 ት/ቤቶች)</h4><p>የካማሺ ዞን 18 የ12ኛ ክፍል ትምህርት ቤቶች ሙሉ መረጃ እና የተማሪዎች መመዝገቢያ።</p><button type="button" class="c-btn" onclick="openBox('b-g12')">ዝርዝሩን ይክፈቱ</button></div>
-    <div class="card"><h4>📊 የምዝገባና በመማር ላይ ያሉ እቅድ ክንውን (Excel ፎርም)</h4><p>ወንድ፣ ሴት፣ ድምር እና ፐርሰንት (%) በራሱ የሚሰላ Excel ፎርም።</p><button type="button" class="c-btn" onclick="openBox('b-plan')">Excel ፎርሙን ይክፈቱ</button></div>
+    <div class="card"><h4>🏫 የ12ኛ ክፍል ትምህርት ቤቶች ዝርዝር (18 ት/ቤቶች)</h4><p>የካማሺ ዞን 18 የ12ኛ ክፍል ትምህርት ቤቶች ሙሉ መረጃ እና የተማሪዎች መመዝገቢያ።</p><button type="button" class="cbtn" onclick="openBox('b-g12')">ዝርዝሩን ይክፈቱ</button></div>
+    <div class="card"><h4>📊 የምዝገባና በመማር ላይ ያሉ እቅድ ክንውን (Excel ፎርም)</h4><p>ወንድ፣ ሴት፣ ድምር እና ፐርሰንት (%) በራሱ የሚሰላ Excel ፎርም።</p><button type="button" class="cbtn" onclick="openBox('b-plan')">Excel ፎርሙን ይክፈቱ</button></div>
   </div>
 
   <div id="g-oth" class="grid s-grp" style="display:none">
-    <div class="card"><h4>📁 የዘርፉ መረጃና ፋይል መላኪያ</h4><p>የተቋምዎን ወርሃዊ ሪፖርት እና ደብዳቤዎች እዚህ ይመዝግቡ።</p><button type="button" class="c-btn" onclick="openBox('b-hr')">ቅጹን ይክፈቱ</button></div>
+    <div class="card"><h4>📁 የዘርፉ መረጃና ፋይል መላኪያ</h4><p>የተቋምዎን ወርሃዊ ሪፖርት እና ደብዳቤዎች እዚህ ይመዝግቡ።</p><button type="button" class="cbtn" onclick="openBox('b-hr')">ቅጹን ይክፈቱ</button></div>
   </div>
+
   <div id="b-admin" class="box">
     <div id="loginArea">
       <h4 style="color:#0f3c68;margin-bottom:8px">🔐 የዞንና የወረዳዎች መግቢያ</h4>
       <input type="text" id="u" value="admin" placeholder="መለያ ስም">
       <input type="password" id="p" value="1234" placeholder="የይለፍ ቃል">
-      <button type="button" class="btn-g" style="background:#0f3c68" onclick="doLogin()">ግባ (Login)</button>
-      <button type="button" class="btn-g" style="background:#eab308;color:#111" onclick="showDash()">⚡ በዋና አስተዳዳሪ በፍጥነት ግባ</button>
+      <button type="button" class="gbtn" style="background:#0f3c68" onclick="doLogin()">ግባ (Login)</button>
+      <button type="button" class="gbtn" style="background:#eab308;color:#111" onclick="showDash()">⚡ በዋና አስተዳዳሪ በፍጥነት ግባ</button>
     </div>
     <div id="dashArea" style="display:none">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
         <strong style="color:#15803d">👋 እንኳን ደህና መጡ (Admin)</strong>
-        <button type="button" onclick="lockDash()" style="background:#dc2626;color:#fff;border:none;padding:5px 10px;border-radius:5px;cursor:pointer">🔒 ቆልፍ</button>
+        <button type="button" onclick="lockDash()" style="background:#dc2626;color:#fff;border:none;padding:5px 10px;border-radius:5px">🔒 ቆልፍ</button>
       </div>
       <select id="sec"><option>1. የመርሱ ዘርፍ</option><option>2. የመምህራን ሙያ ፍቃድና እድሳት ዘርፍ</option><option>3. የተማሪዎች ምዝገባና ፈተና ማደራጃ ዘርፍ</option><option>4. የአይሲቲ (ICT) ዘርፍ</option><option>5. የሰው ሀብት ስራ አመራር ቡድን</option><option>6. የሰው ሀብት አፈፃፀም ክትትል ግምገማ ቡድን</option><option>7. የሰው ሀብት ልማት ዘርፍ</option><option>8. የለውጥ ዘርፍ</option><option>9. የስነምግባር መከታተያ ዘርፍ</option></select>
       <input type="text" id="dt" placeholder="የጉዳዩ ርዕስ...">
       <textarea id="db" rows="2" placeholder="ዝርዝር መልዕክት..."></textarea>
-      <button type="button" class="btn-g" onclick="svQuick(document.getElementById('sec').value, document.getElementById('dt').value, document.getElementById('db').value)">💾 መዝግብና አስቀምጥ</button>
+      <button type="button" class="gbtn" onclick="svQuick(document.getElementById('sec').value,document.getElementById('dt').value,document.getElementById('db').value)">💾 መዝግብና አስቀምጥ</button>
       <div id="dOut"></div>
     </div>
-    <div class="nav-row"><button type="button" class="n-btn" style="background:#64748b;color:#fff" onclick="openBox('b-plan')">⬅ Back</button><button type="button" class="n-btn" style="background:#0f3c68;color:#fff" onclick="openBox('b-tum')">Next (ቅፅ ጡም/1) ➡</button></div>
+    <div class="nrow"><button type="button" class="nbtn" style="background:#64748b" onclick="openBox('b-plan')">⬅ Back</button><button type="button" class="nbtn" style="background:#0f3c68" onclick="openBox('b-tum')">Next (ቅፅ ጡም/1) ➡</button></div>
   </div>
 
   <div id="b-tum" class="box">
@@ -106,241 +107,26 @@ td input{width:44px;padding:3px;margin:0;text-align:center}
     <input type="text" id="t1" placeholder="የሰራተኛው ሙሉ ስም...">
     <input type="text" id="t2" placeholder="የስራ መደብ እና መስሪያ ቤት...">
     <textarea id="t3" rows="2" placeholder="የትዳር አጋር እና ልጆች ዝርዝር..."></textarea>
-    <button type="button" class="btn-g" onclick="svQuick('ቅፅ ጡም/1', document.getElementById('t1').value, document.getElementById('t2').value+' - '+document.getElementById('t3').value)">💾 ቅፅ ጡም/1 መዝግብ</button>
-    <div class="nav-row"><button type="button" class="n-btn" style="background:#64748b;color:#fff" onclick="openBox('b-admin')">⬅ Back</button><button type="button" class="n-btn" style="background:#0f3c68;color:#fff" onclick="openBox('b-hr')">Next (ምልመላ) ➡</button></div>
+    <button type="button" class="gbtn" onclick="svQuick('ቅፅ ጡም/1',document.getElementById('t1').value,document.getElementById('t2').value+' - '+document.getElementById('t3').value)">💾 ቅፅ ጡም/1 መዝግብ</button>
+    <div class="nrow"><button type="button" class="nbtn" style="background:#64748b" onclick="openBox('b-admin')">⬅ Back</button><button type="button" class="nbtn" style="background:#0f3c68" onclick="openBox('b-hr')">Next (ምልመላ) ➡</button></div>
   </div>
 
   <div id="b-hr" class="box">
     <h4 style="color:#0f3c68;margin-bottom:8px">📋 የሰራተኞች ምልመላና ዝውውር ሪፖርት</h4>
     <input type="text" id="h1" placeholder="የተቋሙ / የሰራተኛው ስም...">
     <textarea id="h2" rows="2" placeholder="ዝርዝር መረጃ..."></textarea>
-    <button type="button" class="btn-g" onclick="svQuick('ምልመላና ዝውውር', document.getElementById('h1').value, document.getElementById('h2').value)">💾 መዝግብ</button>
-    <div class="nav-row"><button type="button" class="n-btn" style="background:#64748b;color:#fff" onclick="openBox('b-tum')">⬅ Back</button><button type="button" class="n-btn" style="background:#0f3c68;color:#fff" onclick="openBox('b-eth')">Next (ስነ-ምግባር) ➡</button></div>
+    <button type="button" class="gbtn" onclick="svQuick('ምልመላና ዝውውር',document.getElementById('h1').value,document.getElementById('h2').value)">💾 መዝግብ</button>
+    <div class="nrow"><button type="button" class="nbtn" style="background:#64748b" onclick="openBox('b-tum')">⬅ Back</button><button type="button" class="nbtn" style="background:#0f3c68" onclick="openBox('b-eth')">Next (ስነ-ምግባር) ➡</button></div>
   </div>
 
   <div id="b-eth" class="box">
     <h4 style="color:#0f3c68;margin-bottom:8px">⚖️ የስነ-ምግባርና አፈጻጸም ክትትል ሪፖርት</h4>
     <input type="text" id="e1" placeholder="የሪፖርቱ ርዕስ...">
     <textarea id="e2" rows="2" placeholder="ዝርዝር ማብራሪያ..."></textarea>
-    <button type="button" class="btn-g" onclick="svQuick('ስነ-ምግባር', document.getElementById('e1').value, document.getElementById('e2').value)">💾 መዝግብ</button>
-    <div class="nav-row"><button type="button" class="n-btn" style="background:#64748b;color:#fff" onclick="openBox('b-hr')">⬅ Back</button><button type="button" class="n-btn" style="background:#0f3c68;color:#fff" onclick="openBox('b-g12')">Next (12ኛ ክፍል) ➡</button></div>
+    <button type="button" class="gbtn" onclick="svQuick('ስነ-ምግባር',document.getElementById('e1').value,document.getElementById('e2').value)">💾 መዝግብ</button>
+    <div class="nrow"><button type="button" class="nbtn" style="background:#64748b" onclick="openBox('b-hr')">⬅ Back</button><button type="button" class="nbtn" style="background:#0f3c68" onclick="openBox('b-g12')">Next (12ኛ ክፍል) ➡</button></div>
   </div>
 
   <div id="b-g12" class="box">
     <h4 style="color:#0f3c68;margin-bottom:8px">🏫 የ12ኛ ክፍል ትምህርት ቤቶች ዝርዝር (18 ት/ቤቶች)</h4>
     <div style="display:flex;gap:6px;margin-bottom:6px">
-      <select id="wf" onchange="renderSch()" style="margin:0"><option value="ALL">ሁሉም ወረዳዎች (18 ት/ቤቶች)</option><option value="MZHGA">MZHGA (ምዥጋ)</option><option value="KEMASH">KEMASH (ካማሺ)</option><option value="ZAYI">ZAYI (ዛይ)</option><option value="DEMBIE">DEMBIE (ደምቢ)</option><option value="SEDAL">SEDAL (ሰዳል)</option></select>
-      <button type="button" class="c-btn" onclick="dlSchCSV()">📥 Excel</button>
-    </div>
-    <div class="tbl-w" style="max-height:200px"><table><thead><tr><th>#</th><th>Code</th><th>School Name</th><th>Char</th><th>Type</th><th>Mod</th><th>Woreda</th></tr></thead><tbody id="schB"></tbody></table></div>
-    <div class="nav-row"><button type="button" class="n-btn" style="background:#64748b;color:#fff" onclick="openBox('b-eth')">⬅ Back</button><button type="button" class="n-btn" style="background:#0f3c68;color:#fff" onclick="openBox('b-plan')">Next (እቅድና ክንውን Excel) ➡</button></div>
-  </div>
-
-  <div id="b-plan" class="box">
-    <h4 style="color:#0f3c68;margin-bottom:4px">📊 የምዝገባና በመማር ላይ ያሉ እቅድ ክንውን (Excel ፎርም)</h4>
-    <p style="font-size:.78rem;color:#475569;margin-bottom:6px">ወንድ (ወ) እና ሴት (ሴ) ሲያስገቡ <b>ድምር (ድ)</b> እና <b>ፐርሰንት (%)</b> በራሱ ይሰላል!</p>
-    <div class="tbl-w"><table><thead><tr><th rowspan="2">እርከን</th><th colspan="3">ምዝገባ እቅድ</th><th colspan="3">ምዝገባ ክንውን</th><th colspan="3">ምዝገባ %</th><th colspan="3">በመማር እቅድ</th><th colspan="3">በመማር ክንውን</th><th colspan="3">በመማር %</th></tr><tr><th>ወ</th><th>ሴ</th><th>ድ</th><th>ወ</th><th>ሴ</th><th>ድ</th><th>ወ%</th><th>ሴ%</th><th>ድ%</th><th>ወ</th><th>ሴ</th><th>ድ</th><th>ወ</th><th>ሴ</th><th>ድ</th><th>ወ%</th><th>ሴ%</th><th>ድ%</th></tr></thead><tbody id="pB"></tbody><tfoot><tr id="pTot" style="background:#fef08a;font-weight:bold"></tr></tfoot></table></div>
-    <button type="button" class="btn-g" onclick="dlPlanCSV()">📥 ወደ Excel (CSV) አውርድ</button>
-    <div class="nav-row"><button type="button" class="n-btn" style="background:#64748b;color:#fff" onclick="openBox('b-g12')">⬅ Back</button><button type="button" class="n-btn" style="background:#0f3c68;color:#fff" onclick="openBox('b-admin')">Next (መግቢያ) ➡</button></div>
-  </div>
-</div>
-
-<script>
-var schList=[{c:"602030103",n:"AYESHJIDEM",ch:"Public",t:"Gov",m:"CBT",w:"MZHGA"},{c:"602030104",n:"AYESHWAJE",ch:"Public",t:"Gov",m:"CBT",w:"MZHGA"},{c:"602020501",n:"BIRHAN(KAMASH)",ch:"Private",t:"Distance",m:"CBT",w:"KEMASH"},{c:"602030102",n:"BOHA AYA",ch:"Public",t:"Gov",m:"CBT",w:"MZHGA"},{c:"602020103",n:"CHICHA",ch:"Public",t:"Gov",m:"CBT",w:"KEMASH"},{c:"602050102",n:"CHIGISHA",ch:"Public",t:"Gov",m:"CBT",w:"ZAYI"},{c:"602010101",n:"DEMBIE",ch:"Public",t:"Gov",m:"CBT",w:"DEMBIE"},{c:"602040101",n:"DIZA",ch:"Public",t:"Gov",m:"CBT",w:"SEDAL"},{c:"602020101",n:"ENGINEER TIGRE DERESSA",ch:"Public",t:"Gov",m:"CBT",w:"KEMASH"},{c:"602020102",n:"GILEGILA",ch:"Public",t:"Gov",m:"CBT",w:"KEMASH"},{c:"602040102",n:"GONKORO",ch:"Public",t:"Gov",m:"CBT",w:"SEDAL"},{c:"602020502",n:"ME'ERAB HIDASE (KAMASH)",ch:"Private",t:"Distance",m:"CBT",w:"KEMASH"},{c:"602030501",n:"ME'ERAB HIDASE (MZHGA)",ch:"Private",t:"Distance",m:"CBT",w:"MZHGA"},{c:"602050501",n:"ME'ERAB HIDASE (ZAYI)",ch:"Private",t:"Distance",m:"CBT",w:"ZAYI"},{c:"602030101",n:"MZHGA",ch:"Public",t:"Gov",m:"CBT",w:"MZHGA"},{c:"602010102",n:"SEBU",ch:"Public",t:"Gov",m:"CBT",w:"DEMBIE"},{c:"602040103",n:"SHEWA",ch:"Public",t:"Gov",m:"CBT",w:"SEDAL"},{c:"602050101",n:"ZAYI",ch:"Public",t:"Gov",m:"CBT",w:"ZAYI"}];
-var lvls=["ቅድመ መደበኛ","1ኛ - 6ኛ ክፍል","7ኛ - 8ኛ ክፍል","9ኛ - 12ኛ ክፍል"];
-var dbObj=null;
-var req=indexedDB.open('KamashiDB3',1);
-req.onupgradeneeded=function(e){e.target.result.createObjectStore('p',{keyPath:'id'});};
-req.onsuccess=function(e){dbObj=e.target.result;showMsgs();};
-
-function setSec(s,el){document.querySelectorAll('.pill').forEach(function(p){p.classList.remove('act');});el.classList.add('act');document.querySelectorAll('.s-grp').forEach(function(g){g.style.display='none';});document.getElementById('g-'+s).style.display='grid';}
-function openBox(id){document.querySelectorAll('.box').forEach(function(b){b.style.display='none';});var el=document.getElementById(id);el.style.display='block';el.scrollIntoView({behavior:'smooth',block:'nearest'});}
-function doLogin(){if(document.getElementById('u').value.trim()==='admin'&&document.getElementById('p').value.trim()==='1234')showDash();else alert('ስህተት!');}
-function showDash(){document.getElementById('loginArea').style.display='none';document.getElementById('dashArea').style.display='block';showMsgs();}
-function lockDash(){document.getElementById('dashArea').style.display='none';document.getElementById('loginArea').style.display='block';}
-function renderSch(){var wf=document.getElementById('wf').value,tb=document.getElementById('schB');tb.innerHTML='';var i=0;schList.forEach(function(s){if(wf==='ALL'||s.w===wf){i++;tb.innerHTML+='<tr><td>'+i+'</td><td>'+s.c+'</td><td style="text-align:left"><b>'+s.n+'</b></td><td>'+s.ch+'</td><td>'+s.t+'</td><td>'+s.m+'</td><td>'+s.w+'</td></tr>';}});}
-
-<script>
-var schList = [
-  {c:"602030103",n:"AYESHJIDEM",ch:"Public",t:"Gov",m:"CBT",w:"MZHGA"},
-  {c:"602030104",n:"AYESHWAJE",ch:"Public",t:"Gov",m:"CBT",w:"MZHGA"},
-  {c:"602020501",n:"BIRHAN(KAMASH)",ch:"Private",t:"Distance",m:"CBT",w:"KEMASH"},
-  {c:"602030102",n:"BOHA AYA",ch:"Public",t:"Gov",m:"CBT",w:"MZHGA"},
-  {c:"602020103",n:"CHICHA",ch:"Public",t:"Gov",m:"CBT",w:"KEMASH"},
-  {c:"602050102",n:"CHIGISHA",ch:"Public",t:"Gov",m:"CBT",w:"ZAYI"},
-  {c:"602010101",n:"DEMBIE",ch:"Public",t:"Gov",m:"CBT",w:"DEMBIE"},
-  {c:"602040101",n:"DIZA",ch:"Public",t:"Gov",m:"CBT",w:"SEDAL"},
-  {c:"602020101",n:"ENGINEER TIGRE DERESSA",ch:"Public",t:"Gov",m:"CBT",w:"KEMASH"},
-  {c:"602020102",n:"GILEGILA",ch:"Public",t:"Gov",m:"CBT",w:"KEMASH"},
-  {c:"602040102",n:"GONKORO",ch:"Public",t:"Gov",m:"CBT",w:"SEDAL"},
-  {c:"602020502",n:"ME'ERAB HIDASE (KAMASH)",ch:"Private",t:"Distance",m:"CBT",w:"KEMASH"},
-  {c:"602030501",n:"ME'ERAB HIDASE (MZHGA)",ch:"Private",t:"Distance",m:"CBT",w:"MZHGA"},
-  {c:"602050501",n:"ME'ERAB HIDASE (ZAYI)",ch:"Private",t:"Distance",m:"CBT",w:"ZAYI"},
-  {c:"602030101",n:"MZHGA",ch:"Public",t:"Gov",m:"CBT",w:"MZHGA"},
-  {c:"602010102",n:"SEBU",ch:"Public",t:"Gov",m:"CBT",w:"DEMBIE"},
-  {c:"602040103",n:"SHEWA",ch:"Public",t:"Gov",m:"CBT",w:"SEDAL"},
-  {c:"602050101",n:"ZAYI",ch:"Public",t:"Gov",m:"CBT",w:"ZAYI"}
-];
-
-var lvls = ["ቅድመ መደበኛ","1ኛ - 6ኛ ክፍል","7ኛ - 8ኛ ክፍል","9ኛ - 12ኛ ክፍል"];
-var dbObj = null;
-var req = indexedDB.open('KamashiDB3', 1);
-req.onupgradeneeded = function(e){ e.target.result.createObjectStore('p', {keyPath:'id'}); };
-req.onsuccess = function(e){ dbObj = e.target.result; showMsgs(); };
-
-function setSec(s, el){
-  document.querySelectorAll('.pill').forEach(function(p){ p.classList.remove('act'); });
-  el.classList.add('act');
-  document.querySelectorAll('.s-grp').forEach(function(g){ g.style.display = 'none'; });
-  document.getElementById('g-' + s).style.display = 'grid';
-}
-
-function openBox(id){
-  document.querySelectorAll('.box').forEach(function(b){ b.style.display = 'none'; });
-  var el = document.getElementById(id);
-  el.style.display = 'block';
-  el.scrollIntoView({behavior:'smooth', block:'nearest'});
-}
-
-function doLogin(){
-  if(document.getElementById('u').value.trim()==='admin' && document.getElementById('p').value.trim()==='1234') showDash();
-  else alert('ስህተት!');
-}
-
-function showDash(){
-  document.getElementById('loginArea').style.display = 'none';
-  document.getElementById('dashArea').style.display = 'block';
-  showMsgs();
-}
-
-function lockDash(){
-  document.getElementById('dashArea').style.display = 'none';
-  document.getElementById('loginArea').style.display = 'block';
-}
-
-function renderSch(){
-  var wf = document.getElementById('wf').value;
-  var tb = document.getElementById('schB');
-  tb.innerHTML = '';
-  var i = 0;
-  schList.forEach(function(s){
-    if(wf === 'ALL' || s.w === wf){
-      i++;
-      var tr = document.createElement('tr');
-      tr.innerHTML = '<td>'+i+'</td><td>'+s.c+'</td><td style="text-align:left"><b>'+s.n+'</b></td><td>'+s.ch+'</td><td>'+s.t+'</td><td>'+s.m+'</td><td>'+s.w+'</td>';
-      tb.appendChild(tr);
-    }
-  });
-}
-
-function initPlan(){
-  var pb = document.getElementById('pB');
-  pb.innerHTML = '';
-  lvls.forEach(function(l, r){
-    var tr = document.createElement('tr');
-    var h = '<td style="text-align:left"><b>' + l + '</b></td>';
-    ['r','a'].forEach(function(g){
-      h += '<td><input type="number" id="'+g+'pm'+r+'" oninput="calcP()"></td>';
-      h += '<td><input type="number" id="'+g+'pf'+r+'" oninput="calcP()"></td>';
-      h += '<td id="'+g+'pt'+r+'" style="background:#e2e8f0;font-weight:bold">0</td>';
-      h += '<td><input type="number" id="'+g+'am'+r+'" oninput="calcP()"></td>';
-      h += '<td><input type="number" id="'+g+'af'+r+'" oninput="calcP()"></td>';
-      h += '<td id="'+g+'at'+r+'" style="background:#e2e8f0;font-weight:bold">0</td>';
-      h += '<td id="'+g+'xm'+r+'">0%</td>';
-      h += '<td id="'+g+'xf'+r+'">0%</td>';
-      h += '<td id="'+g+'xt'+r+'" style="font-weight:bold">0%</td>';
-    });
-    tr.innerHTML = h;
-    pb.appendChild(tr);
-  });
-  calcP();
-}
-
-function pct(a, p){ return p > 0 ? ((a / p) * 100).toFixed(1) + '%' : '0%'; }
-
-function calcP(){
-  var t = {r:{pm:0,pf:0,pt:0,am:0,af:0,at:0}, a:{pm:0,pf:0,pt:0,am:0,af:0,at:0}};
-  lvls.forEach(function(l, r){
-    ['r','a'].forEach(function(g){
-      var pm = +document.getElementById(g+'pm'+r).value || 0;
-      var pf = +document.getElementById(g+'pf'+r).value || 0;
-      var pt = pm + pf;
-      var am = +document.getElementById(g+'am'+r).value || 0;
-      var af = +document.getElementById(g+'af'+r).value || 0;
-      var at = am + af;
-      document.getElementById(g+'pt'+r).innerText = pt;
-      document.getElementById(g+'at'+r).innerText = at;
-      document.getElementById(g+'xm'+r).innerText = pct(am, pm);
-      document.getElementById(g+'xf'+r).innerText = pct(af, pf);
-      document.getElementById(g+'xt'+r).innerText = pct(at, pt);
-      t[g].pm += pm; t[g].pf += pf; t[g].pt += pt;
-      t[g].am += am; t[g].af += af; t[g].at += at;
-    });
-  });
-  var h = '<td>ጠቅላላ ድምር</td>';
-  ['r','a'].forEach(function(g){
-    var x = t[g];
-    h += '<td>'+x.pm+'</td><td>'+x.pf+'</td><td>'+x.pt+'</td>';
-    h += '<td>'+x.am+'</td><td>'+x.af+'</td><td>'+x.at+'</td>';
-    h += '<td>'+pct(x.am,x.pm)+'</td><td>'+pct(x.af,x.pf)+'</td><td>'+pct(x.at,x.pt)+'</td>';
-  });
-  document.getElementById('pTot').innerHTML = h;
-}
-
-function dlSchCSV(){
-  var csv = '\uFEFFCode,School Name,Character,Type,Modality,Woreda\n';
-  schList.forEach(function(s){ csv += s.c+',"'+s.n+'",'+s.ch+','+s.t+','+s.m+','+s.w+'\n'; });
-  dlFile(csv, 'Grade12_Schools.csv');
-}
-
-function dlPlanCSV(){
-  var csv = '\uFEFFእርከን,ምዝገባ እቅድ ወ,ሴ,ድ,ክንውን ወ,ሴ,ድ,%,%,%,በመማር እቅድ ወ,ሴ,ድ,ክንውን ወ,ሴ,ድ,%,%,%\n';
-  lvls.forEach(function(l, r){
-    var row = ['"'+l+'"'];
-    ['r','a'].forEach(function(g){
-      row.push(+document.getElementById(g+'pm'+r).value||0, +document.getElementById(g+'pf'+r).value||0, document.getElementById(g+'pt'+r).innerText);
-      row.push(+document.getElementById(g+'am'+r).value||0, +document.getElementById(g+'af'+r).value||0, document.getElementById(g+'at'+r).innerText);
-      row.push(document.getElementById(g+'xm'+r).innerText, document.getElementById(g+'xf'+r).innerText, document.getElementById(g+'xt'+r).innerText);
-    });
-    csv += row.join(',') + '\n';
-  });
-  dlFile(csv, 'Ekid_Kiniwin.csv');
-}
-
-function dlFile(c, f){
-  var a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([c], {type:'text/csv;charset=utf-8;'}));
-  a.download = f;
-  a.click();
-}
-
-function svQuick(sec, dt, db){
-  if(!dt.trim() && !db.trim()){ alert('መረጃ ያስገቡ!'); return; }
-  var tx = dbObj.transaction(['p'], 'readwrite');
-  tx.objectStore('p').add({id:Date.now(), cat:'d', sec:sec, dt:dt||'ያለ ርዕስ', db:db, t:'', n:'', d:''});
-  tx.oncomplete = function(){ alert('✅ ተመዝግቧል!'); showMsgs(); };
-}
-
-function showMsgs(){
-  if(!dbObj) return;
-  var out = document.getElementById('dOut');
-  out.innerHTML = '';
-  dbObj.transaction(['p'], 'readonly').objectStore('p').openCursor(null, 'prev').onsuccess = function(e){
-    var cur = e.target.result;
-    if(!cur) return;
-    var p = cur.value;
-    var div = document.createElement('div');
-    div.className = 'itm';
-    div.innerHTML = '<button class="del" onclick="delM('+p.id+')">🗑️</button><small><b>'+p.sec+'</b></small><h4>'+p.dt+'</h4><p>'+p.db+'</p>';
-    out.appendChild(div);
-    cur.continue();
-  };
-}
-
-function delM(id){ dbObj.transaction(['p'], 'readwrite').objectStore('p').delete(id).oncomplete = showMsgs; }
-
-renderSch();
-initPlan();
-</script>
-</body>
-</html>
