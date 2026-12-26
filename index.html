@@ -2,259 +2,172 @@
 <html lang="am">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ዘመናዊ ባለብዙ ዘርፍ ዲጂታል ፖርታል</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ካማሺ ዞን ዲጂታል ፖርታል</title>
 <style>
-:root{--p:#0d47a1;--s:#2e7d32;--a:#fbc02d;--bg:#f4f7f6;--t:#222;--w:#fff}
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
-body{color:var(--t);background:var(--w);line-height:1.5}
-.top-bar{background:var(--s);color:var(--w);padding:6px 5%;font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap}
-header{background:var(--w);box-shadow:0 2px 6px rgba(0,0,0,.1);position:sticky;top:0;z-index:100}
-.navbar{display:flex;justify-content:space-between;align-items:center;padding:10px 5%;max-width:1200px;margin:auto}
-.logo{display:flex;align-items:center;gap:10px}
-.logo-icon{background:var(--p);color:var(--w);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
-.logo-text h1{font-size:.98rem;color:var(--p)}
-.logo-text p{font-size:.75rem;color:var(--s);font-weight:700}
-.nav-links{list-style:none;display:flex;gap:14px;align-items:center}
-.nav-links a{text-decoration:none;color:var(--t);font-weight:600;font-size:.88rem}
-.menu-btn{display:none;background:none;border:1px solid var(--p);color:var(--p);padding:5px 10px;border-radius:4px;font-size:1.1rem;cursor:pointer}
-.hero{background:linear-gradient(135deg,var(--p),var(--s));color:var(--w);text-align:center;padding:40px 5%}
-.hero h2{font-size:1.5rem;margin-bottom:8px}
-.hero p{font-size:.92rem;max-width:750px;margin:0 auto 18px}
-.btn{display:inline-block;padding:10px 20px;background:var(--a);color:var(--t);text-decoration:none;font-weight:700;border-radius:5px;border:none;cursor:pointer}
-.btn-sm{padding:7px 14px;font-size:.84rem;margin-top:8px;background:var(--p);color:var(--w);border:none;border-radius:4px;cursor:pointer;font-weight:700}
-section{padding:35px 5%;max-width:1200px;margin:auto}
-.section-title{text-align:center;margin-bottom:18px}
-.section-title h2{font-size:1.4rem;color:var(--p)}
-.underline{width:60px;height:3px;background:var(--s);margin:6px auto}
-.sector-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:18px}
-.tab-btn{padding:8px 13px;border:2px solid var(--p);background:var(--w);color:var(--p);font-weight:700;border-radius:25px;cursor:pointer;font-size:.83rem}
-.tab-btn.active{background:var(--p);color:var(--w)}
-.sector-content{display:none}
-.sector-content.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
-.card{background:var(--bg);padding:16px;border-radius:8px;border-top:4px solid var(--p)}
-.card h3{color:var(--p);margin-bottom:6px;font-size:1.02rem}
-.modal{display:none;position:fixed;z-index:999;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.65);align-items:center;justify-content:center;padding:8px;overflow-y:auto}
-.modal-box{background:var(--w);padding:18px;border-radius:10px;width:100%;max-width:850px;position:relative;max-height:94vh;overflow-y:auto}
-.close-btn{position:absolute;right:15px;top:8px;font-size:1.6rem;cursor:pointer;font-weight:700;color:#444}
-.modal-box input,.modal-box select,.modal-box textarea{width:100%;padding:8px;margin-bottom:8px;border:1px solid #ccc;border-radius:4px;font-size:.86rem}
-.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-.sec-head{background:#e3f2fd;color:var(--p);padding:7px 10px;font-weight:700;border-left:4px solid var(--p);margin:14px 0 8px;font-size:.9rem}
-.photo-box{border:2px dashed var(--p);padding:10px;text-align:center;border-radius:8px;background:#f9fbfd;margin-bottom:10px}
-.photo-prev{width:85px;height:95px;object-fit:cover;border:1px solid #888;display:none;margin:6px auto;border-radius:4px}
-table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.78rem}
-th,td{border:1px solid #bbb;padding:5px;text-align:center}
-th{background:var(--p);color:var(--w)}
-td input,td select{margin-bottom:0!important;padding:4px!important;font-size:.78rem!important}
-.sig-pad{border:1.5px solid #333;background:#fff;border-radius:4px;touch-action:none;width:100%;height:75px;display:block;cursor:crosshair}
-footer{background:var(--p);color:var(--w);text-align:center;padding:16px;font-size:.85rem;margin-top:25px}
-@media(max-width:768px){.menu-btn{display:block}.nav-links{display:none;flex-direction:column;position:absolute;top:60px;left:0;width:100%;background:var(--w);padding:15px 5%;box-shadow:0 4px 8px rgba(0,0,0,.1);align-items:flex-start}.nav-links.active{display:flex}}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#f0f4f8;color:#222}
+.hd{background:#0a3d62;color:#fff;padding:14px;text-align:center}
+.bx{max-width:420px;margin:25px auto;background:#fff;padding:20px;border-radius:10px;width:92%}
+input,select,textarea{width:100%;padding:10px;margin-bottom:10px;border:1px solid #bbb;border-radius:7px;font-size:.95rem}
+.btn{width:100%;padding:11px;background:#0a3d62;color:#fff;border:none;border-radius:7px;font-weight:bold;cursor:pointer;margin-bottom:8px;font-size:.95rem}
+.gold{background:#f1c40f;color:#111}.grn{background:#1e8449}.red{background:#c0392b;width:auto;padding:6px 12px}
+#dash{display:none;max-width:950px;margin:12px auto;padding:0 10px}
+.card{background:#fff;padding:15px;border-radius:10px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.tabs{display:flex;gap:5px;margin-bottom:12px;overflow-x:auto}
+.tb{flex:1;min-width:95px;padding:10px 4px;border:1px solid #0a3d62;background:#fff;color:#0a3d62;font-weight:bold;border-radius:7px;font-size:.8rem;cursor:pointer}
+.tb.act{background:#0a3d62;color:#fff}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.mlbl{background:#e3f2fd;border:1px dashed #0a3d62;color:#0a3d62;padding:9px;text-align:center;border-radius:7px;font-size:.82rem;font-weight:bold;display:block;cursor:pointer}
+.itm{background:#f8fafc;padding:12px;border-left:4px solid #1e8449;margin-top:10px;border-radius:6px;border:1px solid #ddd}
+.del{background:#c0392b;color:#fff;border:none;padding:4px 8px;border-radius:4px;font-size:.75rem;float:right;cursor:pointer}
+img.prev,video.prev{max-width:100%;max-height:260px;margin-top:8px;border-radius:6px;display:block;background:#000}
+.dl{background:#0a3d62;color:#fff;text-decoration:none;padding:9px 14px;border-radius:6px;font-size:.85rem;font-weight:bold;display:inline-block;margin-top:8px;border:none;cursor:pointer}
+.nav-row{display:flex;justify-content:space-between;gap:10px;margin-top:15px;padding-top:12px;border-top:1px solid #e2e8f0}
+.nav-btn{flex:1;padding:10px;border:none;border-radius:7px;font-weight:bold;cursor:pointer;font-size:.9rem}
+.b-back{background:#64748b;color:#fff}.b-next{background:#0a3d62;color:#fff}
+.tbl-wrap{overflow-x:auto;margin-top:8px;border:1px solid #cbd5e1;border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:.78rem;text-align:center}
+th,td{border:1px solid #cbd5e1;padding:5px 4px;white-space:nowrap}
+th{background:#0a3d62;color:#fff}
+.sub-th{background:#1e3a8a;color:#fff}
+td input.num{width:52px;padding:4px;margin:0;text-align:center;border:1px solid #94a3b8;border-radius:4px;font-size:.8rem}
+.auto-c{background:#e2e8f0;font-weight:bold;color:#0f172a}
+.tot-row{background:#fef08a;font-weight:bold}
+.badge{display:inline-block;padding:2px 6px;border-radius:4px;font-size:.72rem;background:#dcfce7;color:#166534;font-weight:bold}
 </style>
 </head>
 <body>
-<div class="top-bar"><span>📍 [የተቋሙ አድራሻ እዚህ ይገባል]</span><span>📞 +251 9XX XXX XXX | ሰኞ - አርብ: 2:30 - 11:30</span></div>
-<header>
-<div class="navbar">
-<div class="logo"><div class="logo-icon">🏛️</div><div class="logo-text"><h1>[የተቋሙ / የመስሪያ ቤቱ ስም]</h1><p>ዘመናዊ ባለብዙ ዘርፍ ዲጂታል ፖርታል</p></div></div>
-<button type="button" class="menu-btn" onclick="toggleMenu()">☰</button>
-<ul class="nav-links" id="navLinks">
-<li><a href="#home" onclick="toggleMenu()">ዋና ገጽ</a></li>
-<li><a href="#sectors" onclick="toggleMenu()">የተቋማት ዘርፎች</a></li>
-<li><a href="javascript:void(0)" onclick="openAdmin()" style="background:#0d47a1;color:#fff;padding:6px 12px;border-radius:4px">🔐 መግቢያ (<span id="msgCount">0</span>)</a></li>
-</ul>
-</div>
-</header>
-<div class="hero" id="home">
-<h2>ቀልጣፋ፣ ወረቀት አልባ እና ዘመናዊ ዲጂታል አገልግሎት ለሁሉም ተቋማት!</h2>
-<p>ለሲቪል ሰርቪስ፣ ለትምህርት ቤቶች፣ ለኮሌጆች፣ ለጤና ጣቢያዎች፣ ለማዘጋጃ ቤቶች እና ለግብርና ቢሮዎች የተሟላ የመረጃ ልውውጥ ስርዓት።</p>
-<a href="#sectors" class="btn">ዘርፍዎን ይምረጡ</a>
-</div>
-<section id="sectors">
-<div class="section-title"><h2>የተቋማት ዘርፎች እና ዲጂታል አገልግሎቶች</h2><div class="underline"></div></div>
-<div class="sector-tabs">
-<button type="button" class="tab-btn active" onclick="showSector('civil',this)">👔 ሲቪል ሰርቪስ</button>
-<button type="button" class="tab-btn" onclick="showSector('schools',this)">🎓 ትምህርት (1ኛ-12ኛ)</button>
-<button type="button" class="tab-btn" onclick="showSector('colleges',this)">🏛️ ኮሌጆች</button>
-<button type="button" class="tab-btn" onclick="showSector('health',this)">🏥 ጤና ጣቢያ</button>
-<button type="button" class="tab-btn" onclick="showSector('municipality',this)">🏢 ማዘጋጃ ቤት</button>
-<button type="button" class="tab-btn" onclick="showSector('agriculture',this)">🌾 ግብርና ቢሮ</button>
-</div>
-<div id="civil" class="sector-content active">
-<div class="grid">
-<div class="card"><h3>🪪 ቅፅ ጡም/1 (የሰራተኞች የግል፣ አገልግሎትና ቤተሰብ ሁኔታ)</h3><p>ሙሉ ኦፊሻል የጡረታ መመዝገቢያ ቅጽ (ሀ፣ ለ እና ሐ ክፍሎች)።</p><button type="button" class="btn-sm" onclick="openTum1Modal()">ቅፅ ጡም/1 ይክፈቱ</button></div>
-<div class="card"><h3>📋 የሰራተኞች ምልመላና መረጣ ሪፖርት</h3><p>የአዲስ ቅጥር፣ የደረጃ እድገት እና የዝውውር አፈጻጸም መመዝገቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የሰራተኞች ምልመላ ሪፖርት','ሲቪል ሰርቪስ')">መረጃ ይላኩ</button></div>
-<div class="card"><h3>⚖️ ስነ-ምግባርና አፈጻጸም ክትትል</h3><p>የተገልጋይ እርካታ እና የሰራተኞች ምዘና ሪፖርት።</p><button type="button" class="btn-sm" onclick="openModal('የስነ-ምግባር ሪፖርት','ሲቪል ሰርቪስ')">ሪፖርት ያስገቡ</button></div>
-</div>
-</div>
-<div id="schools" class="sector-content">
-<div class="grid">
-<div class="card"><h3>📝 የተማሪዎች ኦንላይን ምዝገባ</h3><p>አዲስ፣ ነባር እና ትምህርት ያቋረጡ ተማሪዎች መመዝገቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የተማሪዎች ምዝገባ','ትምህርት ቤት')">ቅጹን ይክፈቱ</button></div>
-<div class="card"><h3>📊 የውጤትና አቴንዳንስ ክትትል</h3><p>የተማሪዎችን ውጤት እና መገኘት ለወላጆች ማሳወቂያ።</p><button type="button" class="btn-sm" onclick="openModal('የውጤትና አቴንዳንስ','ትምህርት ቤት')">መረጃ ይላኩ</button></div>
-<div class="card"><h3>👨‍🏫 የመምህራን ሙያ ፈቃድ</h3><p>የመምህራን ምዘና እና የሙያ ፈቃድ እድሳት ሪፖርት።</p><button type="button" class="btn-sm" onclick="openModal('የመምህራን ሙያ ፈቃድ','ትምህርት ቤት')">ሪፖርት ያስገቡ</button></div>
-</div>
-</div>
-<div id="colleges" class="sector-content">
-<div class="grid">
-<div class="card"><h3>🎓 የኮሌጅ አመልካቾች ምዝገባ</h3><p>በዲግሪ እና በቴክኒክና ሙያ ዘርፎች በኦንላይን መመዝገቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የኮሌጅ ምዝገባ','ኮሌጅ')">አሁን ይመዝገቡ</button></div>
-<div class="card"><h3>💳 የትምህርት ክፍያ ክትትል</h3><p>የሴሚስተር ምዝገባ እና የወርሃዊ ክፍያ ደረሰኝ ማረጋገጫ።</p><button type="button" class="btn-sm" onclick="openModal('የኮሌጅ ክፍያ','ኮሌጅ')">ቅጹን ይክፈቱ</button></div>
-<div class="card"><h3>📜 ትራንስክሪፕት ጥያቄ</h3><p>ኦፊሻል ትራንስክሪፕት እና የትምህርት ማስረጃ መጠየቂያ።</p><button type="button" class="btn-sm" onclick="openModal('ትራንስክሪፕት ጥያቄ','ኮሌጅ')">ጥያቄ ያቅርቡ</button></div>
-</div>
-</div>
-<div id="health" class="sector-content">
-<div class="grid">
-<div class="card"><h3>🩺 የታካሚዎች ቀጠሮ</h3><p>ወረፋ ሳይጠብቁ የህክምና ቀጠሮ በኦንላይን መያዣ።</p><button type="button" class="btn-sm" onclick="openModal('የህክምና ቀጠሮ','ጤና ጣቢያ')">ቀጠሮ ይያዙ</button></div>
-<div class="card"><h3>💊 የመድኃኒት ሪፖርት</h3><p>ከጤና ኬላዎች የሚላክ የመድኃኒት ክምችት እና እጥረት ሪፖርት።</p><button type="button" class="btn-sm" onclick="openModal('የመድኃኒት ሪፖርት','ጤና ጣቢያ')">ሪፖርት ይላኩ</button></div>
-<div class="card"><h3>👶 የእናቶችና ህጻናት ክትባት</h3><p>የክትባት ቀጠሮ እና የወሊድ አገልግሎት ወርሃዊ መረጃ።</p><button type="button" class="btn-sm" onclick="openModal('የክትባት መረጃ','ጤና ጣቢያ')">መረጃ ያስገቡ</button></div>
-</div>
-</div>
-<div id="municipality" class="sector-content">
-<div class="grid">
-<div class="card"><h3>🪪 መታወቂያና ወሳኝ ኩነት</h3><p>የነዋሪነት መታወቂያ፣ የልደትና የጋብቻ ሰርተፍኬት መጠየቂያ።</p><button type="button" class="btn-sm" onclick="openModal('መታወቂያና ወሳኝ ኩነት','ማዘጋጃ ቤት')">ማመልከቻ ይሙሉ</button></div>
-<div class="card"><h3>🏗️ የመሬትና ግንባታ ፈቃድ</h3><p>የግንባታ ፈቃድ እድሳት እና የቦታ ይዞታ ማረጋገጫ ጥያቄ።</p><button type="button" class="btn-sm" onclick="openModal('የግንባታ ፈቃድ','ማዘጋጃ ቤት')">ጥያቄ ያቅርቡ</button></div>
-<div class="card"><h3>🏪 የንግድ ፈቃድና ቅሬታ</h3><p>የንግድ ቦታ እድሳት እና የመሰረተ ልማት ቅሬታ ማቅረቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የንግድ ፈቃድ/ቅሬታ','ማዘጋጃ ቤት')">ቅሬታ ይላኩ</button></div>
-</div>
-</div>
-<div id="agriculture" class="sector-content">
-<div class="grid">
-<div class="card"><h3>🌱 የማዳበሪያና ዘር ፍላጎት</h3><p>የአርሶ አደሮችን የግብዓት ፍላጎት ከቀበሌ መሰብሰቢያ።</p><button type="button" class="btn-sm" onclick="openModal('የማዳበሪያና ዘር ፍላጎት','ግብርና ቢሮ')">ፍላጎት ይመዝግቡ</button></div>
-<div class="card"><h3>🐄 የእንስሳት ጤና ሪፖርት</h3><p>የእንስሳት ህክምና እና የክትባት ዘመቻ ፈጣን ሪፖርት።</p><button type="button" class="btn-sm" onclick="openModal('የእንስሳት ጤና ሪፖርት','ግብርና ቢሮ')">ሪፖርት ይላኩ</button></div>
-<div class="card"><h3>🌾 የሰብል ምርታማነት</h3><p>የወቅቱን የሰብል ሁኔታ እና የምርት ግምት መረጃ መላኪያ።</p><button type="button" class="btn-sm" onclick="openModal('የሰብል ምርታማነት','ግብርና ቢሮ')">መረጃ ያስገቡ</button></div>
-</div>
-</div>
-</section>
-<footer><p>© 2026 ዘመናዊ ባለብዙ ዘርፍ ዲጂታል ፖርታል | መብቱ በህግ የተጠበቀ ነው።</p></footer>
-<div id="tum1Modal" class="modal">
-<div class="modal-box">
-<span class="close-btn" onclick="closeModal('tum1Modal')">&times;</span>
-<div style="text-align:center;border-bottom:2px solid #0d47a1;padding-bottom:8px;margin-bottom:10px">
-<span style="font-size:1.8rem">🇪🇹</span>
-<p style="font-size:.8rem;font-weight:700;color:#0d47a1">የኢትዮጵያ ፌደራላዊ ዴሞክራሲያዊ ሪፐብሊክ<br>የመንግስት ሰራተኞች ማህበራዊ ዋስትና ኤጀንሲ</p>
-<h3 style="color:#2e7d32;font-size:.98rem">የመንግስት ሰራተኞች የግል፣ የአገልግሎትና ቤተሰብ ሁኔታ (ቅፅ ጡም/1)</h3>
-</div>
-<form onsubmit="submitTum1(event)">
-<div class="form-row">
-<input type="text" id="t_pensionId" placeholder="የጡረታ መለያ ቁጥር" required>
-<input type="text" id="t_regNo" placeholder="ምዝገባ ቁጥር">
-<input type="text" id="t_branchRegNo" placeholder="የቅርንጫፍ መ/ቤት ምዝገባ ቁጥር">
-</div>
-<div class="photo-box">
-<label style="font-weight:700;font-size:.84rem;color:#0d47a1;display:block;margin-bottom:5px">📸 የባለታሪኩ ፎቶግራፍ (ፎቶ ያንሱ / ይምረጡ)</label>
-<input type="file" accept="image/*" capture="user" onchange="previewImg(this,'prevEmp')">
-<img id="prevEmp" class="photo-prev" alt="ፎቶ">
-</div>
-<div class="sec-head">1 & 2. የመስሪያ ቤቱ መረጃ</div>
-<div class="form-row"><input type="text" id="t_orgName" placeholder="1. የድርጅቱ/መ/ቤቱ ስም" required><input type="text" id="t_orgPo" placeholder="ፖ.ሳ.ቁ"><input type="tel" id="t_orgPhone" placeholder="ስልክ ቁጥር"></div>
-<div class="form-row"><input type="text" id="t_branchName" placeholder="2. የቅርንጫፍ መ/ቤት ስም"><input type="text" id="t_branchPo" placeholder="ፖ.ሳ.ቁ"><input type="tel" id="t_branchPhone" placeholder="ስልክ ቁጥር"></div>
-<div class="sec-head">ሀ/ የሰራተኛው የግል ሁኔታ</div>
-<div class="form-row">
-<input type="text" id="t_fullName" placeholder="3. ስም" required>
-<input type="text" id="t_title" placeholder="ማዕረግ">
-<select id="t_gender" required><option value="">ፆታ</option><option value="ወንድ">ወንድ</option><option value="ሴት">ሴት</option></select>
-</div>
-<div class="form-row"><input type="text" id="t_fatherName" placeholder="4. የአባት ሙሉ ስም" required><input type="text" id="t_motherName" placeholder="5. የእናት ሙሉ ስም" required></div>
-<div class="form-row"><input type="number" id="t_bDay" placeholder="6. የልደት ቀን" min="1" max="31" required><input type="text" id="t_bMonth" placeholder="ወር" required><input type="number" id="t_bYear" placeholder="ዓ.ም" required></div>
-<div class="form-row"><input type="text" id="t_bRegion" placeholder="7. የልደት ክልል" required><input type="text" id="t_bZone" placeholder="ዞን"><input type="text" id="t_bWoreda" placeholder="ወረዳ"><input type="text" id="t_bKebele" placeholder="ቀበሌ"></div>
-<select id="t_citizenship" onchange="document.getElementById('citDoc').style.display=(this.value==='በህጋዊ ፈቃድ')?'block':'none'">
-<option value="በትውልድ">8. ዜግነት፦ በትውልድ</option>
-<option value="በህጋዊ ፈቃድ">8. ዜግነት፦ በህጋዊ ፈቃድ (ማስረጃ ይያያዝ)</option>
-</select>
-<div id="citDoc" class="photo-box" style="display:none;border-color:#2e7d32"><label style="font-size:.82rem;font-weight:700">📎 የህጋዊ ፈቃድ ማስረጃ (ፎቶ/ፋይል)</label><input type="file" accept="image/*,.pdf"></div>
-<div class="form-row"><input type="text" id="t_rRegion" placeholder="9. መኖሪያ ክልል" required><input type="text" id="t_rZone" placeholder="ዞን"><input type="text" id="t_rWoreda" placeholder="ወረዳ"><input type="text" id="t_rKebele" placeholder="ቀበሌ"></div>
-<div class="form-row"><input type="text" id="t_rPo" placeholder="ፖ.ሳ.ቁ"><input type="tel" id="t_rPhone" placeholder="የግል ስልክ ቁጥር" required></div>
-<div class="sec-head">ለ/ የአገልግሎት ሁኔታ (10. አገልግሎት የተፈጸመባቸው መስሪያ ቤቶች)</div>
-<div style="overflow-x:auto">
-<table>
-<thead>
-<tr><th rowspan="3">ተ.ቁ</th><th rowspan="3">የመስሪያ ቤቱ ስም</th><th rowspan="3">የስራው መደብ</th><th colspan="2">የወር ደመወዝ</th><th colspan="6">የአገልግሎቱ ዘመን</th></tr>
-<tr><th rowspan="2">ብር</th><th rowspan="2">ሳንቲም</th><th colspan="3">መነሻ</th><th colspan="3">መድረሻ</th></tr>
-<tr><th>ቀን</th><th>ወር</th><th>ዘመን</th><th>ቀን</th><th>ወር</th><th>ዘመን</th></tr>
-</thead>
-<tbody id="serviceBody">
-<tr><td>1</td><td><input type="text" placeholder="መ/ቤት"></td><td><input type="text" placeholder="መደብ"></td><td><input type="number" placeholder="ብር"></td><td><input type="number" placeholder="00"></td><td><input type="number" placeholder="ቀን"></td><td><input type="text" placeholder="ወር"></td><td><input type="number" placeholder="ዓ.ም"></td><td><input type="number" placeholder="ቀን"></td><td><input type="text" placeholder="ወር"></td><td><input type="number" placeholder="ዓ.ም"></td></tr>
-</tbody>
-</table>
-</div>
-<button type="button" class="btn-sm" style="background:#2e7d32;margin-bottom:10px" onclick="addServiceRow()">+ ሌላ መስሪያ ቤት ጨምር</button>
-<div class="sec-head">ሐ/ የቤተሰብ ሁኔታ (የሚስት ወይም የባል መረጃ)</div>
-<div class="photo-box">
-<label style="font-weight:700;font-size:.84rem;color:#0d47a1;display:block;margin-bottom:5px">📸 የሚስት ወይም የባል ፎቶግራፍ (ፎቶ ያንሱ / ከፋይል ይጫኑ)</label>
-<input type="file" accept="image/*" capture="user" onchange="previewImg(this,'prevSpouse')">
-<img id="prevSpouse" class="photo-prev" alt="የባል/ሚስት ፎቶ">
-</div>
-<input type="text" id="t_spouseName" placeholder="11. የሚስት / የባል ሙሉ ስም">
-<div class="form-row"><input type="number" placeholder="12. የተወለደበት/ችበት ቀን" min="1" max="31"><input type="text" placeholder="ወር"><input type="number" placeholder="ዓ.ም"></div>
-<div class="form-row"><input type="text" placeholder="13. የሚሰራበት/የምትሰራበት መስሪያ ቤት ስም"><input type="text" placeholder="14. ጋብቻ የተፈጸመበት ስፍራ / መስሪያ ቤት"></div>
-<div class="photo-box" style="border-color:#2e7d32"><label style="font-weight:700;font-size:.84rem;color:#2e7d32;display:block;margin-bottom:5px">📎 የጋብቻ ውል / የምስክር ወረቀት ፎቶ ኮፒ</label><input type="file" accept="image/*,.pdf" capture="environment"></div>
-<label style="font-size:.85rem;font-weight:700;color:#0d47a1">ጋብቻው ሲፈጸም የነበሩ 4 ሽማግሌዎች (ስም፣ ፎቶ እና ዲጂታል ፊርማ/አሻራ)፦</label>
-<div class="grid" style="margin:8px 0">
-<div class="card" style="padding:10px"><input type="text" placeholder="1ኛ ሽማግሌ ሙሉ ስም"><input type="file" accept="image/*" capture="user"><canvas id="sig1" class="sig-pad"></canvas><button type="button" onclick="clearSig('sig1')" style="font-size:.75rem">ፊርማ አጽዳ</button></div>
-<div class="card" style="padding:10px"><input type="text" placeholder="2ኛ ሽማግሌ ሙሉ ስም"><input type="file" accept="image/*" capture="user"><canvas id="sig2" class="sig-pad"></canvas><button type="button" onclick="clearSig('sig2')" style="font-size:.75rem">ፊርማ አጽዳ</button></div>
-<div class="card" style="padding:10px"><input type="text" placeholder="3ኛ ሽማግሌ ሙሉ ስም"><input type="file" accept="image/*" capture="user"><canvas id="sig3" class="sig-pad"></canvas><button type="button" onclick="clearSig('sig3')" style="font-size:.75rem">ፊርማ አጽዳ</button></div>
-<div class="card" style="padding:10px"><input type="text" placeholder="4ኛ ሽማግሌ ሙሉ ስም"><input type="file" accept="image/*" capture="user"><canvas id="sig4" class="sig-pad"></canvas><button type="button" onclick="clearSig('sig4')" style="font-size:.75rem">ፊርማ አጽዳ</button></div>
-</div>
-<div class="sec-head">የልጆች ሁኔታ (15. ዕድሜያቸው ከ18 ዓመት በታች የሆኑ ልጆች)</div>
-<div class="photo-box"><label style="font-weight:700;font-size:.84rem;color:#0d47a1;display:block;margin-bottom:5px">📸 የልጆች ሁለት ጉርድ ፎቶ (ፎቶ ያንሱ / ከፋይል ይጫኑ)</label><input type="file" accept="image/*" multiple capture="user"></div>
-<div style="overflow-x:auto">
-<table>
-<thead><tr><th>ተ.ቁ</th><th>ሙሉ ስም</th><th>የልደት ቀን/ወር/ዓ.ም</th><th>ፆታ</th><th>የአባት ወይም የእናት ስም</th></tr></thead>
-<tbody id="childBody">
-<tr><td>1</td><td><input type="text" placeholder="የልጁ ሙሉ ስም"></td><td><input type="text" placeholder="ቀን/ወር/ዓ.ም"></td><td><select><option value="">ፆታ</option><option value="ወንድ">ወንድ</option><option value="ሴት">ሴት</option></select></td><td><input type="text" placeholder="የወላጅ ስም"></td></tr>
-</tbody>
-</table>
-</div>
-<button type="button" class="btn-sm" style="background:#2e7d32;margin-bottom:12px" onclick="addChildRow()">+ ሌላ ልጅ ጨምር</button>
-<button type="submit" class="btn" style="width:100%;font-size:1rem">ቅፅ ጡም/1 መዝግብና ላክ</button>
-</form>
-</div>
-</div>
-<div id="formModal" class="modal">
-<div class="modal-box" style="max-width:460px">
-<span class="close-btn" onclick="closeModal('formModal')">&times;</span>
-<h3 id="modalTitle" style="color:#0d47a1">ዲጂታል ቅጽ</h3>
-<p id="modalSector" style="color:#2e7d32;font-weight:700;margin-bottom:10px;font-size:.9rem"></p>
-<form onsubmit="submitForm(event)">
-<input type="text" id="fName" placeholder="ሙሉ ስም / የተቋሙ ስም" required>
-<input type="tel" id="fPhone" placeholder="ስልክ ቁጥር (09...)" required>
-<input type="text" id="fLocation" placeholder="ወረዳ / ቀበሌ" required>
-<textarea id="fDetails" rows="3" placeholder="ዝርዝር መረጃ..." required></textarea>
-<button type="submit" class="btn" style="width:100%">መረጃውን አስገባ (Submit)</button>
-</form>
-</div>
+
+<div class="hd"><h3>ካማሺ ዞን ትምህርት፣ አቅም ግንባታና ሲቪል ሰርቪስ መምሪያ</h3></div>
+
+<div id="lBox" class="bx">
+  <h3 style="text-align:center;color:#0a3d62;margin-bottom:12px">🔐 የዞንና የወረዳዎች መግቢያ</h3>
+  <input type="text" id="u" value="admin" placeholder="መለያ ስም">
+  <input type="password" id="p" value="1234" placeholder="የይለፍ ቃል">
+  <button type="button" class="btn" onclick="go()">ግባ (Login)</button>
+  <button type="button" class="btn gold" onclick="openD()">⚡ በዋና አስተዳዳሪ በፍጥነት ግባ</button>
 </div>
 
-<div id="adminModal" class="modal">
-<div class="modal-box" style="max-width:950px">
-<span class="close-btn" onclick="closeModal('adminModal')">&times;</span>
-<h3 style="color:#0d47a1;margin-bottom:10px">🔐 የአስተዳዳሪ (Admin) መረጃ መቆጣጠሪያ ገጽ</h3>
-<div style="display:flex;gap:10px;margin-bottom:10px">
-<button type="button" class="btn-sm" style="background:#2e7d32" onclick="exportExcel()">📥 ወደ Excel አውርድ</button>
-<button type="button" class="btn-sm" style="background:#c62828" onclick="clearData()">🗑️ ሁሉንም አጥፋ</button>
-</div>
-<div style="overflow-x:auto"><table><thead><tr><th>ቀን</th><th>ዘርፍ</th><th>ቅጽ</th><th>ስም</th><th>ስልክ</th><th>አድራሻ</th><th>ዝርዝር</th></tr></thead><tbody id="adminTableBody"></tbody></table></div>
-</div>
-</div>
+<div id="dash">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;background:#fff;padding:10px 15px;border-radius:8px">
+    <strong>👋 እንኳን ደህና መጡ (Admin)</strong>
+    <button type="button" class="btn red" onclick="location.reload()">ውጣ</button>
+  </div>
 
-<script>
-var ADMIN_PASS="1234";
-function updateCount(){var l=JSON.parse(localStorage.getItem('portal_records')||'[]');document.getElementById('msgCount').innerText=l.length}
-updateCount();
-function toggleMenu(){document.getElementById('navLinks').classList.toggle('active')}
-function showSector(id,btn){document.querySelectorAll('.sector-content').forEach(function(c){c.classList.remove('active')});document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active')});document.getElementById(id).classList.add('active');btn.classList.add('active')}
-function openModal(t,s){document.getElementById('modalTitle').innerText=t;document.getElementById('modalSector').innerText=s;document.getElementById('formModal').style.display='flex'}
-function openTum1Modal(){document.getElementById('tum1Modal').style.display='flex';initSigs()}
-function closeModal(id){document.getElementById(id).style.display='none'}
-function previewImg(inp,imgId){var img=document.getElementById(imgId);if(inp.files&&inp.files[0]){var r=new FileReader();r.onload=function(e){img.src=e.target.result;img.style.display='block'};r.readAsDataURL(inp.files[0])}}
-function addServiceRow(){var tb=document.getElementById('serviceBody'),n=tb.rows.length+1,row=tb.insertRow();row.insertCell(0).innerText=n;var p=['መ/ቤት','መደብ','ብር','00','ቀን','ወር','ዓ.ም','ቀን','ወር','ዓ.ም'];for(var i=0;i<p.length;i++){var inp=document.createElement('input');inp.placeholder=p[i];row.insertCell(i+1).appendChild(inp)}}
-function addChildRow(){var tb=document.getElementById('childBody'),n=tb.rows.length+1,row=tb.insertRow();row.insertCell(0).innerText=n;var i1=document.createElement('input');i1.placeholder='ሙሉ ስም';row.insertCell(1).appendChild(i1);var i2=document.createElement('input');i2.placeholder='ቀን/ወር/ዓ.ም';row.insertCell(2).appendChild(i2);var s=document.createElement('select');s.options.add(new Option('ፆታ',''));s.options.add(new Option('ወንድ','ወንድ'));s.options.add(new Option('ሴት','ሴት'));row.insertCell(3).appendChild(s);var i3=document.createElement('input');i3.placeholder='የወላጅ ስም';row.insertCell(4).appendChild(i3)}
-function initSigs(){['sig1','sig2','sig3','sig4'].forEach(function(id){var c=document.getElementById(id),ctx=c.getContext('2d'),draw=false;c.width=c.offsetWidth||200;c.height=75;function pos(e){var r=c.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:t.clientX-r.left,y:t.clientY-r.top}}c.onmousedown=c.ontouchstart=function(e){draw=true;var p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);e.preventDefault()};c.onmousemove=c.ontouchmove=function(e){if(!draw)return;var p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();e.preventDefault()};c.onmouseup=c.ontouchend=function(){draw=false}})}
-function clearSig(id){var c=document.getElementById(id);c.getContext('2d').clearRect(0,0,c.width,c.height)}
-function saveRecord(rec){var l=JSON.parse(localStorage.getItem('portal_records')||'[]');l.unshift(rec);localStorage.setItem('portal_records',JSON.stringify(l));updateCount()}
-function submitTum1(e){e.preventDefault();var name=document.getElementById('t_title').value+" "+document.getElementById('t_fullName').value+" "+document.getElementById('t_fatherName').value;var det="ጡረታ: "+document.getElementById('t_pensionId').value+" | መ/ቤት: "+document.getElementById('t_orgName').value+" | ባል/ሚስት: "+document.getElementById('t_spouseName').value;saveRecord({date:new Date().toLocaleDateString('am-ET'),sector:"ሲቪል ሰርቪስ",formType:"ቅፅ ጡም/1",name:name.trim(),phone:document.getElementById('t_rPhone').value,location:document.getElementById('t_rRegion').value+"/"+document.getElementById('t_rWoreda').value,details:det});alert("✅ ቅፅ ጡም/1 በተሳካ ሁኔታ ተመዝግቧል! «🔐 መግቢያ» ውስጥ ማየት ይችላሉ።");e.target.reset();closeModal('tum1Modal')}
-function submitForm(e){e.preventDefault();saveRecord({date:new Date().toLocaleDateString('am-ET'),sector:document.getElementById('modalSector').innerText,formType:document.getElementById('modalTitle').innerText,name:document.getElementById('fName').value,phone:document.getElementById('fPhone').value,location:document.getElementById('fLocation').value,details:document.getElementById('fDetails').value});alert("✅ መረጃዎ ተመዝግቧል!");e.target.reset();closeModal('formModal')}
-function openAdmin(){if(prompt("የአስተዳዳሪ የይለፍ ቃል ያስገቡ (ለሙከራ: 1234)፦")===ADMIN_PASS){var l=JSON.parse(localStorage.getItem('portal_records')||'[]'),tb=document.getElementById('adminTableBody');tb.innerHTML="";if(!l.length){var r0=tb.insertRow(),c0=r0.insertCell(0);c0.colSpan=7;c0.innerText="እስካሁን የገባ ምንም መረጃ የለም።"}else{for(var i=0;i<l.length;i++){var r=l[i],row=tb.insertRow();row.insertCell(0).innerText=r.date;row.insertCell(1).innerText=r.sector;row.insertCell(2).innerText=r.formType;row.insertCell(3).innerText=r.name;row.insertCell(4).innerText=r.phone;row.insertCell(5).innerText=r.location;row.insertCell(6).innerText=r.details}}document.getElementById('adminModal').style.display='flex'}}
-function exportExcel(){var l=JSON.parse(localStorage.getItem('portal_records')||'[]');if(!l.length){alert("የሚወርድ መረጃ የለም!");return}var csv="\uFEFFቀን,ዘርፍ,ቅጽ,ስም,ስልክ,አድራሻ,ዝርዝር\n";for(var i=0;i<l.length;i++){var r=l[i];csv+='"'+r.date+'","'+r.sector+'","'+r.formType+'","'+r.name+'","'+r.phone+'","'+r.location+'","'+r.details+'"\n'}var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download="Portal_Reports.csv";a.click()}
-function clearData(){if(confirm("ሁሉንም መረጃ ማጥፋት ይፈልጋሉ?")){localStorage.removeItem('portal_records');updateCount();closeModal('adminModal')}}
-</script>
-</body>
-</html>
+  <div class="tabs">
+    <button type="button" class="tb act" onclick="tab('s1',this)">🏢 የዘርፎች ቅጽ</button>
+    <button type="button" class="tb" onclick="tab('s2',this)">🎓 12ኛ ክፍልና ተማሪዎች</button>
+    <button type="button" class="tb" onclick="tab('s4',this)">📊 እቅድና ክንውን (Excel)</button>
+    <button type="button" class="tb" onclick="tab('s3',this)">🔗 ሸር ማድረጊያ</button>
+  </div>
+
+  <!-- 1. የዘርፎች ቅጽ -->
+  <div id="s1" class="card">
+    <h4 style="color:#0a3d62;margin-bottom:10px">🏢 የዘርፎች መጻጻፊያና ፋይል መላኪያ</h4>
+    <select id="sec">
+      <option>1. የመርሱ ዘርፍ</option>
+      <option>2. የመምህራን ሙያ ፍቃድና እድሳት ዘርፍ</option>
+      <option>3. የተማሪዎች ምዝገባና ፈተና ማደራጃ ዘርፍ</option>
+      <option>4. የአይሲቲ (ICT) ዘርፍ</option>
+      <option>5. የሰው ሀብት ስራ አመራር ቡድን</option>
+      <option>6. የሰው ሀብት ስራ አመራር አፈፃፀም ክትትል ግምገማ ቡድን</option>
+      <option>7. የሰው ሀብት ልማት ዘርፍ</option>
+      <option>8. የለውጥ ዘርፍ</option>
+      <option>9. የስነምግባር መከታተያ ዘርፍ</option>
+    </select>
+    <input type="text" id="dt" placeholder="የጉዳዩ ርዕስ...">
+    <textarea id="db" rows="3" placeholder="ዝርዝር መልዕክት..."></textarea>
+    <div class="mgrid">
+      <label class="mlbl">📷 ፎቶ ካሜራ<input type="file" accept="image/*" capture="environment" hidden onchange="addF(this,'img','fInfo')"></label>
+      <label class="mlbl">🎥 ቪዲዮ ካሜራ<input type="file" accept="video/*" capture="environment" hidden onchange="addF(this,'vid','fInfo')"></label>
+      <label class="mlbl">🖼️ ፎቶ አፕሎድ<input type="file" accept="image/*" hidden onchange="addF(this,'img','fInfo')"></label>
+      <label class="mlbl">📁 ፋይል አፕሎድ<input type="file" accept="*/*" hidden onchange="addF(this,'doc','fInfo')"></label>
+    </div>
+    <p id="fInfo" style="color:#1e8449;font-size:.85rem;font-weight:bold;margin-bottom:8px"></p>
+    <button type="button" class="btn grn" onclick="sv('d')">💾 መዝግብና አስቀምጥ</button>
+    <div id="dOut"></div>
+    <div class="nav-row">
+      <button type="button" class="nav-btn b-back" disabled style="opacity:.4">⬅ Back</button>
+      <button type="button" class="nav-btn b-next" onclick="stepTab(1)">Next (12ኛ ክፍልና ተማሪዎች) ➡</button>
+    </div>
+  </div>
+
+  <!-- 2. የ12ኛ ክፍል ት/ቤቶች ዝርዝር እና የተማሪዎች መመዝገቢያ -->
+  <div id="s2" class="card" style="display:none">
+    <h4 style="color:#0a3d62;margin-bottom:8px">🏫 የ12ኛ ክፍል ትምህርት ቤቶች ዝርዝር (Grade 12 School List)</h4>
+    <div style="display:flex;gap:6px;margin-bottom:8px">
+      <select id="woredaFilter" onchange="renderSchools()" style="margin:0">
+        <option value="ALL">ሁሉም ወረዳዎች (18 ት/ቤቶች)</option>
+        <option value="MZHGA">MZHGA (ምዥጋ)</option>
+        <option value="KEMASH">KEMASH (ካማሺ)</option>
+        <option value="ZAYI">ZAYI (ዛይ)</option>
+        <option value="DEMBIE">DEMBIE (ደምቢ)</option>
+        <option value="SEDAL">SEDAL (ሰዳል)</option>
+      </select>
+      <button type="button" class="dl" style="margin:0;white-space:nowrap" onclick="exportSchoolsCSV()">📥 Excel አውርድ</button>
+    </div>
+    <div class="tbl-wrap" style="max-height:230px;margin-bottom:15px">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Code</th><th>School Name</th><th>Character</th><th>School Type</th><th>Modality</th><th>Status</th><th>Region</th><th>Zone</th><th>Woreda</th><th>Location</th>
+          </tr>
+        </thead>
+        <tbody id="schBody"></tbody>
+      </table>
+    </div>
+
+    <h4 style="color:#0a3d62;margin-bottom:10px">🎓 የተማሪዎች መመዝገቢያ (Excel & Word)</h4>
+    <select id="st">
+      <option>📝 የተማሪዎች ቅበላ መመዝገቢያ ቅጽ</option>
+      <option>⚠️ ያቋረጡ ተማሪዎች መከታተያ ቅጽ</option>
+      <option>✅ መማር ላይ ያሉ ተማሪዎች መከታተያ ቅጽ</option>
+    </select>
+    <label style="font-size:.82rem;font-weight:bold;color:#0a3d62">የ12ኛ ክፍል ትምህርት ቤት ይምረጡ (ካስፈለገ)፦</label>
+    <select id="g12Select"></select>
+    <input type="text" id="sn" placeholder="የተማሪው ሙሉ ስም...">
+    <input type="text" id="sg" placeholder="ክፍል (ለምሳሌ 12ኛ ክፍል)...">
+    <textarea id="sno" rows="2" placeholder="ተጨማሪ ማብራሪያ..."></textarea>
+    <div class="mgrid">
+      <label class="mlbl">📊 Excel ፋይል ጫን<input type="file" accept=".xls,.xlsx,.csv" hidden onchange="addF(this,'doc','sfInfo')"></label>
+      <label class="mlbl">📄 Word ፋይል ጫን<input type="file" accept=".doc,.docx,.pdf" hidden onchange="addF(this,'doc','sfInfo')"></label>
+    </div>
+    <p id="sfInfo" style="color:#1e8449;font-size:.85rem;font-weight:bold;margin-bottom:8px"></p>
+    <button type="button" class="btn grn" onclick="sv('s')">💾 የተማሪውን መረጃ መዝግብ</button>
+    <div id="sOut"></div>
+    <div class="nav-row">
+      <button type="button" class="nav-btn b-back" onclick="stepTab(-1)">⬅ Back</button>
+      <button type="button" class="nav-btn b-next" onclick="stepTab(1)">Next (እቅድና ክንውን Excel) ➡</button>
+    </div>
+  </div>
+
+  <!-- 3. ከመጀመሪያ እስከ ከፍተኛ ት/ቤት እቅድና ክንውን Excel ፎርም -->
+  <div id="s4" class="card" style="display:none">
+    <h4 style="color:#0a3d62;margin-bottom:6px">📊 ከመጀመሪያ እስከ ከፍተኛ ት/ቤት የምዝገባና በመማር ላይ ያሉ እቅድ ክንውን (Excel ፎርም)</h4>
+    <p style="font-size:.8rem;color:#475569;margin-bottom:10px">ወንድ (ወ) እና ሴት (ሴ) ቁጥር ሲያስገቡ <b>ድምር (ድ)</b> እና <b>ፐርሰንት (%)</b> በራሱ ይሰላል!</p>
+    
+    <div style="display:flex;gap:6px;margin-bottom:8px">
+      <input type="text" id="repWoreda" placeholder="የወረዳ / የትምህርት ቤት ስም..." style="margin:0">
+      <input type="text" id="repYear" value="2019 ዓ.ም" style="width:110px;margin:0">
+    </div>
+
+    <div class="tbl-wrap">
+      <table id="planTable">
+        <thead>
+          <tr>
+            <th rowspan="3">የትምህርት እርከን / ክፍል</th>
+            <th colspan="9" style="background:#0f766e">1. የምዝገባ እቅድና ክንውን</th>
+            <th colspan="9" style="background:#1d4ed8">2. በመማር ላይ ያሉ እቅድና ክንውን</th>
+          </tr>
+          <tr>
+            <th colspan="3" class="sub-th">እቅድ</th>
+            <th colspan="3" class="sub-th">ክንውን</th>
+            <th colspan="3" class="sub-th">ክንውን (%)</th>
+            <th colspan="3" class="sub-th">እቅድ</th>
+            <th colspan="3" class="sub-th">ክንውን</th>
+            <th colspan="3" class="sub-th">ክንውን (%)</th>
+          </tr>
+          <tr>
+            <th>ወ</th><th>ሴ</th><th>ድ</th>
+            <th>ወ</th><th>ሴ</th><th>ድ</th>
