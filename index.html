@@ -60,7 +60,7 @@ input,select,textarea{width:100%;padding:9px;margin-bottom:8px;border:1px solid 
 
   <div id="g-edu" class="grid s-grp" style="display:none">
     <div class="card"><h4>📊 የተማሪዎች ቅበላ (ዕቅድ፣ የተመዘገቡ፣ በመማር ላይ እና ያቋረጡ)</h4><p>ከክላስ 0 እስከ 12ኛ ክፍል ወንድ፣ ሴት እና ድምርን በራሱ የሚደምር Excel ፎርም።</p><button type="button" class="cbtn" onclick="openBox('b-plan')">ቅጹን ይክፈቱ</button></div>
-    <div class="card"><h4>🏫 የ12ኛ ክፍል ትምህርት ቤቶች ዝርዝር (18 ት/ቤቶች)</h4><p>የካማሺ ዞን 18 የ12ኛ ክፍል ትምህርት ቤቶች ሙሉ መረጃ።</p><button type="button" class="cbtn" onclick="openBox('b-g12')">ዝርዝሩን ይክፈቱ</button></div>
+    <div class="card"><h4>🏫 የሁሉም ትምህርት ቤቶች መመዝገቢያና ዝርዝር</h4><p>ማንኛውም ትምህርት ቤት ያለ ገደብ መረጃውን የሚመዘግብበትና የሚያወርድበት ቅጽ።</p><button type="button" class="cbtn" onclick="openBox('b-g12')">ቅጹን ይክፈቱ</button></div>
   </div>
 
   <div id="g-col" class="grid s-grp" style="display:none">
@@ -118,9 +118,6 @@ input,select,textarea{width:100%;padding:9px;margin-bottom:8px;border:1px solid 
     <input type="text" id="tum_mdate" placeholder="14. ጋብቻ የተፈጸመበት ቀን...">
     <textarea id="tum_kids" rows="2" placeholder="15. የልጆች ዝርዝር (ሙሉ ስም፣ ጾታ እና የትውልድ ዘመን)..."></textarea>
     <div style="display:flex;gap:8px"><button type="button" class="gbtn" style="flex:1" onclick="saveTum1()">💾 ቅፅ ጡም/1 መዝግብ</button><button type="button" class="cbtn" style="flex:1;margin-bottom:8px" onclick="dlTumCSV()">📥 Excel</button></div>
-    <div class="nrow"><button type="button" class="nbtn" style="background:#64748b" onclick="openBox('b-admin')">⬅ Back</button><button type="button" class="nbtn" style="background:#0f3c68" onclick="openBox('b-hr')">Next (ምልመላ) ➡</button></div>
-  </div>
-
   <div id="b-hr" class="box">
     <h4 style="color:#0f3c68;margin-bottom:8px">📋 የሰራተኞች ምልመላና ዝውውር ሪፖርት</h4>
     <input type="text" id="h1" placeholder="የተቋሙ / የሰራተኛው ስም...">
@@ -143,16 +140,30 @@ input,select,textarea{width:100%;padding:9px;margin-bottom:8px;border:1px solid 
     <input type="text" id="rw" placeholder="የወረዳ / የትምህርት ቤት ስም...">
     <div id="planWrap" class="tblw"></div>
     <div style="display:flex;gap:8px"><button type="button" class="gbtn" style="flex:1" onclick="savePlan()">💾 ሪፖርቱን መዝግብ</button><button type="button" class="cbtn" style="flex:1;margin-bottom:8px" onclick="dlPlanCSV()">📥 ወደ Excel (CSV) አውርድ</button></div>
-    <div class="nrow"><button type="button" class="nbtn" style="background:#64748b" onclick="openBox('b-eth')">⬅ Back</button><button type="button" class="nbtn" style="background:#0f3c68" onclick="openBox('b-g12')">Next (12ኛ ክፍል ት/ቤቶች) ➡</button></div>
+    <div class="nrow"><button type="button" class="nbtn" style="background:#64748b" onclick="openBox('b-eth')">⬅ Back</button><button type="button" class="nbtn" style="background:#0f3c68" onclick="openBox('b-g12')">Next (ትምህርት ቤቶች) ➡</button></div>
   </div>
 
   <div id="b-g12" class="box">
-    <h4 style="color:#0f3c68;margin-bottom:8px">🏫 የ12ኛ ክፍል ትምህርት ቤቶች ዝርዝር (18 ት/ቤቶች)</h4>
+    <h4 style="color:#0f3c68;margin-bottom:6px">🏫 የሁሉም ትምህርት ቤቶች መመዝገቢያና ዝርዝር (ያልተገደበ)</h4>
+    <p style="font-size:.78rem;color:#475569;margin-bottom:8px">ማንኛውም ትምህርት ቤት መረጃውን እዚህ ሞልቶ ወደ ዝርዝሩ ማስገባትና መጠቀም ይችላል፦</p>
+    <div style="background:#f8fafc;padding:9px;border-radius:6px;border:1px solid #cbd5e1;margin-bottom:8px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        <input type="text" id="sc_code" placeholder="የት/ቤት ኮድ (Code)..." style="margin:0">
+        <input type="text" id="sc_name" placeholder="የት/ቤቱ ስም (School Name)..." style="margin:0">
+        <select id="sc_char" style="margin:0"><option value="Public">Public (የመንግስት)</option><option value="Private">Private (የግል)</option></select>
+        <input type="text" id="sc_type" placeholder="ደረጃ (1-8 / 9-12)..." style="margin:0">
+        <input type="text" id="sc_region" placeholder="ክልል (Region)..." style="margin:0">
+        <input type="text" id="sc_zone" placeholder="ዞን (Zone)..." style="margin:0">
+        <input type="text" id="sc_woreda" placeholder="ወረዳ (Woreda)..." style="margin:0">
+        <select id="sc_loc" style="margin:0"><option value="Rural">Rural (ገጠር)</option><option value="Urban">Urban (ከተማ)</option></select>
+      </div>
+      <button type="button" class="gbtn" style="margin-top:6px;margin-bottom:0" onclick="addSchoolRow()">💾 ትምህርት ቤቱን መዝግብ</button>
+    </div>
     <div style="display:flex;gap:6px;margin-bottom:6px">
-      <select id="wf" onchange="renderSch()" style="margin:0"><option value="ALL">ሁሉም ወረዳዎች (18 ት/ቤቶች)</option><option value="MZHGA">MZHGA (ምዥጋ)</option><option value="KEMASH">KEMASH (ካማሺ)</option><option value="ZAYI">ZAYI (ዛይ)</option><option value="DEMBIE">DEMBIE (ደምቢ)</option><option value="SEDAL">SEDAL (ሰዳል)</option></select>
+      <input type="text" id="wf" onkeyup="renderSch()" placeholder="🔍 በስም፣ በኮድ ወይም በወረዳ ይፈልጉ..." style="margin:0">
       <button type="button" class="cbtn" onclick="dlSchCSV()">📥 Excel</button>
     </div>
-    <div id="schWrap" class="tblw" style="max-height:220px"></div>
+    <div id="schWrap" class="tblw" style="max-height:240px"></div>
     <div class="nrow"><button type="button" class="nbtn" style="background:#64748b" onclick="openBox('b-plan')">⬅ Back</button><button type="button" class="nbtn" style="background:#0f3c68" onclick="openBox('b-sec')">Next (ሌሎች ዘርፎች) ➡</button></div>
   </div>
 
@@ -166,8 +177,38 @@ input,select,textarea{width:100%;padding:9px;margin-bottom:8px;border:1px solid 
   </div>
 </div>
 
+<div class="wrap" style="margin-top:0">
+  <div style="background:#fff;border-radius:10px;padding:15px;border-top:4px solid #15803d;box-shadow:0 3px 10px rgba(0,0,0,.08)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h4 style="color:#0f3c68">💬 የጋራ የመረጃ መለዋወጫና የሪፖርት መድረክ</h4>
+      <span style="background:#dcfce7;color:#15803d;font-size:.72rem;padding:3px 8px;border-radius:12px;font-weight:bold">● Live Portal</span>
+    </div>
+    <p style="font-size:.8rem;color:#475569;margin-bottom:10px">ሁሉም ተቋማትና ተገልጋዮች መረጃ፣ ጥያቄ እና ሪፖርቶችን እዚህ በጋራ ይለዋወጣሉ፤ መረጃውም በፖርታሉ ላይ ይቀመጣል።</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <input type="text" id="chatName" placeholder="ሙሉ ስምዎ / የተቋም ስም...">
+      <select id="chatSec">
+        <option value="🏛️ ሲቪል ሰርቪስ">🏛️ ሲቪል ሰርቪስ</option>
+        <option value="🎓 ትምህርት ዘርፍ">🎓 ትምህርት ዘርፍ</option>
+        <option value="🏛️ ኮሌጆች">🏛️ ኮሌጆች</option>
+        <option value="🏥 ጤና ጣቢያ">🏥 ጤና ጣቢያ</option>
+        <option value="🏢 ማዘጋጃ ቤት">🏢 ማዘጋጃ ቤት</option>
+        <option value="🌾 ግብርና ቢሮ">🌾 ግብርና ቢሮ</option>
+      </select>
+    </div>
+    <textarea id="chatMsg" rows="2" placeholder="መልዕክትዎን ወይም የሚያጋሩትን መረጃ እዚህ ይጻፉ..."></textarea>
+    <div style="display:flex;gap:8px">
+      <button type="button" class="gbtn" style="flex:2;margin:0" onclick="postPublicMsg()">📤 መረጃውን ለሁሉም አጋራ (Post)</button>
+      <button type="button" class="cbtn" style="flex:1" onclick="exportChatCSV()">📥 ወደ Excel</button>
+    </div>
+    <div id="publicFeed" style="margin-top:14px;max-height:320px;overflow-y:auto;border-top:1px solid #e2e8f0;padding-top:10px"></div>
+  </div>
+  <div style="text-align:center;padding:16px 10px;margin-top:12px;color:#64748b;font-size:.78rem;border-top:1px solid #cbd5e1">
+    <strong>© 2027 ካማሺ ዞን ዲጂታል ፖርታል — ሁሉም መብቶች የተጠበቁ ናቸው።</strong><br>
+    ይህንን ዘመናዊ ሶፍትዌር ለተቋምዎ ማሰራት ወይም መግዛት ከፈለጉ በቴሌግራም ያግኙን፦ <b style="color:#0f3c68">@EthioSmartStoreET</b>
+  </div>
+</div>
 <script>
-var schList=[{c:"602030103",n:"AYESHJIDEM",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"MZHGA",l:"rural"},{c:"602030104",n:"AYESHWAJE",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"MZHGA",l:"rural"},{c:"602020501",n:"BIRHAN(KAMASH)",ch:"Private",t:"Distance Education",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"KEMASH",l:"rural"},{c:"602030102",n:"BOHA AYA",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"MZHGA",l:"rural"},{c:"602020103",n:"CHICHA",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"KEMASH",l:"rural"},{c:"602050102",n:"CHIGISHA",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"ZAYI",l:"rural"},{c:"602010101",n:"DEMBIE",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"DEMBIE",l:"rural"},{c:"602040101",n:"DIZA",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"SEDAL",l:"rural"},{c:"602020101",n:"ENGINEER TIGRE DERESSA",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"KEMASH",l:"rural"},{c:"602020102",n:"GILEGILA",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"KEMASH",l:"rural"},{c:"602040102",n:"GONKORO",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"SEDAL",l:"rural"},{c:"602020502",n:"ME'ERAB HIDASE (KAMASH)",ch:"Private",t:"Distance Education",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"KEMASH",l:"rural"},{c:"602030501",n:"ME'ERAB HIDASE (MZHGA)",ch:"Private",t:"Distance Education",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"MZHGA",l:"rural"},{c:"602050501",n:"ME'ERAB HIDASE (ZAYI)",ch:"Private",t:"Distance Education",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"ZAYI",l:"rural"},{c:"602030101",n:"MZHGA",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"MZHGA",l:"rural"},{c:"602010102",n:"SEBU",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"DEMBIE",l:"rural"},{c:"602040103",n:"SHEWA",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"SEDAL",l:"rural"},{c:"602050101",n:"ZAYI",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"ZAYI",l:"rural"}];
+var schList=JSON.parse(localStorage.getItem('Kamashi_All_Schools')||'[]');
 var lvls=["ክላስ 0 (O-Class)","ከ 1 - 5 ክፍል","ከ 6 - 8 ክፍል","ከ 9 - 12 ክፍል"],grps=["p","r","a","d"],dbObj=null,curKey="col";
 var secCfg={
   col:{t:"🏛️ የኮሌጅ ሰልጣኞች ቅበላ (ዕቅድ፣ የተመዘገቡ፣ በስልጠና ላይ እና የተመረቁ)",rh:"የስልጠና ደረጃ",rows:["ደረጃ 1 (Level I)","ደረጃ 2 (Level II)","ደረጃ 3 (Level III)","ደረጃ 4 እና 5 (Level IV-V)"],cols:["የቅበላ ዕቅድ","የተመዘገቡ","በስልጠና ላይ","የተመረቁ"]},
@@ -185,16 +226,44 @@ function doLogin(){if(document.getElementById('u').value.trim()==='admin'&&docum
 function showDash(){document.getElementById('loginArea').style.display='none';document.getElementById('dashArea').style.display='block';showMsgs();}
 function lockDash(){document.getElementById('dashArea').style.display='none';document.getElementById('loginArea').style.display='block';}
 
+function addSchoolRow(){
+  var n=document.getElementById('sc_name').value.trim();
+  if(!n){alert('እባክዎ የትምህርት ቤቱን ስም ያስገቡ!');return;}
+  var row={
+    id:Date.now(),
+    c:document.getElementById('sc_code').value.trim()||'-',
+    n:n,
+    ch:document.getElementById('sc_char').value,
+    t:document.getElementById('sc_type').value.trim()||'General',
+    r:document.getElementById('sc_region').value.trim()||'-',
+    z:document.getElementById('sc_zone').value.trim()||'-',
+    w:document.getElementById('sc_woreda').value.trim()||'-',
+    l:document.getElementById('sc_loc').value
+  };
+  schList.unshift(row);
+  localStorage.setItem('Kamashi_All_Schools',JSON.stringify(schList));
+  ['sc_code','sc_name','sc_type','sc_region','sc_zone','sc_woreda'].forEach(function(id){document.getElementById(id).value='';});
+  renderSch();
+  alert('✅ ትምህርት ቤቱ ተመዝግቧል!');
+}
+
+function delSchoolRow(idx){
+  schList.splice(idx,1);
+  localStorage.setItem('Kamashi_All_Schools',JSON.stringify(schList));
+  renderSch();
+}
+
 function renderSch(){
-  var wf=document.getElementById('wf').value,i=0;
+  var q=(document.getElementById('wf').value||'').trim().toLowerCase(),i=0;
   var h='<table border="1" style="width:100%;border-collapse:collapse;font-size:.73rem;text-align:center">';
-  h+='<tr style="background:#0f3c68;color:#fff"><th>#</th><th>Code</th><th>School Name</th><th>Char</th><th>Type</th><th>Mod</th><th>Status</th><th>Region</th><th>Zone</th><th>Woreda</th><th>Loc</th></tr>';
-  schList.forEach(function(s){
-    if(wf==='ALL'||s.w===wf){
+  h+='<tr style="background:#0f3c68;color:#fff"><th>#</th><th>Code</th><th>School Name</th><th>Char</th><th>Level</th><th>Region</th><th>Zone</th><th>Woreda</th><th>Loc</th><th>×</th></tr>';
+  schList.forEach(function(s,idx){
+    if(!q||s.n.toLowerCase().indexOf(q)>-1||s.w.toLowerCase().indexOf(q)>-1||s.c.toLowerCase().indexOf(q)>-1||s.z.toLowerCase().indexOf(q)>-1){
       i++;
-      h+='<tr><td>'+i+'</td><td>'+s.c+'</td><td style="text-align:left"><b>'+s.n+'</b></td><td>'+s.ch+'</td><td>'+s.t+'</td><td>'+s.m+'</td><td>'+s.st+'</td><td>'+s.r+'</td><td>'+s.z+'</td><td>'+s.w+'</td><td>'+s.l+'</td></tr>';
+      h+='<tr><td>'+i+'</td><td>'+s.c+'</td><td style="text-align:left"><b>'+s.n+'</b></td><td>'+s.ch+'</td><td>'+s.t+'</td><td>'+s.r+'</td><td>'+s.z+'</td><td>'+s.w+'</td><td>'+s.l+'</td><td><button type="button" onclick="delSchoolRow('+idx+')" style="background:#dc2626;color:#fff;border:none;padding:2px 5px;border-radius:3px">🗑️</button></td></tr>';
     }
   });
+  if(i===0)h+='<tr><td colspan="10" style="padding:12px;color:#64748b">እስካሁን የተመዘገበ ትምህርት ቤት የለም። ከላይ ያለውን ቅጽ ሞልተው ይመዝግቡ!</td></tr>';
   document.getElementById('schWrap').innerHTML=h+'</table>';
 }
 
@@ -238,14 +307,8 @@ function calcP(){return calcTbl('');}
 function openSecForm(k){curKey=k;var c=secCfg[k];document.getElementById('sTitle').innerText=c.t;buildTbl('sWrap','s_',c.rh,c.cols,c.rows,'calcS');calcS();openBox('b-sec');}
 function calcS(){return calcTbl('s_');}
 
-function savePlan(){
-  var w=document.getElementById('rw').value.trim()||'ካማሺ ዞን',t=calcP();
-  svQuick('📊 የተማሪዎች ቅበላ ሪፖርት',w,'ዕቅድ: '+t.p.t+' | የተመዘገቡ: '+t.r.t+' | በመማር ላይ: '+t.a.t+' | ያቋረጡ: '+t.d.t);
-}
-function saveSecForm(){
-  var c=secCfg[curKey],w=document.getElementById('sOrg').value.trim()||'ካማሺ ዞን',t=calcS();
-  svQuick(c.t,w,c.cols[0]+': '+t.p.t+' | '+c.cols[1]+': '+t.r.t+' | '+c.cols[2]+': '+t.a.t+' | '+c.cols[3]+': '+t.d.t);
-}
+function savePlan(){var w=document.getElementById('rw').value.trim()||'ካማሺ ዞን',t=calcP();svQuick('📊 የተማሪዎች ቅበላ ሪፖርት',w,'ዕቅድ: '+t.p.t+' | የተመዘገቡ: '+t.r.t+' | በመማር ላይ: '+t.a.t+' | ያቋረጡ: '+t.d.t);}
+function saveSecForm(){var c=secCfg[curKey],w=document.getElementById('sOrg').value.trim()||'ካማሺ ዞን',t=calcS();svQuick(c.t,w,c.cols[0]+': '+t.p.t+' | '+c.cols[1]+': '+t.r.t+' | '+c.cols[2]+': '+t.a.t+' | '+c.cols[3]+': '+t.d.t);}
 
 function mkCSV(pfx,rh,cols,rows,tot){
   var csv='\uFEFF'+rh;
@@ -261,7 +324,7 @@ function mkCSV(pfx,rh,cols,rows,tot){
 
 function dlPlanCSV(){var w=document.getElementById('rw').value.trim()||'Kamashi';dlFile(mkCSV('','የክፍል ደረጃ',["የምዝገባ ዕቅድ","የተመዘገቡ","በመማር ላይ ያሉ","ያቋረጡ"],lvls,calcP()),'Yetemariwoch_Qibela_'+w+'.csv');}
 function dlSecCSV(){var c=secCfg[curKey],w=document.getElementById('sOrg').value.trim()||'Kamashi';dlFile(mkCSV('s_',c.rh,c.cols,c.rows,calcS()),'Kamashi_'+curKey+'_'+w+'.csv');}
-function dlSchCSV(){var csv='\uFEFFCode,School Name,Character,School Type,Modality,Status,Region,Zone,Woreda,Location\n';schList.forEach(function(s){csv+='"'+s.c+'","'+s.n+'","'+s.ch+'","'+s.t+'","'+s.m+'","'+s.st+'","'+s.r+'","'+s.z+'","'+s.w+'","'+s.l+'"\n';});dlFile(csv,'Grade12_Schools_Kamashi.csv');}
+function dlSchCSV(){var csv='\uFEFFCode,School Name,Character,Level,Region,Zone,Woreda,Location\n';schList.forEach(function(s){csv+='"'+s.c+'","'+s.n+'","'+s.ch+'","'+s.t+'","'+s.r+'","'+s.z+'","'+s.w+'","'+s.l+'"\n';});dlFile(csv,'All_Schools_List.csv');}
 
 function saveTum1(){
   var n=document.getElementById('tum_name').value.trim();
@@ -282,115 +345,31 @@ function svQuick(sec,dt,db){if(!dt.trim()&&!db.trim()){alert('መረጃ ያስ�
 function showMsgs(){if(!dbObj)return;var out=document.getElementById('dOut');out.innerHTML='';dbObj.transaction(['p'],'readonly').objectStore('p').openCursor(null,'prev').onsuccess=function(e){var cur=e.target.result;if(!cur)return;var p=cur.value,div=document.createElement('div');div.className='itm';div.innerHTML='<button class="del" onclick="delM('+p.id+')">🗑️</button><small><b>'+p.sec+'</b></small><h4>'+p.dt+'</h4><p>'+p.db+'</p>';out.appendChild(div);cur.continue();};}
 function delM(id){dbObj.transaction(['p'],'readwrite').objectStore('p').delete(id).oncomplete=showMsgs;}
 
-renderSch();initPlan();
-</script>
-<!-- === የጋራ የመረጃ መለዋወጫ እና ማስቀመጫ ክፍል (ከነባሩ ኮድ ስር የሚጨመር) === -->
-<div class="wrap" style="margin-top:0">
-  <div style="background:#fff;border-radius:10px;padding:15px;border-top:4px solid #15803d;box-shadow:0 3px 10px rgba(0,0,0,.08)">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <h4 style="color:#0f3c68">💬 የጋራ የመረጃ መለዋወጫና የሪፖርት መድረክ</h4>
-      <span style="background:#dcfce7;color:#15803d;font-size:.72rem;padding:3px 8px;border-radius:12px;font-weight:bold">● Live Portal</span>
-    </div>
-    <p style="font-size:.8rem;color:#475569;margin-bottom:10px">ሁሉም ተቋማትና ተገልጋዮች መረጃ፣ ጥያቄ እና ሪፖርቶችን እዚህ በጋራ ይለዋወጣሉ፤ መረጃውም በፖርታሉ ላይ ይቀመጣል።</p>
-    
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-      <input type="text" id="chatName" placeholder="ሙሉ ስምዎ / የተቋም ስም...">
-      <select id="chatSec">
-        <option value="🏛️ ሲቪል ሰርቪስ">🏛️ ሲቪል ሰርቪስ</option>
-        <option value="🎓 ትምህርት ዘርፍ">🎓 ትምህርት ዘርፍ</option>
-        <option value="🏛️ ኮሌጆች">🏛️ ኮሌጆች</option>
-        <option value="🏥 ጤና ጣቢያ">🏥 ጤና ጣቢያ</option>
-        <option value="🏢 ማዘጋጃ ቤት">🏢 ማዘጋጃ ቤት</option>
-        <option value="🌾 ግብርና ቢሮ">🌾 ግብርና ቢሮ</option>
-      </select>
-    </div>
-    <textarea id="chatMsg" rows="2" placeholder="መልዕክትዎን ወይም የሚያጋሩትን መረጃ እዚህ ይጻፉ..."></textarea>
-    <div style="display:flex;gap:8px">
-      <button type="button" class="gbtn" style="flex:2;margin:0" onclick="postPublicMsg()">📤 መረጃውን ለሁሉም አጋራ (Post)</button>
-      <button type="button" class="cbtn" style="flex:1" onclick="exportChatCSV()">📥 ወደ Excel</button>
-    </div>
-
-    <div id="publicFeed" style="margin-top:14px;max-height:320px;overflow-y:auto;border-top:1px solid #e2e8f0;padding-top:10px"></div>
-  </div>
-
-  <!-- የሶፍትዌር ባለቤትነትና የሽያጭ መግለጫ -->
-  <div style="text-align:center;padding:16px 10px;margin-top:12px;color:#64748b;font-size:.78rem;border-top:1px solid #cbd5e1">
-    <strong>© 2027 ካማሺ ዞን ዲጂታል ፖርታል — ሁሉም መብቶች የተጠበቁ ናቸው።</strong><br>
-    ይህንን ዘመናዊ ሶፍትዌር ለተቋምዎ ማሰራት ወይም መግዛት ከፈለጉ በቴሌግራም ያግኙን፦ <b style="color:#0f3c68">@EthioSmartStoreET</b>
-  </div>
-</div>
-
-<script>
-// የሁሉም ተጠቃሚዎች መረጃ በጋራ የሚቀመጥበት (Cloud URL እዚህ ማስገባት ይቻላል)
-var CLOUD_DB_URL = ""; // ለምሳሌ: "https://firebaseio.com"
-var sharedPosts = JSON.parse(localStorage.getItem('Kamashi_Shared_Wall') || '[]');
-
+var CLOUD_DB_URL="";
+var sharedPosts=JSON.parse(localStorage.getItem('Kamashi_Shared_Wall')||'[]');
 function postPublicMsg(){
-  var name = document.getElementById('chatName').value.trim();
-  var sec = document.getElementById('chatSec').value;
-  var msg = document.getElementById('chatMsg').value.trim();
-  if(!name || !msg){ alert('እባክዎ ስምዎን እና መልዕክትዎን ያስገቡ!'); return; }
-
-  var now = new Date();
-  var timeStr = now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-  var item = { id: Date.now(), name: name, sec: sec, msg: msg, time: timeStr };
-
-  sharedPosts.unshift(item);
-  localStorage.setItem('Kamashi_Shared_Wall', JSON.stringify(sharedPosts));
-  document.getElementById('chatMsg').value = '';
-  renderPublicFeed();
-
-  // የCloud ሰርቨር ሊንክ ከገባ ለሁሉም ተጠቃሚዎች በቀጥታ ይልካል
-  if(CLOUD_DB_URL){
-    fetch(CLOUD_DB_URL, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify(item)
-    }).then(function(){ loadCloudFeed(); });
-  }
+  var name=document.getElementById('chatName').value.trim(),sec=document.getElementById('chatSec').value,msg=document.getElementById('chatMsg').value.trim();
+  if(!name||!msg){alert('እባክዎ ስምዎን እና መልዕክትዎን ያስገቡ!');return;}
+  var now=new Date(),timeStr=now.toLocaleDateString()+' '+now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  var item={id:Date.now(),name:name,sec:sec,msg:msg,time:timeStr};
+  sharedPosts.unshift(item);localStorage.setItem('Kamashi_Shared_Wall',JSON.stringify(sharedPosts));
+  document.getElementById('chatMsg').value='';renderPublicFeed();
+  if(CLOUD_DB_URL){fetch(CLOUD_DB_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(item)}).then(loadCloudFeed);}
 }
-
-function loadCloudFeed(){
-  if(!CLOUD_DB_URL) return;
-  fetch(CLOUD_DB_URL)
-    .then(function(r){ return r.json(); })
-    .then(function(data){
-      if(!data) return;
-      sharedPosts = Object.keys(data).map(function(k){ return data[k]; }).reverse();
-      localStorage.setItem('Kamashi_Shared_Wall', JSON.stringify(sharedPosts));
-      renderPublicFeed();
-    });
-}
-
+function loadCloudFeed(){if(!CLOUD_DB_URL)return;fetch(CLOUD_DB_URL).then(function(r){return r.json();}).then(function(d){if(!d)return;sharedPosts=Object.keys(d).map(function(k){return d[k];}).reverse();localStorage.setItem('Kamashi_Shared_Wall',JSON.stringify(sharedPosts));renderPublicFeed();});}
 function renderPublicFeed(){
-  var box = document.getElementById('publicFeed');
-  if(!sharedPosts.length){
-    box.innerHTML = '<p style="text-align:center;color:#94a3b8;font-size:.82rem">እስካሁን የተለጠፈ መረጃ የለም። የመጀመሪያውን መረጃ ያጋሩ!</p>';
-    return;
-  }
-  var h = '';
+  var box=document.getElementById('publicFeed');
+  if(!sharedPosts.length){box.innerHTML='<p style="text-align:center;color:#94a3b8;font-size:.82rem">እስካሁን የተለጠፈ መረጃ የለም። የመጀመሪያውን መረጃ ያጋሩ!</p>';return;}
+  var h='';
   sharedPosts.forEach(function(p){
-    h += '<div style="background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0f3c68;border-radius:6px;padding:10px;margin-bottom:8px">';
-    h += '<div style="display:flex;justify-content:space-between;font-size:.75rem;color:#475569;margin-bottom:4px">';
-    h += '<span><b style="color:#0f3c68">' + p.name + '</b> • <span style="background:#e0f2fe;color:#0369a1;padding:1px 6px;border-radius:4px">' + p.sec + '</span></span>';
-    h += '<span>' + p.time + '</span></div>';
-    h += '<p style="font-size:.85rem;color:#1e293b;white-space:pre-wrap">' + p.msg + '</p>';
-    h += '</div>';
+    h+='<div style="background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0f3c68;border-radius:6px;padding:10px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:.75rem;color:#475569;margin-bottom:4px"><span><b style="color:#0f3c68">'+p.name+'</b> • <span style="background:#e0f2fe;color:#0369a1;padding:1px 6px;border-radius:4px">'+p.sec+'</span></span><span>'+p.time+'</span></div><p style="font-size:.85rem;color:#1e293b;white-space:pre-wrap">'+p.msg+'</p></div>';
   });
-  box.innerHTML = h;
+  box.innerHTML=h;
 }
+function exportChatCSV(){var csv='\uFEFFሰዓት,ላኪ,ዘርፍ,መልዕክት\n';sharedPosts.forEach(function(p){csv+='"'+p.time+'","'+p.name.replace(/"/g,'""')+'","'+p.sec+'","'+p.msg.replace(/"/g,'""')+'"\n';});dlFile(csv,'Kamashi_Portal_Messages.csv');}
 
-function exportChatCSV(){
-  var csv = '\uFEFFሰዓት,ላኪ,ዘርፍ,መልዕክት\n';
-  sharedPosts.forEach(function(p){
-    csv += '"' + p.time + '","' + p.name.replace(/"/g,'""') + '","' + p.sec + '","' + p.msg.replace(/"/g,'""') + '"\n';
-  });
-  dlFile(csv, 'Kamashi_Portal_Messages.csv');
-}
-
-renderPublicFeed();
-if(CLOUD_DB_URL){ loadCloudFeed(); setInterval(loadCloudFeed, 10000); }
+renderSch();initPlan();renderPublicFeed();
+if(CLOUD_DB_URL){loadCloudFeed();setInterval(loadCloudFeed,10000);}
 </script>
 </body>
 </html>
-
