@@ -118,6 +118,9 @@ input,select,textarea{width:100%;padding:9px;margin-bottom:8px;border:1px solid 
     <input type="text" id="tum_mdate" placeholder="14. ጋብቻ የተፈጸመበት ቀን...">
     <textarea id="tum_kids" rows="2" placeholder="15. የልጆች ዝርዝር (ሙሉ ስም፣ ጾታ እና የትውልድ ዘመን)..."></textarea>
     <div style="display:flex;gap:8px"><button type="button" class="gbtn" style="flex:1" onclick="saveTum1()">💾 ቅፅ ጡም/1 መዝግብ</button><button type="button" class="cbtn" style="flex:1;margin-bottom:8px" onclick="dlTumCSV()">📥 Excel</button></div>
+    <div class="nrow"><button type="button" class="nbtn" style="background:#64748b" onclick="openBox('b-admin')">⬅ Back</button><button type="button" class="nbtn" style="background:#0f3c68" onclick="openBox('b-hr')">Next (ምልመላ) ➡</button></div>
+  </div>
+
   <div id="b-hr" class="box">
     <h4 style="color:#0f3c68;margin-bottom:8px">📋 የሰራተኞች ምልመላና ዝውውር ሪፖርት</h4>
     <input type="text" id="h1" placeholder="የተቋሙ / የሰራተኛው ስም...">
@@ -333,6 +336,9 @@ function saveTum1(){
   svQuick('🪪 ቅፅ ጡም/1',n,info);
 }
 
+function dlTumCSV(){
+  var n=document.getElementById('tum_name').value.trim()||'Tum1';
+  var csv='\uFEFFሙሉ ስም,ጾታ,የትውልድ ዘመን,የትውልድ ቦታ,የእናት ስም,TIN,Fayda ID,መስሪያ ቤት,የስራ መደብ,ደመወዝ,የቅጥር ቀን,ቀድሞ አገልግሎት,የጋብቻ ሁኔታ,የትዳር አጋር ስም,የጋብቻ ቀን,የልጆች ዝርዝር\n';
 function dlTumCSV(){
   var n=document.getElementById('tum_name').value.trim()||'Tum1';
   var csv='\uFEFFሙሉ ስም,ጾታ,የትውልድ ዘመን,የትውልድ ቦታ,የእናት ስም,TIN,Fayda ID,መስሪያ ቤት,የስራ መደብ,ደመወዝ,የቅጥር ቀን,ቀድሞ አገልግሎት,የጋብቻ ሁኔታ,የትዳር አጋር ስም,የጋብቻ ቀን,የልጆች ዝርዝር\n';
