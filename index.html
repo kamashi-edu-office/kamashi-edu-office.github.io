@@ -284,5 +284,113 @@ function delM(id){dbObj.transaction(['p'],'readwrite').objectStore('p').delete(i
 
 renderSch();initPlan();
 </script>
+<!-- === የጋራ የመረጃ መለዋወጫ እና ማስቀመጫ ክፍል (ከነባሩ ኮድ ስር የሚጨመር) === -->
+<div class="wrap" style="margin-top:0">
+  <div style="background:#fff;border-radius:10px;padding:15px;border-top:4px solid #15803d;box-shadow:0 3px 10px rgba(0,0,0,.08)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h4 style="color:#0f3c68">💬 የጋራ የመረጃ መለዋወጫና የሪፖርት መድረክ</h4>
+      <span style="background:#dcfce7;color:#15803d;font-size:.72rem;padding:3px 8px;border-radius:12px;font-weight:bold">● Live Portal</span>
+    </div>
+    <p style="font-size:.8rem;color:#475569;margin-bottom:10px">ሁሉም ተቋማትና ተገልጋዮች መረጃ፣ ጥያቄ እና ሪፖርቶችን እዚህ በጋራ ይለዋወጣሉ፤ መረጃውም በፖርታሉ ላይ ይቀመጣል።</p>
+    
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <input type="text" id="chatName" placeholder="ሙሉ ስምዎ / የተቋም ስም...">
+      <select id="chatSec">
+        <option value="🏛️ ሲቪል ሰርቪስ">🏛️ ሲቪል ሰርቪስ</option>
+        <option value="🎓 ትምህርት ዘርፍ">🎓 ትምህርት ዘርፍ</option>
+        <option value="🏛️ ኮሌጆች">🏛️ ኮሌጆች</option>
+        <option value="🏥 ጤና ጣቢያ">🏥 ጤና ጣቢያ</option>
+        <option value="🏢 ማዘጋጃ ቤት">🏢 ማዘጋጃ ቤት</option>
+        <option value="🌾 ግብርና ቢሮ">🌾 ግብርና ቢሮ</option>
+      </select>
+    </div>
+    <textarea id="chatMsg" rows="2" placeholder="መልዕክትዎን ወይም የሚያጋሩትን መረጃ እዚህ ይጻፉ..."></textarea>
+    <div style="display:flex;gap:8px">
+      <button type="button" class="gbtn" style="flex:2;margin:0" onclick="postPublicMsg()">📤 መረጃውን ለሁሉም አጋራ (Post)</button>
+      <button type="button" class="cbtn" style="flex:1" onclick="exportChatCSV()">📥 ወደ Excel</button>
+    </div>
+
+    <div id="publicFeed" style="margin-top:14px;max-height:320px;overflow-y:auto;border-top:1px solid #e2e8f0;padding-top:10px"></div>
+  </div>
+
+  <!-- የሶፍትዌር ባለቤትነትና የሽያጭ መግለጫ -->
+  <div style="text-align:center;padding:16px 10px;margin-top:12px;color:#64748b;font-size:.78rem;border-top:1px solid #cbd5e1">
+    <strong>© 2027 ካማሺ ዞን ዲጂታል ፖርታል — ሁሉም መብቶች የተጠበቁ ናቸው።</strong><br>
+    ይህንን ዘመናዊ ሶፍትዌር ለተቋምዎ ማሰራት ወይም መግዛት ከፈለጉ በቴሌግራም ያግኙን፦ <b style="color:#0f3c68">@EthioSmartStoreET</b>
+  </div>
+</div>
+
+<script>
+// የሁሉም ተጠቃሚዎች መረጃ በጋራ የሚቀመጥበት (Cloud URL እዚህ ማስገባት ይቻላል)
+var CLOUD_DB_URL = ""; // ለምሳሌ: "https://firebaseio.com"
+var sharedPosts = JSON.parse(localStorage.getItem('Kamashi_Shared_Wall') || '[]');
+
+function postPublicMsg(){
+  var name = document.getElementById('chatName').value.trim();
+  var sec = document.getElementById('chatSec').value;
+  var msg = document.getElementById('chatMsg').value.trim();
+  if(!name || !msg){ alert('እባክዎ ስምዎን እና መልዕክትዎን ያስገቡ!'); return; }
+
+  var now = new Date();
+  var timeStr = now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+  var item = { id: Date.now(), name: name, sec: sec, msg: msg, time: timeStr };
+
+  sharedPosts.unshift(item);
+  localStorage.setItem('Kamashi_Shared_Wall', JSON.stringify(sharedPosts));
+  document.getElementById('chatMsg').value = '';
+  renderPublicFeed();
+
+  // የCloud ሰርቨር ሊንክ ከገባ ለሁሉም ተጠቃሚዎች በቀጥታ ይልካል
+  if(CLOUD_DB_URL){
+    fetch(CLOUD_DB_URL, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(item)
+    }).then(function(){ loadCloudFeed(); });
+  }
+}
+
+function loadCloudFeed(){
+  if(!CLOUD_DB_URL) return;
+  fetch(CLOUD_DB_URL)
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if(!data) return;
+      sharedPosts = Object.keys(data).map(function(k){ return data[k]; }).reverse();
+      localStorage.setItem('Kamashi_Shared_Wall', JSON.stringify(sharedPosts));
+      renderPublicFeed();
+    });
+}
+
+function renderPublicFeed(){
+  var box = document.getElementById('publicFeed');
+  if(!sharedPosts.length){
+    box.innerHTML = '<p style="text-align:center;color:#94a3b8;font-size:.82rem">እስካሁን የተለጠፈ መረጃ የለም። የመጀመሪያውን መረጃ ያጋሩ!</p>';
+    return;
+  }
+  var h = '';
+  sharedPosts.forEach(function(p){
+    h += '<div style="background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0f3c68;border-radius:6px;padding:10px;margin-bottom:8px">';
+    h += '<div style="display:flex;justify-content:space-between;font-size:.75rem;color:#475569;margin-bottom:4px">';
+    h += '<span><b style="color:#0f3c68">' + p.name + '</b> • <span style="background:#e0f2fe;color:#0369a1;padding:1px 6px;border-radius:4px">' + p.sec + '</span></span>';
+    h += '<span>' + p.time + '</span></div>';
+    h += '<p style="font-size:.85rem;color:#1e293b;white-space:pre-wrap">' + p.msg + '</p>';
+    h += '</div>';
+  });
+  box.innerHTML = h;
+}
+
+function exportChatCSV(){
+  var csv = '\uFEFFሰዓት,ላኪ,ዘርፍ,መልዕክት\n';
+  sharedPosts.forEach(function(p){
+    csv += '"' + p.time + '","' + p.name.replace(/"/g,'""') + '","' + p.sec + '","' + p.msg.replace(/"/g,'""') + '"\n';
+  });
+  dlFile(csv, 'Kamashi_Portal_Messages.csv');
+}
+
+renderPublicFeed();
+if(CLOUD_DB_URL){ loadCloudFeed(); setInterval(loadCloudFeed, 10000); }
+</script>
 </body>
 </html>
+
