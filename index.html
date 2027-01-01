@@ -157,10 +157,103 @@ function doLogin(){if(document.getElementById('u').value.trim()==='admin'&&docum
 function showDash(){document.getElementById('loginArea').style.display='none';document.getElementById('dashArea').style.display='block';showMsgs();}
 function lockDash(){document.getElementById('dashArea').style.display='none';document.getElementById('loginArea').style.display='block';}
 
-function renderSch(){var wf=document.getElementById('wf').value,i=0,tbl=document.createElement('table');tbl.style.cssText='width:100%;border-collapse:collapse;font-size:.73rem;text-align:center;white-space:nowrap';var hdr=tbl.insertRow();hdr.style.cssText='background:#0f3c68;color:#fff';['#','Code','School Name','Character','School Type','Modality','Status','Region','Zone','Woreda','Location'].forEach(function(t){var th=document.createElement('th');th.style.padding='5px';th.innerText=t;hdr.appendChild(th);});schList.forEach(function(s){if(wf==='ALL'||s.w===wf){i++;var tr=tbl.insertRow();[i,s.c,s.n,s.ch,s.t,s.m,s.st,s.r,s.z,s.w,s.l].forEach(function(v,idx){var td=tr.insertCell();td.style.cssText='border:1px solid #cbd5e1;padding:4px';if(idx===2)td.style.textAlign='left';td.innerText=v;});}});var w=document.getElementById('schWrap');w.innerHTML='';w.appendChild(tbl);}
+function renderSch(){
+  var wf=document.getElementById('wf').value,i=0;
+  var h='<table border="1" style="width:100%;border-collapse:collapse;font-size:.73rem;text-align:center">';
+  h+='<tr style="background:#0f3c68;color:#fff"><th>#</th><th>Code</th><th>School Name</th><th>Char</th><th>Type</th><th>Mod</th><th>Status</th><th>Region</th><th>Zone</th><th>Woreda</th><th>Loc</th></tr>';
+  schList.forEach(function(s){
+    if(wf==='ALL'||s.w===wf){
+      i++;
+      h+='<tr><td>'+i+'</td><td>'+s.c+'</td><td style="text-align:left"><b>'+s.n+'</b></td><td>'+s.ch+'</td><td>'+s.t+'</td><td>'+s.m+'</td><td>'+s.st+'</td><td>'+s.r+'</td><td>'+s.z+'</td><td>'+s.w+'</td><td>'+s.l+'</td></tr>';
+    }
+  });
+  document.getElementById('schWrap').innerHTML=h+'</table>';
+}
 
-function initPlan(){var tbl=document.createElement('table');tbl.style.cssText='width:100%;border-collapse:collapse;font-size:.73rem;text-align:center;white-space:nowrap';var r1=tbl.insertRow();r1.style.cssText='background:#0f3c68;color:#fff';var th0=document.createElement('th');th0.rowSpan=2;th0.style.padding='5px';th0.innerText='የክፍል ደረጃ';r1.appendChild(th0);[['የምዝገባ ዕቅድ','#15803d'],['የተመዘገቡ','#0369a1'],['በመማር ላይ ያሉ','#1d4ed8'],['ያቋረጡ','#b91c1c']].forEach(function(h){var th=document.createElement('th');th.colSpan=3;th.style.cssText='padding:5px;background:'+h[1];th.innerText=h[0];r1.appendChild(th);});var r2=tbl.insertRow();r2.style.cssText='background:#1e293b;color:#fff';for(var k=0;k<4;k++){['ወ','ሴ','ድ'].forEach(function(x){var th=document.createElement('th');th.style.padding='4px';th.innerText=x;r2.appendChild(th);});}lvls.forEach(function(l,r){var tr=tbl.insertRow(),td0=tr.insertCell();td0.style.cssText='border:1px solid #cbd5e1;padding:5px;text-align:left;font-weight:bold';td0.innerText=l;grps.forEach(function(g){['m','f'].forEach(function(sx){var td=tr.insertCell();td.style.border='1px solid #cbd5e1';var inp=document.createElement('input');inp.type='number';inp.min='0';inp.id=g+sx+r;inp.style.cssText='width:46px;padding:4px;margin:0;text-align:center;border:1px solid #94a3b8;border-radius:4px';inp.oninput=calcP;td.appendChild(inp);});var tdt=tr.insertCell();tdt.id=g+'t'+r;tdt.style.cssText='border:1px solid #cbd5e1;background:#e2e8f0;font-weight:bold;padding:4px';tdt.innerText='0';});});var totR=tbl.insertRow();totR.id='pTot';totR.style.cssText='background:#fef08a;font-weight:bold';var w=document.getElementById('planWrap');w.innerHTML='';w.appendChild(tbl);calcP();}
+function initPlan(){
+  var h='<table border="1" style="width:100%;border-collapse:collapse;font-size:.73rem;text-align:center">';
+  h+='<tr style="color:#fff"><th rowspan="2" style="background:#0f3c68">የክፍል ደረጃ</th><th colspan="3" style="background:#15803d">የምዝገባ ዕቅድ</th><th colspan="3" style="background:#0369a1">የተመዘገቡ</th><th colspan="3" style="background:#1d4ed8">በመማር ላይ ያሉ</th><th colspan="3" style="background:#b91c1c">ያቋረጡ</th></tr>';
+  h+='<tr style="background:#1e293b;color:#fff"><th>ወ</th><th>ሴ</th><th>ድ</th><th>ወ</th><th>ሴ</th><th>ድ</th><th>ወ</th><th>ሴ</th><th>ድ</th><th>ወ</th><th>ሴ</th><th>ድ</th></tr>';
+  for(var r=0;r<4;r++){
+    h+='<tr><td style="text-align:left;padding:4px"><b>'+lvls[r]+'</b></td>';
+    for(var g=0;g<4;g++){
+      var k=grps[g];
+      h+='<td><input type="number" id="'+k+'m'+r+'" oninput="calcP()" style="width:44px;padding:3px;margin:0;text-align:center"></td>';
+      h+='<td><input type="number" id="'+k+'f'+r+'" oninput="calcP()" style="width:44px;padding:3px;margin:0;text-align:center"></td>';
+      h+='<td id="'+k+'t'+r+'" style="background:#e2e8f0;font-weight:bold;padding:4px">0</td>';
+    }
+    h+='</tr>';
+  }
+  h+='<tr id="pTot" style="background:#fef08a;font-weight:bold"></tr></table>';
+  document.getElementById('planWrap').innerHTML=h;
+  calcP();
+}
 
+function calcP(){
+  var tot={p:{m:0,f:0,t:0},r:{m:0,f:0,t:0},a:{m:0,f:0,t:0},d:{m:0,f:0,t:0}};
+  for(var r=0;r<4;r++){
+    for(var g=0;g<4;g++){
+      var k=grps[g];
+      var m=+document.getElementById(k+'m'+r).value||0;
+      var f=+document.getElementById(k+'f'+r).value||0;
+      var t=m+f;
+      document.getElementById(k+'t'+r).innerText=t;
+      tot[k].m+=m; tot[k].f+=f; tot[k].t+=t;
+    }
+  }
+  var h='<td style="padding:5px">ጠቅላላ ድምር</td>';
+  for(var g=0;g<4;g++){
+    var x=tot[grps[g]];
+    h+='<td style="padding:5px">'+x.m+'</td><td style="padding:5px">'+x.f+'</td><td style="padding:5px">'+x.t+'</td>';
+  }
+  document.getElementById('pTot').innerHTML=h;
+  return tot;
+}
+
+function savePlan(){
+  var w=document.getElementById('rw').value.trim()||'ካማሺ ዞን',t=calcP();
+  svQuick('📊 የተማሪዎች ቅበላ ሪፖርት',w,'ዕቅድ: '+t.p.t+' | የተመዘገቡ: '+t.r.t+' | በመማር ላይ: '+t.a.t+' | ያቋረጡ: '+t.d.t);
+}
+
+function dlPlanCSV(){
+  var w=document.getElementById('rw').value.trim()||'Kamashi',t=calcP();
+  var csv='\uFEFFየክፍል ደረጃ,የምዝገባ ዕቅድ (ወ),የምዝገባ ዕቅድ (ሴ),የምዝገባ ዕቅድ (ድ),የተመዘገቡ (ወ),የተመዘገቡ (ሴ),የተመዘገቡ (ድ),በመማር ላይ (ወ),በመማር ላይ (ሴ),በመማር ላይ (ድ),ያቋረጡ (ወ),ያቋረጡ (ሴ),ያቋረጡ (ድ)\n';
+  for(var r=0;r<4;r++){
+    var row=['"'+lvls[r]+'"'];
+    for(var g=0;g<4;g++){var k=grps[g];row.push(+document.getElementById(k+'m'+r).value||0,+document.getElementById(k+'f'+r).value||0,document.getElementById(k+'t'+r).innerText);}
+    csv+=row.join(',')+'\n';
+  }
+  csv+='"ጠቅላላ ድምር",'+t.p.m+','+t.p.f+','+t.p.t+','+t.r.m+','+t.r.f+','+t.r.t+','+t.a.m+','+t.a.f+','+t.a.t+','+t.d.m+','+t.d.f+','+t.d.t+'\n';
+  dlFile(csv,'Yetemariwoch_Qibela_'+w+'.csv');
+}
+
+function dlSchCSV(){
+  var csv='\uFEFFCode,School Name,Character,School Type,Modality,Status,Region,Zone,Woreda,Location\n';
+  schList.forEach(function(s){csv+='"'+s.c+'","'+s.n+'","'+s.ch+'","'+s.t+'","'+s.m+'","'+s.st+'","'+s.r+'","'+s.z+'","'+s.w+'","'+s.l+'"\n';});
+  dlFile(csv,'Grade12_Schools_Kamashi.csv');
+}
+
+function saveTum1(){
+  var n=document.getElementById('tum_name').value.trim();
+  if(!n){alert('የሰራተኛውን ስም ያስገቡ!');return;}
+  var info='ጾታ: '+document.getElementById('tum_sex').value+' | ትውልድ: '+document.getElementById('tum_dob').value+' ('+document.getElementById('tum_pob').value+') | እናት: '+document.getElementById('tum_mother').value+' | TIN: '+document.getElementById('tum_tin').value+' | Fayda: '+document.getElementById('tum_fayda').value+' | መ/ቤት: '+document.getElementById('tum_org').value+' ('+document.getElementById('tum_pos').value+', ደመወዝ: '+document.getElementById('tum_sal').value+') | ቅጥር: '+document.getElementById('tum_hdate').value+' | ቀድሞ አገልግሎት: '+document.getElementById('tum_prev').value+' | ትዳር: '+document.getElementById('tum_mar').value+' - '+document.getElementById('tum_spouse').value+' ('+document.getElementById('tum_mdate').value+') | ልጆች: '+document.getElementById('tum_kids').value;
+  svQuick('🪪 ቅፅ ጡም/1',n,info);
+}
+
+function dlTumCSV(){
+  var n=document.getElementById('tum_name').value.trim()||'Tum1';
+  var csv='\uFEFFሙሉ ስም,ጾታ,የትውልድ ዘመን,የትውልድ ቦታ,የእናት ስም,TIN,Fayda ID,መስሪያ ቤት,የስራ መደብ,ደመወዝ,የቅጥር ቀን,ቀድሞ አገልግሎት,የጋብቻ ሁኔታ,የትዳር አጋር ስም,የጋብቻ ቀን,የልጆች ዝርዝር\n';
+  var row=[document.getElementById('tum_name').value,document.getElementById('tum_sex').value,document.getElementById('tum_dob').value,document.getElementById('tum_pob').value,document.getElementById('tum_mother').value,document.getElementById('tum_tin').value,document.getElementById('tum_fayda').value,document.getElementById('tum_org').value,document.getElementById('tum_pos').value,document.getElementById('tum_sal').value,document.getElementById('tum_hdate').value,document.getElementById('tum_prev').value,document.getElementById('tum_mar').value,document.getElementById('tum_spouse').value,document.getElementById('tum_mdate').value,document.getElementById('tum_kids').value].map(function(v){return '"'+(v||'').replace(/"/g,'""')+'"';}).join(',');
+  dlFile(csv+row+'\n','Qits_Tum1_'+n+'.csv');
+}
+
+function dlFile(c,f){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/csv;charset=utf-8;'}));a.download=f;a.click();}
+function svQuick(sec,dt,db){if(!dt.trim()&&!db.trim()){alert('መረጃ ያስገቡ!');return;}var tx=dbObj.transaction(['p'],'readwrite');tx.objectStore('p').add({id:Date.now(),cat:'d',sec:sec,dt:dt||'ያለ ርዕስ',db:db,t:'',n:'',d:''});tx.oncomplete=function(){alert('✅ ተመዝግቧል!');showMsgs();};}
+function showMsgs(){if(!dbObj)return;var out=document.getElementById('dOut');out.innerHTML='';dbObj.transaction(['p'],'readonly').objectStore('p').openCursor(null,'prev').onsuccess=function(e){var cur=e.target.result;if(!cur)return;var p=cur.value,div=document.createElement('div');div.className='itm';div.innerHTML='<button class="del" onclick="delM('+p.id+')">🗑️</button><small><b>'+p.sec+'</b></small><h4>'+p.dt+'</h4><p>'+p.db+'</p>';out.appendChild(div);cur.continue();};}
+function delM(id){dbObj.transaction(['p'],'readwrite').objectStore('p').delete(id).oncomplete=showMsgs;}
+
+renderSch();initPlan();
 </script>
 </body>
 </html>
+
