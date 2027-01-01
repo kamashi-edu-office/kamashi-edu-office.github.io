@@ -373,9 +373,68 @@ function dlSchCSV() {
   dlFile(csv, 'Grade12_Schools_Kamashi.csv');
 }
 
-function saveTum1() {
-  var n = document.getElementById('tum_name').value.trim();
-  if (!n) { alert('የሰራተኛውን ስም ያስገቡ!'); return; }
-<script>
+  var info = 'ጾታ: ' + document.getElementById('tum_sex').value + ' | ትውልድ: ' + document.getElementById('tum_dob').value + ' (' + document.getElementById('tum_pob').value + ') | እናት: ' + document.getElementById('tum_mother').value + ' | TIN: ' + document.getElementById('tum_tin').value + ' | Fayda: ' + document.getElementById('tum_fayda').value + ' | መ/ቤት: ' + document.getElementById('tum_org').value + ' (' + document.getElementById('tum_pos').value + ', ደመወዝ: ' + document.getElementById('tum_sal').value + ') | ቅጥር: ' + document.getElementById('tum_hdate').value + ' | ቀድሞ አገልግሎት: ' + document.getElementById('tum_prev').value + ' | ትዳር: ' + document.getElementById('tum_mar').value + ' - ' + document.getElementById('tum_spouse').value + ' (' + document.getElementById('tum_mdate').value + ') | ልጆች: ' + document.getElementById('tum_kids').value;
+  svQuick('🪪 ቅፅ ጡም/1', n, info);
+}
+
+function dlTumCSV() {
+  var n = document.getElementById('tum_name').value.trim() || 'Tum1';
+  var csv = '\uFEFFሙሉ ስም,ጾታ,የትውልድ ዘመን,የትውልድ ቦታ,የእናት ስም,TIN,Fayda ID,መስሪያ ቤት,የስራ መደብ,ደመወዝ,የቅጥር ቀን,ቀድሞ አገልግሎት,የጋብቻ ሁኔታ,የትዳር አጋር ስም,የጋብቻ ቀን,የልጆች ዝርዝር\n';
+  var row = [document.getElementById('tum_name').value, document.getElementById('tum_sex').value, document.getElementById('tum_dob').value, document.getElementById('tum_pob').value, document.getElementById('tum_mother').value, document.getElementById('tum_tin').value, document.getElementById('tum_fayda').value, document.getElementById('tum_org').value, document.getElementById('tum_pos').value, document.getElementById('tum_sal').value, document.getElementById('tum_hdate').value, document.getElementById('tum_prev').value, document.getElementById('tum_mar').value, document.getElementById('tum_spouse').value, document.getElementById('tum_mdate').value, document.getElementById('tum_kids').value].map(function(v) { return '"' + (v || '').replace(/"/g, '""') + '"'; }).join(',');
+  dlFile(csv + row + '\n', 'Qits_Tum1_' + n + '.csv');
+}
+
+function dlFile(c, f) {
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([c], {type: 'text/csv;charset=utf-8;'}));
+  a.download = f;
+  a.click();
+}
+
+function svQuick(sec, dt, db) {
+  if (!dt.trim() && !db.trim()) { alert('መረጃ ያስገቡ!'); return; }
+  var tx = dbObj.transaction(['p'], 'readwrite');
+  tx.objectStore('p').add({id: Date.now(), cat: 'd', sec: sec, dt: dt || 'ያለ ርዕስ', db: db, t: '', n: '', d: ''});
+  tx.oncomplete = function() { alert('✅ ተመዝግቧል!'); showMsgs(); };
+}
+
+function showMsgs() {
+  if (!dbObj) return;
+  var out = document.getElementById('dOut');
+  out.innerHTML = '';
+  dbObj.transaction(['p'], 'readonly').objectStore('p').openCursor(null, 'prev').onsuccess = function(e) {
+    var cur = e.target.result;
+    if (!cur) return;
+    var p = cur.value;
+    var div = document.createElement('div');
+    div.className = 'itm';
+    var b = document.createElement('button');
+    b.className = 'del';
+    b.innerText = '🗑️';
+    b.onclick = function() { delM(p.id); };
+    div.appendChild(b);
+    var s = document.createElement('small');
+    s.style.fontWeight = 'bold';
+    s.innerText = p.sec;
+    div.appendChild(s);
+    var h = document.createElement('h4');
+    h.innerText = p.dt;
+    div.appendChild(h);
+    var pg = document.createElement('p');
+    pg.innerText = p.db;
+    div.appendChild(pg);
+    out.appendChild(div);
+    cur.continue();
+  };
+}
+
+function delM(id) {
+  dbObj.transaction(['p'], 'readwrite').objectStore('p').delete(id).oncomplete = showMsgs;
+}
+
+renderSch();
+initPlan();
+</script>
 </body>
 </html>
+
