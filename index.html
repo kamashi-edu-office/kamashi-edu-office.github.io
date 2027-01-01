@@ -46,10 +46,10 @@ input,select,textarea{width:100%;padding:9px;margin-bottom:8px;border:1px solid 
   <div class="pills">
     <button type="button" class="pill act" onclick="setSec('cs',this)">🏛️ ሲቪል ሰርቪስ</button>
     <button type="button" class="pill" onclick="setSec('edu',this)">🎓 ትምህርት (1ኛ-12ኛ)</button>
-    <button type="button" class="pill" onclick="setSec('oth',this)">🏛️ ኮሌጆች</button>
-    <button type="button" class="pill" onclick="setSec('oth',this)">🏥 ጤና ጣቢያ</button>
-    <button type="button" class="pill" onclick="setSec('oth',this)">🏢 ማዘጋጃ ቤት</button>
-    <button type="button" class="pill" onclick="setSec('oth',this)">🌾 ግብርና ቢሮ</button>
+    <button type="button" class="pill" onclick="setSec('col',this)">🏛️ ኮሌጆች</button>
+    <button type="button" class="pill" onclick="setSec('hlt',this)">🏥 ጤና ጣቢያ</button>
+    <button type="button" class="pill" onclick="setSec('mun',this)">🏢 ማዘጋጃ ቤት</button>
+    <button type="button" class="pill" onclick="setSec('agr',this)">🌾 ግብርና ቢሮ</button>
   </div>
 
   <div id="g-cs" class="grid s-grp">
@@ -63,8 +63,20 @@ input,select,textarea{width:100%;padding:9px;margin-bottom:8px;border:1px solid 
     <div class="card"><h4>🏫 የ12ኛ ክፍል ትምህርት ቤቶች ዝርዝር (18 ት/ቤቶች)</h4><p>የካማሺ ዞን 18 የ12ኛ ክፍል ትምህርት ቤቶች ሙሉ መረጃ።</p><button type="button" class="cbtn" onclick="openBox('b-g12')">ዝርዝሩን ይክፈቱ</button></div>
   </div>
 
-  <div id="g-oth" class="grid s-grp" style="display:none">
-    <div class="card"><h4>📁 የዘርፉ መረጃና ፋይል መላኪያ</h4><p>የተቋምዎን ወርሃዊ ሪፖርት እዚህ ይመዝግቡ።</p><button type="button" class="cbtn" onclick="openBox('b-admin')">ቅጹን ይክፈቱ</button></div>
+  <div id="g-col" class="grid s-grp" style="display:none">
+    <div class="card"><h4>🎓 የኮሌጅ ሰልጣኞች ቅበላ (ዕቅድ፣ የተመዘገቡ፣ በስልጠና ላይ እና የተመረቁ)</h4><p>ከደረጃ 1 እስከ ደረጃ 5 ወንድ፣ ሴት እና ድምርን በራሱ የሚደምር Excel ፎርም።</p><button type="button" class="cbtn" onclick="openSecForm('col')">ቅጹን ይክፈቱ</button></div>
+  </div>
+
+  <div id="g-hlt" class="grid s-grp" style="display:none">
+    <div class="card"><h4>🏥 የጤና ተቋማት ሪፖርት (ዕቅድ፣ አዲስ ታካሚ፣ ተመላላሽ እና ሪፈር)</h4><p>የተመላላሽ፣ የእናቶችና ህጻናት አገልግሎት ወንድ፣ ሴት እና ድምር Excel ፎርም።</p><button type="button" class="cbtn" onclick="openSecForm('hlt')">ቅጹን ይክፈቱ</button></div>
+  </div>
+
+  <div id="g-mun" class="grid s-grp" style="display:none">
+    <div class="card"><h4>🏢 የማዘጋጃ ቤት አገልግሎት ሪፖርት (ዕቅድ፣ የተስተናገዱ፣ በሂደት ላይ እና የተጠናቀቁ)</h4><p>የመታወቂያ፣ የካርታ እና የንግድ ፈቃድ አገልግሎት ወንድ፣ ሴት እና ድምር Excel ፎርም።</p><button type="button" class="cbtn" onclick="openSecForm('mun')">ቅጹን ይክፈቱ</button></div>
+  </div>
+
+  <div id="g-agr" class="grid s-grp" style="display:none">
+    <div class="card"><h4>🌾 የግብርና ቢሮ ሪፖርት (ዕቅድ፣ የተመዘገቡ፣ ግብዓት የወሰዱ እና ተጠቃሚ የሆኑ)</h4><p>የምርጥ ዘር፣ ማዳበሪያ እና መስኖ ተጠቃሚዎች ወንድ፣ ሴት እና ድምር Excel ፎርም።</p><button type="button" class="cbtn" onclick="openSecForm('agr')">ቅጹን ይክፈቱ</button></div>
   </div>
 
   <div id="b-admin" class="box">
@@ -81,7 +93,7 @@ input,select,textarea{width:100%;padding:9px;margin-bottom:8px;border:1px solid 
       <button type="button" class="gbtn" onclick="svQuick(document.getElementById('sec').value,document.getElementById('dt').value,document.getElementById('db').value)">💾 መዝግብና አስቀምጥ</button>
       <div id="dOut"></div>
     </div>
-    <div class="nrow"><button type="button" class="nbtn" style="background:#64748b" onclick="openBox('b-g12')">⬅ Back</button><button type="button" class="nbtn" style="background:#0f3c68" onclick="openBox('b-tum')">Next (ቅፅ ጡም/1) ➡</button></div>
+    <div class="nrow"><button type="button" class="nbtn" style="background:#64748b" onclick="openBox('b-sec')">⬅ Back</button><button type="button" class="nbtn" style="background:#0f3c68" onclick="openBox('b-tum')">Next (ቅፅ ጡም/1) ➡</button></div>
   </div>
 
   <div id="b-tum" class="box">
@@ -108,6 +120,7 @@ input,select,textarea{width:100%;padding:9px;margin-bottom:8px;border:1px solid 
     <div style="display:flex;gap:8px"><button type="button" class="gbtn" style="flex:1" onclick="saveTum1()">💾 ቅፅ ጡም/1 መዝግብ</button><button type="button" class="cbtn" style="flex:1;margin-bottom:8px" onclick="dlTumCSV()">📥 Excel</button></div>
     <div class="nrow"><button type="button" class="nbtn" style="background:#64748b" onclick="openBox('b-admin')">⬅ Back</button><button type="button" class="nbtn" style="background:#0f3c68" onclick="openBox('b-hr')">Next (ምልመላ) ➡</button></div>
   </div>
+
   <div id="b-hr" class="box">
     <h4 style="color:#0f3c68;margin-bottom:8px">📋 የሰራተኞች ምልመላና ዝውውር ሪፖርት</h4>
     <input type="text" id="h1" placeholder="የተቋሙ / የሰራተኛው ስም...">
@@ -140,13 +153,28 @@ input,select,textarea{width:100%;padding:9px;margin-bottom:8px;border:1px solid 
       <button type="button" class="cbtn" onclick="dlSchCSV()">📥 Excel</button>
     </div>
     <div id="schWrap" class="tblw" style="max-height:220px"></div>
-    <div class="nrow"><button type="button" class="nbtn" style="background:#64748b" onclick="openBox('b-plan')">⬅ Back</button><button type="button" class="nbtn" style="background:#0f3c68" onclick="openBox('b-admin')">Next (መግቢያ) ➡</button></div>
+    <div class="nrow"><button type="button" class="nbtn" style="background:#64748b" onclick="openBox('b-plan')">⬅ Back</button><button type="button" class="nbtn" style="background:#0f3c68" onclick="openBox('b-sec')">Next (ሌሎች ዘርፎች) ➡</button></div>
+  </div>
+
+  <div id="b-sec" class="box">
+    <h4 id="sTitle" style="color:#0f3c68;margin-bottom:4px">📊 የዘርፉ ሪፖርት</h4>
+    <p style="font-size:.78rem;color:#475569;margin-bottom:6px"><b>ወ</b> እና <b>ሴ</b> ሲያስገቡ <b>ድምር (ድ)</b> እና ከስር <b>ጠቅላላ ድምር</b> በራሱ ይሰላል!</p>
+    <input type="text" id="sOrg" placeholder="የወረዳ / የተቋሙ ስም...">
+    <div id="sWrap" class="tblw"></div>
+    <div style="display:flex;gap:8px"><button type="button" class="gbtn" style="flex:1" onclick="saveSecForm()">💾 ሪፖርቱን መዝግብ</button><button type="button" class="cbtn" style="flex:1;margin-bottom:8px" onclick="dlSecCSV()">📥 ወደ Excel (CSV) አውርድ</button></div>
+    <div class="nrow"><button type="button" class="nbtn" style="background:#64748b" onclick="openBox('b-g12')">⬅ Back</button><button type="button" class="nbtn" style="background:#0f3c68" onclick="openBox('b-admin')">Next (መግቢያ) ➡</button></div>
   </div>
 </div>
 
 <script>
 var schList=[{c:"602030103",n:"AYESHJIDEM",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"MZHGA",l:"rural"},{c:"602030104",n:"AYESHWAJE",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"MZHGA",l:"rural"},{c:"602020501",n:"BIRHAN(KAMASH)",ch:"Private",t:"Distance Education",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"KEMASH",l:"rural"},{c:"602030102",n:"BOHA AYA",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"MZHGA",l:"rural"},{c:"602020103",n:"CHICHA",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"KEMASH",l:"rural"},{c:"602050102",n:"CHIGISHA",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"ZAYI",l:"rural"},{c:"602010101",n:"DEMBIE",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"DEMBIE",l:"rural"},{c:"602040101",n:"DIZA",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"SEDAL",l:"rural"},{c:"602020101",n:"ENGINEER TIGRE DERESSA",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"KEMASH",l:"rural"},{c:"602020102",n:"GILEGILA",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"KEMASH",l:"rural"},{c:"602040102",n:"GONKORO",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"SEDAL",l:"rural"},{c:"602020502",n:"ME'ERAB HIDASE (KAMASH)",ch:"Private",t:"Distance Education",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"KEMASH",l:"rural"},{c:"602030501",n:"ME'ERAB HIDASE (MZHGA)",ch:"Private",t:"Distance Education",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"MZHGA",l:"rural"},{c:"602050501",n:"ME'ERAB HIDASE (ZAYI)",ch:"Private",t:"Distance Education",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"ZAYI",l:"rural"},{c:"602030101",n:"MZHGA",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"MZHGA",l:"rural"},{c:"602010102",n:"SEBU",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"DEMBIE",l:"rural"},{c:"602040103",n:"SHEWA",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"SEDAL",l:"rural"},{c:"602050101",n:"ZAYI",ch:"Public",t:"Government Schools",m:"CBT",st:"Active",r:"BENSHANGUL GUMZ",z:"KAMASH",w:"ZAYI",l:"rural"}];
-var lvls=["ክላስ 0 (O-Class)","ከ 1 - 5 ክፍል","ከ 6 - 8 ክፍል","ከ 9 - 12 ክፍል"],grps=["p","r","a","d"],dbObj=null;
+var lvls=["ክላስ 0 (O-Class)","ከ 1 - 5 ክፍል","ከ 6 - 8 ክፍል","ከ 9 - 12 ክፍል"],grps=["p","r","a","d"],dbObj=null,curKey="col";
+var secCfg={
+  col:{t:"🏛️ የኮሌጅ ሰልጣኞች ቅበላ (ዕቅድ፣ የተመዘገቡ፣ በስልጠና ላይ እና የተመረቁ)",rh:"የስልጠና ደረጃ",rows:["ደረጃ 1 (Level I)","ደረጃ 2 (Level II)","ደረጃ 3 (Level III)","ደረጃ 4 እና 5 (Level IV-V)"],cols:["የቅበላ ዕቅድ","የተመዘገቡ","በስልጠና ላይ","የተመረቁ"]},
+  hlt:{t:"🏥 የጤና ተቋማት ሪፖርት (ዕቅድ፣ አዲስ ታካሚ፣ ተመላላሽ እና ሪፈር)",rh:"የአገልግሎት ዓይነት",rows:["ተመላላሽ ህክምና (OPD)","ተኝቶ ህክምና (IPD)","የእናቶችና ህጻናት (MCH)","ድንገተኛ ህክምና"],cols:["የታቀደ","አዲስ ታካሚ","ተመላላሽ ታካሚ","ሪፈር የተደረጉ"]},
+  mun:{t:"🏢 የማዘጋጃ ቤት አገልግሎት ሪፖርት (ዕቅድ፣ የተስተናገዱ፣ በሂደት ላይ እና የተጠናቀቁ)",rh:"የአገልግሎት ዘርፍ",rows:["የነዋሪነት መታወቂያ","የመሬት ይዞታ ካርታ","የግንባታ ፈቃድ","የንግድና ጽዳት አገልግሎት"],cols:["ዕቅድ","የተስተናገዱ","በሂደት ላይ","የተጠናቀቁ"]},
+  agr:{t:"🌾 የግብርና ቢሮ ሪፖርት (ዕቅድ፣ የተመዘገቡ፣ ግብዓት የወሰዱ እና ተጠቃሚ የሆኑ)",rh:"የግብርና ፓኬጅ",rows:["ምርጥ ዘር ተጠቃሚ","የአፈር ማዳበሪያ","የመስኖ ልማት","የእንስሳት ሀብት ልማት"],cols:["ዕቅድ","የተመዘገቡ","ግብዓት የወሰዱ","ተጠቃሚ የሆኑ"]}
+};
 var req=indexedDB.open('KamashiDB3',1);
 req.onupgradeneeded=function(e){e.target.result.createObjectStore('p',{keyPath:'id'});};
 req.onsuccess=function(e){dbObj=e.target.result;showMsgs();};
@@ -170,68 +198,70 @@ function renderSch(){
   document.getElementById('schWrap').innerHTML=h+'</table>';
 }
 
-function initPlan(){
+function buildTbl(wrapId,pfx,rh,cols,rows,fn){
+  var bg=["#15803d","#0369a1","#1d4ed8","#b91c1c"];
   var h='<table border="1" style="width:100%;border-collapse:collapse;font-size:.73rem;text-align:center">';
-  h+='<tr style="color:#fff"><th rowspan="2" style="background:#0f3c68">የክፍል ደረጃ</th><th colspan="3" style="background:#15803d">የምዝገባ ዕቅድ</th><th colspan="3" style="background:#0369a1">የተመዘገቡ</th><th colspan="3" style="background:#1d4ed8">በመማር ላይ ያሉ</th><th colspan="3" style="background:#b91c1c">ያቋረጡ</th></tr>';
-  h+='<tr style="background:#1e293b;color:#fff"><th>ወ</th><th>ሴ</th><th>ድ</th><th>ወ</th><th>ሴ</th><th>ድ</th><th>ወ</th><th>ሴ</th><th>ድ</th><th>ወ</th><th>ሴ</th><th>ድ</th></tr>';
+  h+='<tr style="color:#fff"><th rowspan="2" style="background:#0f3c68">'+rh+'</th>';
+  for(var c=0;c<4;c++)h+='<th colspan="3" style="background:'+bg[c]+'">'+cols[c]+'</th>';
+  h+='</tr><tr style="background:#1e293b;color:#fff"><th>ወ</th><th>ሴ</th><th>ድ</th><th>ወ</th><th>ሴ</th><th>ድ</th><th>ወ</th><th>ሴ</th><th>ድ</th><th>ወ</th><th>ሴ</th><th>ድ</th></tr>';
   for(var r=0;r<4;r++){
-    h+='<tr><td style="text-align:left;padding:4px"><b>'+lvls[r]+'</b></td>';
+    h+='<tr><td style="text-align:left;padding:4px"><b>'+rows[r]+'</b></td>';
     for(var g=0;g<4;g++){
       var k=grps[g];
-      h+='<td><input type="number" id="'+k+'m'+r+'" oninput="calcP()" style="width:44px;padding:3px;margin:0;text-align:center"></td>';
-      h+='<td><input type="number" id="'+k+'f'+r+'" oninput="calcP()" style="width:44px;padding:3px;margin:0;text-align:center"></td>';
-      h+='<td id="'+k+'t'+r+'" style="background:#e2e8f0;font-weight:bold;padding:4px">0</td>';
+      h+='<td><input type="number" id="'+pfx+k+'m'+r+'" oninput="'+fn+'()" style="width:44px;padding:3px;margin:0;text-align:center"></td>';
+      h+='<td><input type="number" id="'+pfx+k+'f'+r+'" oninput="'+fn+'()" style="width:44px;padding:3px;margin:0;text-align:center"></td>';
+      h+='<td id="'+pfx+k+'t'+r+'" style="background:#e2e8f0;font-weight:bold;padding:4px">0</td>';
     }
     h+='</tr>';
   }
-  h+='<tr id="pTot" style="background:#fef08a;font-weight:bold"></tr></table>';
-  document.getElementById('planWrap').innerHTML=h;
-  calcP();
+  h+='<tr id="'+pfx+'Tot" style="background:#fef08a;font-weight:bold"></tr></table>';
+  document.getElementById(wrapId).innerHTML=h;
 }
 
-function calcP(){
+function calcTbl(pfx){
   var tot={p:{m:0,f:0,t:0},r:{m:0,f:0,t:0},a:{m:0,f:0,t:0},d:{m:0,f:0,t:0}};
   for(var r=0;r<4;r++){
     for(var g=0;g<4;g++){
-      var k=grps[g];
-      var m=+document.getElementById(k+'m'+r).value||0;
-      var f=+document.getElementById(k+'f'+r).value||0;
-      var t=m+f;
-      document.getElementById(k+'t'+r).innerText=t;
-      tot[k].m+=m; tot[k].f+=f; tot[k].t+=t;
+      var k=grps[g],m=+document.getElementById(pfx+k+'m'+r).value||0,f=+document.getElementById(pfx+k+'f'+r).value||0,t=m+f;
+      document.getElementById(pfx+k+'t'+r).innerText=t;
+      tot[k].m+=m;tot[k].f+=f;tot[k].t+=t;
     }
   }
   var h='<td style="padding:5px">ጠቅላላ ድምር</td>';
-  for(var g=0;g<4;g++){
-    var x=tot[grps[g]];
-    h+='<td style="padding:5px">'+x.m+'</td><td style="padding:5px">'+x.f+'</td><td style="padding:5px">'+x.t+'</td>';
-  }
-  document.getElementById('pTot').innerHTML=h;
+  for(var g=0;g<4;g++){var x=tot[grps[g]];h+='<td style="padding:5px">'+x.m+'</td><td style="padding:5px">'+x.f+'</td><td style="padding:5px">'+x.t+'</td>';}
+  document.getElementById(pfx+'Tot').innerHTML=h;
   return tot;
 }
+
+function initPlan(){buildTbl('planWrap','','የክፍል ደረጃ',["የምዝገባ ዕቅድ","የተመዘገቡ","በመማር ላይ ያሉ","ያቋረጡ"],lvls,'calcP');calcP();}
+function calcP(){return calcTbl('');}
+function openSecForm(k){curKey=k;var c=secCfg[k];document.getElementById('sTitle').innerText=c.t;buildTbl('sWrap','s_',c.rh,c.cols,c.rows,'calcS');calcS();openBox('b-sec');}
+function calcS(){return calcTbl('s_');}
 
 function savePlan(){
   var w=document.getElementById('rw').value.trim()||'ካማሺ ዞን',t=calcP();
   svQuick('📊 የተማሪዎች ቅበላ ሪፖርት',w,'ዕቅድ: '+t.p.t+' | የተመዘገቡ: '+t.r.t+' | በመማር ላይ: '+t.a.t+' | ያቋረጡ: '+t.d.t);
 }
+function saveSecForm(){
+  var c=secCfg[curKey],w=document.getElementById('sOrg').value.trim()||'ካማሺ ዞን',t=calcS();
+  svQuick(c.t,w,c.cols[0]+': '+t.p.t+' | '+c.cols[1]+': '+t.r.t+' | '+c.cols[2]+': '+t.a.t+' | '+c.cols[3]+': '+t.d.t);
+}
 
-function dlPlanCSV(){
-  var w=document.getElementById('rw').value.trim()||'Kamashi',t=calcP();
-  var csv='\uFEFFየክፍል ደረጃ,የምዝገባ ዕቅድ (ወ),የምዝገባ ዕቅድ (ሴ),የምዝገባ ዕቅድ (ድ),የተመዘገቡ (ወ),የተመዘገቡ (ሴ),የተመዘገቡ (ድ),በመማር ላይ (ወ),በመማር ላይ (ሴ),በመማር ላይ (ድ),ያቋረጡ (ወ),ያቋረጡ (ሴ),ያቋረጡ (ድ)\n';
+function mkCSV(pfx,rh,cols,rows,tot){
+  var csv='\uFEFF'+rh;
+  for(var c=0;c<4;c++)csv+=','+cols[c]+' (ወ),'+cols[c]+' (ሴ),'+cols[c]+' (ድ)';
+  csv+='\n';
   for(var r=0;r<4;r++){
-    var row=['"'+lvls[r]+'"'];
-    for(var g=0;g<4;g++){var k=grps[g];row.push(+document.getElementById(k+'m'+r).value||0,+document.getElementById(k+'f'+r).value||0,document.getElementById(k+'t'+r).innerText);}
+    var row=['"'+rows[r]+'"'];
+    for(var g=0;g<4;g++){var k=grps[g];row.push(+document.getElementById(pfx+k+'m'+r).value||0,+document.getElementById(pfx+k+'f'+r).value||0,document.getElementById(pfx+k+'t'+r).innerText);}
     csv+=row.join(',')+'\n';
   }
-  csv+='"ጠቅላላ ድምር",'+t.p.m+','+t.p.f+','+t.p.t+','+t.r.m+','+t.r.f+','+t.r.t+','+t.a.m+','+t.a.f+','+t.a.t+','+t.d.m+','+t.d.f+','+t.d.t+'\n';
-  dlFile(csv,'Yetemariwoch_Qibela_'+w+'.csv');
+  return csv+'"ጠቅላላ ድምር",'+tot.p.m+','+tot.p.f+','+tot.p.t+','+tot.r.m+','+tot.r.f+','+tot.r.t+','+tot.a.m+','+tot.a.f+','+tot.a.t+','+tot.d.m+','+tot.d.f+','+tot.d.t+'\n';
 }
 
-function dlSchCSV(){
-  var csv='\uFEFFCode,School Name,Character,School Type,Modality,Status,Region,Zone,Woreda,Location\n';
-  schList.forEach(function(s){csv+='"'+s.c+'","'+s.n+'","'+s.ch+'","'+s.t+'","'+s.m+'","'+s.st+'","'+s.r+'","'+s.z+'","'+s.w+'","'+s.l+'"\n';});
-  dlFile(csv,'Grade12_Schools_Kamashi.csv');
-}
+function dlPlanCSV(){var w=document.getElementById('rw').value.trim()||'Kamashi';dlFile(mkCSV('','የክፍል ደረጃ',["የምዝገባ ዕቅድ","የተመዘገቡ","በመማር ላይ ያሉ","ያቋረጡ"],lvls,calcP()),'Yetemariwoch_Qibela_'+w+'.csv');}
+function dlSecCSV(){var c=secCfg[curKey],w=document.getElementById('sOrg').value.trim()||'Kamashi';dlFile(mkCSV('s_',c.rh,c.cols,c.rows,calcS()),'Kamashi_'+curKey+'_'+w+'.csv');}
+function dlSchCSV(){var csv='\uFEFFCode,School Name,Character,School Type,Modality,Status,Region,Zone,Woreda,Location\n';schList.forEach(function(s){csv+='"'+s.c+'","'+s.n+'","'+s.ch+'","'+s.t+'","'+s.m+'","'+s.st+'","'+s.r+'","'+s.z+'","'+s.w+'","'+s.l+'"\n';});dlFile(csv,'Grade12_Schools_Kamashi.csv');}
 
 function saveTum1(){
   var n=document.getElementById('tum_name').value.trim();
@@ -256,4 +286,3 @@ renderSch();initPlan();
 </script>
 </body>
 </html>
-
