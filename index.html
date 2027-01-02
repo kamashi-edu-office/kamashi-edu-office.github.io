@@ -39,18 +39,7 @@ input,select,textarea{width:100%;padding:9px;margin-bottom:8px;border:1px solid 
   <div><strong style="color:#0f3c68;font-size:1rem">🏛️ ካማሺ ዞን መምሪያ</strong><br><small style="color:#64748b">ዘመናዊ ባለብዙ ዘርፍ ዲጂታል ፖርታል</small></div>
   <div style="display:flex;gap:6px;align-items:center">
     <select id="langSel" onchange="changeLang(this.value)" style="margin:0;padding:5px;font-size:.8rem;font-weight:bold;color:#0f3c68;width:auto">
-      <option value="am">🇪🇹 አማርኛ</option>
-      <option value="om">🇪🇹 Afaan Oromoo</option>
-      <option value="en">🇺🇸 English (USA)</option>
-      <option value="ti">🇪🇹 ትግርኛ</option>
-      <option value="gm">🇪🇹 ጉሙዝኛ (Gumuz)</option>
-      <option value="so">🇪🇹 Soomaali</option>
-      <option value="aa">🇪🇹 Qafar af</option>
-      <option value="sd">🇪🇹 Sidaamu Afoo</option>
-      <option value="wl">🇪🇹 Wolayttatto</option>
-      <option value="hd">🇪🇹 Hadiyyisa</option>
-      <option value="gr">🇪🇹 ጉራጊኛ</option>
-      <option value="ga">🇪🇹 Gamo</option>
+      <option value="am">🇪🇹 አማርኛ</option><option value="om">🇪🇹 Afaan Oromoo</option><option value="en">🇺🇸 English</option><option value="ti">🇪🇹 ትግርኛ</option><option value="gm">🇪🇹 ጉሙዝኛ</option><option value="so">🇪🇹 Soomaali</option><option value="aa">🇪🇹 Qafar af</option><option value="sd">🇪🇹 Sidaamu Afoo</option><option value="wl">🇪🇹 Wolayttatto</option><option value="hd">🇪🇹 Hadiyyisa</option><option value="gr">🇪🇹 ጉራጊኛ</option><option value="ga">🇪🇹 Gamo</option>
     </select>
     <button type="button" class="mbtn" onclick="openBox('b-admin')">☰</button>
   </div>
@@ -74,45 +63,20 @@ input,select,textarea{width:100%;padding:9px;margin-bottom:8px;border:1px solid 
     <div class="card"><h4>📋 የሰራተኞች ምልመላና መረጣ ሪፖርት</h4><p>የአዲስ ቅጥር፣ እድገት እና ዝውውር መመዝገቢያ።</p><button type="button" class="cbtn" onclick="openBox('b-hr')">መረጃ ይላኩ</button></div>
     <div class="card"><h4>⚖️ ስነ-ምግባርና አፈጻጸም ክትትል</h4><p>የተገልጋይ እርካታ እና የሰራተኞች ምዘና ሪፖርት።</p><button type="button" class="cbtn" onclick="openBox('b-eth')">ሪፖርት ያስገቡ</button></div>
   </div>
-
   <div id="g-edu" class="grid s-grp" style="display:none">
-    <div class="card"><h4>📊 የተማሪዎች ቅበላ (ዕቅድ፣ የተመዘገቡ፣ በመማር ላይ እና ያቋረጡ)</h4><p>ከክላስ 0 እስከ 12ኛ ክፍል ወንድ፣ ሴት፣ ድምር እና ፐርሰንት (%) በራሱ የሚሰላ Excel ፎርም።</p><button type="button" class="cbtn" onclick="openBox('b-plan')">ቅጹን ይክፈቱ</button></div>
-    <div class="card"><h4>🏫 የሁሉም ትምህርት ቤቶች መመዝገቢያና ዝርዝር</h4><p>ማንኛውም ትምህርት ቤት ያለ ገደብ መረጃውን የሚመዘግብበትና የሚያወርድበት ቅጽ።</p><button type="button" class="cbtn" onclick="openBox('b-g12')">ቅጹን ይክፈቱ</button></div>
+    <div class="card"><h4>📊 የተማሪዎች ቅበላ</h4><p>ከክላስ 0 እስከ 12ኛ ክፍል ወንድ፣ ሴት፣ ድምር እና ፐርሰንት (%) Excel ፎርም።</p><button type="button" class="cbtn" onclick="openBox('b-plan')">ቅጹን ይክፈቱ</button></div>
+    <div class="card"><h4>🏫 የሁሉም ትምህርት ቤቶች መመዝገቢያ</h4><p>ማንኛውም ትምህርት ቤት ያለ ገደብ የሚመዘገብበት ቅጽ።</p><button type="button" class="cbtn" onclick="openBox('b-g12')">ቅጹን ይክፈቱ</button></div>
   </div>
-
-  <div id="g-col" class="grid s-grp" style="display:none">
-    <div class="card"><h4>🎓 የኮሌጅ ሰልጣኞች ቅበላ (ዕቅድ፣ የተመዘገቡ፣ በስልጠና ላይ እና የተመረቁ)</h4><p>ከደረጃ 1 እስከ 5 ወንድ፣ ሴት፣ ድምር እና ፐርሰንት (%) በራሱ የሚሰላ Excel ፎርም።</p><button type="button" class="cbtn" onclick="openSecForm('col')">ቅጹን ይክፈቱ</button></div>
-  </div>
-
-  <div id="g-hlt" class="grid s-grp" style="display:none">
-    <div class="card"><h4>🏥 የጤና ተቋማት ሪፖርት (ዕቅድ፣ አዲስ ታካሚ፣ ተመላላሽ እና ሪፈር)</h4><p>የህክምና አገልግሎት ወንድ፣ ሴት፣ ድምር እና ፐርሰንት (%) Excel ፎርም።</p><button type="button" class="cbtn" onclick="openSecForm('hlt')">ቅጹን ይክፈቱ</button></div>
-  </div>
-
-  <div id="g-mun" class="grid s-grp" style="display:none">
-    <div class="card"><h4>🏢 የማዘጋጃ ቤት አገልግሎት ሪፖርት (ዕቅድ፣ የተስተናገዱ፣ በሂደት ላይ እና የተጠናቀቁ)</h4><p>የማዘጋጃ ቤት አገልግሎት ወንድ፣ ሴት፣ ድምር እና ፐርሰንት (%) Excel ፎርም።</p><button type="button" class="cbtn" onclick="openSecForm('mun')">ቅጹን ይክፈቱ</button></div>
-  </div>
-
-  <div id="g-agr" class="grid s-grp" style="display:none">
-    <div class="card"><h4>🌾 የግብርና ቢሮ ሪፖርት (ዕቅድ፣ የተመዘገቡ፣ ግብዓት የወሰዱ እና ተጠቃሚ የሆኑ)</h4><p>የግብርና ተጠቃሚዎች ወንድ፣ ሴት፣ ድምር እና ፐርሰንት (%) Excel ፎርም።</p><button type="button" class="cbtn" onclick="openSecForm('agr')">ቅጹን ይክፈቱ</button></div>
-  </div>
+  <div id="g-col" class="grid s-grp" style="display:none"><div class="card"><h4>🎓 የኮሌጅ ሰልጣኞች ቅበላ</h4><p>ወንድ፣ ሴት፣ ድምር እና ፐርሰንት (%) Excel ፎርም።</p><button type="button" class="cbtn" onclick="openSecForm('col')">ቅጹን ይክፈቱ</button></div></div>
+  <div id="g-hlt" class="grid s-grp" style="display:none"><div class="card"><h4>🏥 የጤና ተቋማት ሪፖርት</h4><p>የህክምና አገልግሎት ወንድ፣ ሴት፣ ድምር እና ፐርሰንት (%) Excel ፎርም።</p><button type="button" class="cbtn" onclick="openSecForm('hlt')">ቅጹን ይክፈቱ</button></div></div>
+  <div id="g-mun" class="grid s-grp" style="display:none"><div class="card"><h4>🏢 የማዘጋጃ ቤት ሪፖርት</h4><p>የማዘጋጃ ቤት አገልግሎት ወንድ፣ ሴት፣ ድምር እና ፐርሰንት (%) Excel ፎርም።</p><button type="button" class="cbtn" onclick="openSecForm('mun')">ቅጹን ይክፈቱ</button></div></div>
+  <div id="g-agr" class="grid s-grp" style="display:none"><div class="card"><h4>🌾 የግብርና ቢሮ ሪፖርት</h4><p>የግብርና ተጠቃሚዎች ወንድ፣ ሴት፣ ድምር እና ፐርሰንት (%) Excel ፎርም።</p><button type="button" class="cbtn" onclick="openSecForm('agr')">ቅጹን ይክፈቱ</button></div></div>
 
   <div id="b-admin" class="box">
-    <div id="loginArea">
-      <h4 style="color:#0f3c68;margin-bottom:8px">🔐 የዞንና የወረዳዎች መግቢያ</h4>
-      <input type="text" id="u" value="admin"><input type="password" id="p" value="1234">
-      <button type="button" class="gbtn" style="background:#0f3c68" onclick="doLogin()">ግባ (Login)</button>
-      <button type="button" class="gbtn" style="background:#eab308;color:#111" onclick="showDash()">⚡ በዋና አስተዳዳሪ በፍጥነት ግባ</button>
-    </div>
-    <div id="dashArea" style="display:none">
-      <div style="display:flex;justify-content:space-between;margin-bottom:8px"><strong style="color:#15803d">👋 እንኳን ደህና መጡ (Admin - የተመዘገቡ ሪፖርቶች ማህደር)</strong><button type="button" onclick="lockDash()" style="background:#dc2626;color:#fff;border:none;padding:4px 9px;border-radius:4px">🔒 ቆልፍ</button></div>
-      <select id="sec"><option>1. የመርሱ ዘርፍ</option><option>2. የመምህራን ሙያ ፍቃድና እድሳት ዘርፍ</option><option>3. የተማሪዎች ምዝገባና ፈተና ማደራጃ ዘርፍ</option><option>4. የአይሲቲ (ICT) ዘርፍ</option><option>5. የሰው ሀብት ስራ አመራር ቡድን</option><option>6. የሰው ሀብት አፈፃፀም ክትትል ግምገማ ቡድን</option><option>7. የሰው ሀብት ልማት ዘርፍ</option><option>8. የለውጥ ዘርፍ</option><option>9. የስነምግባር መከታተያ ዘርፍ</option></select>
-      <input type="text" id="dt" placeholder="የጉዳዩ ርዕስ..."><textarea id="db" rows="2" placeholder="ዝርዝር መልዕክት..."></textarea>
-      <button type="button" class="gbtn" onclick="svQuick(document.getElementById('sec').value,document.getElementById('dt').value,document.getElementById('db').value)">💾 መዝግብና አስቀምጥ</button>
-      <div id="dOut"></div>
-    </div>
+    <div id="loginArea"><h4 style="color:#0f3c68;margin-bottom:8px">🔐 የዞንና የወረዳዎች መግቢያ</h4><input type="text" id="u" value="admin"><input type="password" id="p" value="1234"><button type="button" class="gbtn" style="background:#0f3c68" onclick="doLogin()">ግባ (Login)</button><button type="button" class="gbtn" style="background:#eab308;color:#111" onclick="showDash()">⚡ በዋና አስተዳዳሪ በፍጥነት ግባ</button></div>
+    <div id="dashArea" style="display:none"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><strong style="color:#15803d">👋 እንኳን ደህና መጡ (Admin)</strong><button type="button" onclick="lockDash()" style="background:#dc2626;color:#fff;border:none;padding:4px 9px;border-radius:4px">🔒 ቆልፍ</button></div><select id="sec"><option>1. የመርሱ ዘርፍ</option><option>2. የመምህራን ሙያ ፍቃድና እድሳት ዘርፍ</option><option>3. የተማሪዎች ምዝገባና ፈተና ማደራጃ ዘርፍ</option><option>4. የአይሲቲ (ICT) ዘርፍ</option><option>5. የሰው ሀብት ስራ አመራር ቡድን</option><option>6. የሰው ሀብት አፈፃፀም ክትትል ግምገማ ቡድን</option><option>7. የሰው ሀብት ልማት ዘርፍ</option><option>8. የለውጥ ዘርፍ</option><option>9. የስነምግባር መከታተያ ዘርፍ</option></select><input type="text" id="dt" placeholder="የጉዳዩ ርዕስ..."><textarea id="db" rows="2" placeholder="ዝርዝር መልዕክት..."></textarea><button type="button" class="gbtn" onclick="svQuick(document.getElementById('sec').value,document.getElementById('dt').value,document.getElementById('db').value)">💾 መዝግብና አስቀምጥ</button><div id="dOut"></div></div>
     <div class="nrow"><button type="button" class="nbtn" style="background:#64748b" onclick="openBox('b-sec')">⬅ Back</button><button type="button" class="nbtn" style="background:#0f3c68" onclick="openBox('b-tum')">Next (ቅፅ ጡም/1) ➡</button></div>
   </div>
-
   <div id="b-tum" class="box">
     <h4 style="color:#0f3c68;margin-bottom:6px">🪪 ቅፅ ጡም/1 (የሰራተኞች የግል፣ አገልግሎትና ቤተሰብ ሁኔታ)</h4>
     <div class="sec-h" style="background:#e0f2fe;color:#0f3c68">ክፍል ሀ. የሰራተኛው የግል ሁኔታ</div>
@@ -141,16 +105,14 @@ input,select,textarea{width:100%;padding:9px;margin-bottom:8px;border:1px solid 
 
   <div id="b-hr" class="box">
     <h4 style="color:#0f3c68;margin-bottom:8px">📋 የሰራተኞች ምልመላና ዝውውር ሪፖርት</h4>
-    <input type="text" id="h1" placeholder="የተቋሙ / የሰራተኛው ስም...">
-    <textarea id="h2" rows="2" placeholder="ዝርዝር መረጃ..."></textarea>
+    <input type="text" id="h1" placeholder="የተቋሙ / የሰራተኛው ስም..."><textarea id="h2" rows="2" placeholder="ዝርዝር መረጃ..."></textarea>
     <button type="button" class="gbtn" onclick="svQuick('ምልመላና ዝውውር',document.getElementById('h1').value,document.getElementById('h2').value)">💾 መዝግብ</button>
     <div class="nrow"><button type="button" class="nbtn" style="background:#64748b" onclick="openBox('b-tum')">⬅ Back</button><button type="button" class="nbtn" style="background:#0f3c68" onclick="openBox('b-eth')">Next (ስነ-ምግባር) ➡</button></div>
   </div>
 
   <div id="b-eth" class="box">
     <h4 style="color:#0f3c68;margin-bottom:8px">⚖️ የስነ-ምግባርና አፈጻጸም ክትትል ሪፖርት</h4>
-    <input type="text" id="e1" placeholder="የሪፖርቱ ርዕስ...">
-    <textarea id="e2" rows="2" placeholder="ዝርዝር ማብራሪያ..."></textarea>
+    <input type="text" id="e1" placeholder="የሪፖርቱ ርዕስ..."><textarea id="e2" rows="2" placeholder="ዝርዝር ማብራሪያ..."></textarea>
     <button type="button" class="gbtn" onclick="svQuick('ስነ-ምግባር',document.getElementById('e1').value,document.getElementById('e2').value)">💾 መዝግብ</button>
     <div class="nrow"><button type="button" class="nbtn" style="background:#64748b" onclick="openBox('b-hr')">⬅ Back</button><button type="button" class="nbtn" style="background:#0f3c68" onclick="openBox('b-plan')">Next (የተማሪዎች ቅበላ) ➡</button></div>
   </div>
@@ -161,10 +123,7 @@ input,select,textarea{width:100%;padding:9px;margin-bottom:8px;border:1px solid 
     <input type="text" id="rw" placeholder="የወረዳ / የትምህርት ቤት ስም...">
     <div id="planWrap" class="tblw"></div>
     <div style="display:flex;gap:8px"><button type="button" class="gbtn" style="flex:1" onclick="savePlan()">💾 ሪፖርቱን መዝግብ</button><button type="button" class="cbtn" style="flex:1;margin-bottom:8px" onclick="dlPlanCSV()">📥 ወደ Excel (CSV) አውርድ</button></div>
-    <div class="saved-box">
-      <strong style="color:#15803d;font-size:.85rem">📂 የተመዘገቡ ሪፖርቶች ማህደር (Saved Reports)፦</strong>
-      <div id="savedPlanList"></div>
-    </div>
+    <div class="saved-box"><strong style="color:#15803d;font-size:.85rem">📂 የተመዘገቡ ሪፖርቶች ማህደር፦</strong><div id="savedPlanList"></div></div>
     <div class="nrow"><button type="button" class="nbtn" style="background:#64748b" onclick="openBox('b-eth')">⬅ Back</button><button type="button" class="nbtn" style="background:#0f3c68" onclick="openBox('b-g12')">Next (ትምህርት ቤቶች) ➡</button></div>
   </div>
 
@@ -172,21 +131,14 @@ input,select,textarea{width:100%;padding:9px;margin-bottom:8px;border:1px solid 
     <h4 style="color:#0f3c68;margin-bottom:6px">🏫 የሁሉም ትምህርት ቤቶች መመዝገቢያና ዝርዝር (ያልተገደበ)</h4>
     <div style="background:#f8fafc;padding:9px;border-radius:6px;border:1px solid #cbd5e1;margin-bottom:8px">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-        <input type="text" id="sc_code" placeholder="የት/ቤት ኮድ (Code)..." style="margin:0">
-        <input type="text" id="sc_name" placeholder="የት/ቤቱ ስም (School Name)..." style="margin:0">
+        <input type="text" id="sc_code" placeholder="የት/ቤት ኮድ..." style="margin:0"><input type="text" id="sc_name" placeholder="የት/ቤቱ ስም..." style="margin:0">
         <select id="sc_char" style="margin:0"><option value="Public">Public (የመንግስት)</option><option value="Private">Private (የግል)</option></select>
-        <input type="text" id="sc_type" placeholder="ደረጃ (1-8 / 9-12)..." style="margin:0">
-        <input type="text" id="sc_region" placeholder="ክልል (Region)..." style="margin:0">
-        <input type="text" id="sc_zone" placeholder="ዞን (Zone)..." style="margin:0">
-        <input type="text" id="sc_woreda" placeholder="ወረዳ (Woreda)..." style="margin:0">
+        <input type="text" id="sc_type" placeholder="ደረጃ (1-8 / 9-12)..." style="margin:0"><input type="text" id="sc_region" placeholder="ክልል..." style="margin:0"><input type="text" id="sc_zone" placeholder="ዞን..." style="margin:0"><input type="text" id="sc_woreda" placeholder="ወረዳ..." style="margin:0">
         <select id="sc_loc" style="margin:0"><option value="Rural">Rural (ገጠር)</option><option value="Urban">Urban (ከተማ)</option></select>
       </div>
       <button type="button" class="gbtn" style="margin-top:6px;margin-bottom:0" onclick="addSchoolRow()">💾 ትምህርት ቤቱን መዝግብ</button>
     </div>
-    <div style="display:flex;gap:6px;margin-bottom:6px">
-      <input type="text" id="wf" onkeyup="renderSch()" placeholder="🔍 በስም፣ በኮድ ወይም በወረዳ ይፈልጉ..." style="margin:0">
-      <button type="button" class="cbtn" onclick="dlSchCSV()">📥 Excel</button>
-    </div>
+    <div style="display:flex;gap:6px;margin-bottom:6px"><input type="text" id="wf" onkeyup="renderSch()" placeholder="🔍 በስም፣ በኮድ ወይም በወረዳ ይፈልጉ..." style="margin:0"><button type="button" class="cbtn" onclick="dlSchCSV()">📥 Excel</button></div>
     <div id="schWrap" class="tblw" style="max-height:240px"></div>
     <div class="nrow"><button type="button" class="nbtn" style="background:#64748b" onclick="openBox('b-plan')">⬅ Back</button><button type="button" class="nbtn" style="background:#0f3c68" onclick="openBox('b-sec')">Next (ሌሎች ዘርፎች) ➡</button></div>
   </div>
@@ -197,49 +149,23 @@ input,select,textarea{width:100%;padding:9px;margin-bottom:8px;border:1px solid 
     <input type="text" id="sOrg" placeholder="የወረዳ / የተቋሙ ስም...">
     <div id="sWrap" class="tblw"></div>
     <div style="display:flex;gap:8px"><button type="button" class="gbtn" style="flex:1" onclick="saveSecForm()">💾 ሪፖርቱን መዝግብ</button><button type="button" class="cbtn" style="flex:1;margin-bottom:8px" onclick="dlSecCSV()">📥 ወደ Excel (CSV) አውርድ</button></div>
-    <div class="saved-box">
-      <strong style="color:#15803d;font-size:.85rem">📂 የተመዘገቡ የዘርፍ ሪፖርቶች ማህደር (Saved Reports)፦</strong>
-      <div id="savedSecList"></div>
-    </div>
+    <div class="saved-box"><strong style="color:#15803d;font-size:.85rem">📂 የተመዘገቡ የዘርፍ ሪፖርቶች ማህደር፦</strong><div id="savedSecList"></div></div>
     <div class="nrow"><button type="button" class="nbtn" style="background:#64748b" onclick="openBox('b-g12')">⬅ Back</button><button type="button" class="nbtn" style="background:#0f3c68" onclick="openBox('b-admin')">Next (መግቢያ) ➡</button></div>
   </div>
 </div>
 
 <div class="wrap" style="margin-top:0">
   <div style="background:#fff;border-radius:10px;padding:15px;border-top:4px solid #15803d;box-shadow:0 3px 10px rgba(0,0,0,.08)">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <h4 style="color:#0f3c68">💬 የጋራ የመረጃ መለዋወጫና የሪፖርት ፋይል መላኪያ</h4>
-      <span style="background:#dcfce7;color:#15803d;font-size:.72rem;padding:3px 8px;border-radius:12px;font-weight:bold">● Live Portal</span>
-    </div>
-    <p style="font-size:.8rem;color:#475569;margin-bottom:10px">ሁሉም ተቋማትና ተገልጋዮች መረጃ እና ፋይሎችን (Excel, PDF, Word, Photo) እዚህ አብረው ያጋራሉ፤ መረጃውም በፖርታሉ ላይ ይቀመጣል።</p>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-      <input type="text" id="chatName" placeholder="ሙሉ ስምዎ / የተቋም ስም...">
-      <select id="chatSec">
-        <option value="🏛️ ሲቪል ሰርቪስ">🏛️ ሲቪል ሰርቪስ</option>
-        <option value="🎓 ትምህርት ዘርፍ">🎓 ትምህርት ዘርፍ</option>
-        <option value="🏛️ ኮሌጆች">🏛️ ኮሌጆች</option>
-        <option value="🏥 ጤና ጣቢያ">🏥 ጤና ጣቢያ</option>
-        <option value="🏢 ማዘጋጃ ቤት">🏢 ማዘጋጃ ቤት</option>
-        <option value="🌾 ግብርና ቢሮ">🌾 ግብርና ቢሮ</option>
-      </select>
-    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h4 style="color:#0f3c68">💬 የጋራ የመረጃ መለዋወጫና የሪፖርት ፋይል መላኪያ</h4><span style="background:#dcfce7;color:#15803d;font-size:.72rem;padding:3px 8px;border-radius:12px;font-weight:bold">● Live Portal</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input type="text" id="chatName" placeholder="ሙሉ ስምዎ / የተቋም ስም..."><select id="chatSec"><option>🏛️ ሲቪል ሰርቪስ</option><option>🎓 ትምህርት ዘርፍ</option><option>🏛️ ኮሌጆች</option><option>🏥 ጤና ጣቢያ</option><option>🏢 ማዘጋጃ ቤት</option><option>🌾 ግብርና ቢሮ</option></select></div>
     <textarea id="chatMsg" rows="2" placeholder="መልዕክትዎን ወይም የሪፖርቱን ማብራሪያ እዚህ ይጻፉ..."></textarea>
-    <div style="background:#f8fafc;padding:8px;border:1px dashed #94a3b8;border-radius:6px;margin-bottom:8px">
-      <small style="color:#0f3c68;font-weight:bold;display:block;margin-bottom:4px">📎 ፋይል አያይዝ (Excel, PDF, Word, ፎቶ)፦</small>
-      <input type="file" id="chatFile" style="margin:0;padding:4px;font-size:.8rem;border:none;background:transparent">
-    </div>
-    <div style="display:flex;gap:8px">
-      <button type="button" class="gbtn" style="flex:2;margin:0" onclick="postPublicMsg()">📤 መረጃውንና ፋይሉን አጋራ (Post)</button>
-      <button type="button" class="cbtn" style="flex:1" onclick="exportChatCSV()">📥 ወደ Excel</button>
-    </div>
+    <div style="background:#f8fafc;padding:8px;border:1px dashed #94a3b8;border-radius:6px;margin-bottom:8px"><small style="color:#0f3c68;font-weight:bold;display:block;margin-bottom:4px">📎 ፋይል አያይዝ (Excel, PDF, Word, ፎቶ)፦</small><input type="file" id="chatFile" style="margin:0;padding:4px;font-size:.8rem;border:none;background:transparent"></div>
+    <div style="display:flex;gap:8px"><button type="button" class="gbtn" style="flex:2;margin:0" onclick="postPublicMsg()">📤 መረጃውንና ፋይሉን አጋራ (Post)</button><button type="button" class="cbtn" style="flex:1" onclick="exportChatCSV()">📥 ወደ Excel</button></div>
     <div id="publicFeed" style="margin-top:14px;max-height:350px;overflow-y:auto;border-top:1px solid #e2e8f0;padding-top:10px"></div>
   </div>
-  <div style="text-align:center;padding:16px 10px;margin-top:12px;color:#64748b;font-size:.78rem;border-top:1px solid #cbd5e1">
-    <strong>© 2027 ካማሺ ዞን ዲጂታል ፖርታል — ሁሉም መብቶች የተጠበቁ ናቸው።</strong><br>
-    ይህንን ዘመናዊ ሶፍትዌር ለተቋምዎ ማሰራት ወይም መግዛት ከፈለጉ በቴሌግራም ያግኙን፦ <b style="color:#0f3c68">@EthioSmartStoreET</b>
-  </div>
+  <div style="text-align:center;padding:16px 10px;margin-top:12px;color:#64748b;font-size:.78rem;border-top:1px solid #cbd5e1"><strong>© 2027 ካማሺ ዞን ዲጂታል ፖርታል — ሁሉም መብቶች የተጠበቁ ናቸው።</strong><br>ይህንን ዘመናዊ ሶፍትዌር ለተቋምዎ ማሰራት ወይም መግዛት ከፈለጉ በቴሌግራም ያግኙን፦ <b style="color:#0f3c68">@EthioSmartStoreET</b></div>
 </div>
- <script>
+<script>
 var schList=JSON.parse(localStorage.getItem('Kamashi_All_Schools')||'[]');
 var lvls=["ክላስ 0 (O-Class)","ከ 1 - 5 ክፍል","ከ 6 - 8 ክፍል","ከ 9 - 12 ክፍል"],grps=["p","r","a","d"],dbObj=null,curKey="col";
 var secCfg={
@@ -363,7 +289,7 @@ function saveTum1(){
 function dlTumCSV(){
   var n=document.getElementById('tum_name').value.trim()||'Tum1';
   var csv='\uFEFFሙሉ ስም,ጾታ,የትውልድ ዘመን,የትውልድ ቦታ,እናት,TIN,Fayda,መስሪያ ቤት,ስራ መደብ,ደመወዝ,ቅጥር ቀን,ቀድሞ አገልግሎት,ጋብቻ,ትዳር አጋር,ጋብቻ ቀን,ልጆች\n';
- function changeLang(l){
+function changeLang(l){
   var d=dict[l]||dict.am;
   localStorage.setItem('Kamashi_Lang',l);
   document.querySelector('.hd strong').innerText=d.org;
@@ -388,5 +314,3 @@ if(savedL){document.getElementById('langSel').value=savedL;changeLang(savedL);}
 </script>
 </body>
 </html>
-
-
