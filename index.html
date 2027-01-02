@@ -176,17 +176,42 @@ var secCfg={
 };
 var req=indexedDB.open('KamashiDB3',1);
 req.onupgradeneeded=function(e){e.target.result.createObjectStore('p',{keyPath:'id'});};
-req.onsuccess=function(e){dbObj=e.target.result;showMsgs();};
+req.onsuccess=function(e){dbObj=e.target.result;showMsgs();renderSaved();};
 
+function changeLang(l){alert('ቋንቋ ተቀይሯል: '+l);}
 function setSec(s,el){document.querySelectorAll('.pill').forEach(function(p){p.classList.remove('act');});el.classList.add('act');document.querySelectorAll('.s-grp').forEach(function(g){g.style.display='none';});document.getElementById('g-'+s).style.display='grid';}
 function openBox(id){document.querySelectorAll('.box').forEach(function(b){b.style.display='none';});var el=document.getElementById(id);el.style.display='block';el.scrollIntoView({behavior:'smooth',block:'nearest'});}
 function doLogin(){if(document.getElementById('u').value.trim()==='admin'&&document.getElementById('p').value.trim()==='1234')showDash();else alert('ስህተት!');}
 function showDash(){document.getElementById('loginArea').style.display='none';document.getElementById('dashArea').style.display='block';showMsgs();}
 function lockDash(){document.getElementById('dashArea').style.display='none';document.getElementById('loginArea').style.display='block';}
 
+function svQuick(sec,t,b){
+  if(!t.trim()){alert('ርዕስ ያስገቡ!');return;}
+  var a=JSON.parse(localStorage.getItem('Kamashi_Msgs')||'[]');
+  a.unshift({sec:sec,t:t,b:b,d:new Date().toLocaleDateString()});
+  localStorage.setItem('Kamashi_Msgs',JSON.stringify(a));showMsgs();alert('✅ ተመዝግቧል!');
+}
+function delMsg(i){var a=JSON.parse(localStorage.getItem('Kamashi_Msgs')||'[]');a.splice(i,1);localStorage.setItem('Kamashi_Msgs',JSON.stringify(a));showMsgs();}
+function showMsgs(){
+  var a=JSON.parse(localStorage.getItem('Kamashi_Msgs')||'[]'),h='';
+  a.forEach(function(m,i){h+='<div class="itm"><button type="button" class="del" onclick="delMsg('+i+')">×</button><b>['+m.sec+'] '+m.t+'</b><br>'+m.b+' ('+m.d+')</div>';});
+  document.getElementById('dOut').innerHTML=h;
+}
+
+function saveTum1(){
+  var n=document.getElementById('tum_name').value.trim();if(!n){alert('ሙሉ ስም ያስገቡ!');return;}
+  var a=JSON.parse(localStorage.getItem('Kamashi_Tum1')||'[]');
+  a.unshift({n:n,sex:document.getElementById('tum_sex').value,dob:document.getElementById('tum_dob').value,pob:document.getElementById('tum_pob').value,m:document.getElementById('tum_mother').value,tin:document.getElementById('tum_tin').value,f:document.getElementById('tum_fayda').value,org:document.getElementById('tum_org').value,pos:document.getElementById('tum_pos').value,sal:document.getElementById('tum_sal').value,hd:document.getElementById('tum_hdate').value,mar:document.getElementById('tum_mar').value,sp:document.getElementById('tum_spouse').value,kd:document.getElementById('tum_kids').value});
+  localStorage.setItem('Kamashi_Tum1',JSON.stringify(a));renderSaved();alert('✅ ተመዝግቧል!');
+}
+function dlTumCSV(){
+  var a=JSON.parse(localStorage.getItem('Kamashi_Tum1')||'[]'),c='\uFEFFስም,ጾታ,ትውልድ,መስሪያ ቤት,የስራ መደብ,ደመወዝ,TIN\n';
+  a.forEach(function(x){c+='"'+x.n+'","'+x.sex+'","'+x.dob+'","'+x.org+'","'+x.pos+'","'+x.sal+'","'+x.tin+'"\n';});
+  dlCSV(c,'Tum1.csv');
+}
+
 function addSchoolRow(){
-  var n=document.getElementById('sc_name').value.trim();
-  if(!n){alert('የትምህርት ቤቱን ስም ያስገቡ!');return;}
+  var n=document.getElementById('sc_name').value.trim();if(!n){alert('የትምህርት ቤቱን ስም ያስገቡ!');return;}
   schList.unshift({c:document.getElementById('sc_code').value.trim()||'-',n:n,ch:document.getElementById('sc_char').value,t:document.getElementById('sc_type').value.trim()||'General',r:document.getElementById('sc_region').value.trim()||'-',z:document.getElementById('sc_zone').value.trim()||'-',w:document.getElementById('sc_woreda').value.trim()||'-',l:document.getElementById('sc_loc').value});
   localStorage.setItem('Kamashi_All_Schools',JSON.stringify(schList));
   ['sc_code','sc_name','sc_type','sc_region','sc_zone','sc_woreda'].forEach(function(id){document.getElementById(id).value='';});
@@ -198,119 +223,114 @@ function renderSch(){
   var h='<table border="1" style="width:100%;border-collapse:collapse;font-size:.73rem;text-align:center"><tr style="background:#0f3c68;color:#fff"><th>#</th><th>Code</th><th>School</th><th>Char</th><th>Level</th><th>Region</th><th>Zone</th><th>Woreda</th><th>Loc</th><th>×</th></tr>';
   schList.forEach(function(s,idx){
     if(!q||s.n.toLowerCase().indexOf(q)>-1||s.w.toLowerCase().indexOf(q)>-1||s.c.toLowerCase().indexOf(q)>-1){
-      i++;h+='<tr><td>'+i+'</td><td>'+s.c+'</td><td style="text-align:left"><b>'+s.n+'</b></td><td>'+s.ch+'</td><td>'+s.t+'</td><td>'+s.r+'</td><td>'+s.z+'</td><td>'+s.w+'</td><td>'+s.l+'</td><td><button type="button" onclick="delSchoolRow('+idx+')" style="background:#dc2626;color:#fff;border:none;padding:2px 5px">🗑️</button></td></tr>';
+      i++;h+='<tr><td>'+i+'</td><td>'+s.c+'</td><td style="text-align:left"><b>'+s.n+'</b></td><td>'+s.ch+'</td><td>'+s.t+'</td><td>'+s.r+'</td><td>'+s.z+'</td><td>'+s.w+'</td><td>'+s.l+'</td><td><button type="button" onclick="delSchoolRow('+idx+')" style="background:#dc2626;color:#fff;border:none;padding:2px 5px">×</button></td></tr>';
     }
   });
-  if(i===0)h+='<tr><td colspan="10" style="padding:10px;color:#64748b">እስካሁን የተመዘገበ ትምህርት ቤት የለም።</td></tr>';
   document.getElementById('schWrap').innerHTML=h+'</table>';
 }
+function dlSchCSV(){
+  var c='\uFEFFCode,School,Char,Level,Region,Zone,Woreda,Loc\n';
+  schList.forEach(function(s){c+='"'+s.c+'","'+s.n+'","'+s.ch+'","'+s.t+'","'+s.r+'","'+s.z+'","'+s.w+'","'+s.l+'"\n';});
+  dlCSV(c,'Schools.csv');
+}
 
-function buildTbl(w,pfx,rh,cols,rows,fn){
-  var bg=["#15803d","#0369a1","#1d4ed8","#b91c1c"],h='<table border="1" style="width:100%;border-collapse:collapse;font-size:.72rem;text-align:center"><tr style="color:#fff"><th rowspan="2" style="background:#0f3c68">'+rh+'</th>';
-  for(var c=0;c<4;c++)h+='<th colspan="4" style="background:'+bg[c]+'">'+cols[c]+'</th>';
-  h+='<th rowspan="2" style="background:#7e22ce;padding:4px">አፈጻጸም (%)</th></tr><tr style="background:#1e293b;color:#fff">';
-  for(var c=0;c<4;c++)h+='<th>ወ</th><th>ሴ</th><th>ድ</th><th style="background:#334155">%</th>';
+function initPlan(){
+  var h='<table border="1" style="width:100%;border-collapse:collapse;font-size:.73rem;text-align:center"><tr style="background:#0f3c68;color:#fff"><th rowspan="2">ደረጃ</th><th colspan="3">ዕቅድ</th><th colspan="3">የተመዘገቡ</th><th colspan="3">በመማር ላይ</th><th colspan="3">ያቋረጡ</th><th rowspan="2">%</th></tr><tr style="background:#1e40af;color:#fff">';
+  for(var k=0;k<4;k++)h+='<th>ወ</th><th>ሴ</th><th>ድ</th>';
   h+='</tr>';
-  for(var r=0;r<4;r++){
-    h+='<tr><td style="text-align:left;padding:4px"><b>'+rows[r]+'</b></td>';
-    for(var g=0;g<4;g++){
-      var k=grps[g];
-      h+='<td><input type="number" id="'+pfx+k+'m'+r+'" oninput="'+fn+'()" style="width:40px;padding:3px;margin:0;text-align:center"></td>';
-      h+='<td><input type="number" id="'+pfx+k+'f'+r+'" oninput="'+fn+'()" style="width:40px;padding:3px;margin:0;text-align:center"></td>';
-      h+='<td id="'+pfx+k+'t'+r+'" style="background:#e2e8f0;font-weight:bold;padding:3px">0</td>';
-      h+='<td id="'+pfx+k+'p'+r+'" style="background:#f1f5f9;color:#0f3c68;font-weight:bold;padding:3px">0%</td>';
-    }
-    h+='<td id="'+pfx+'pct'+r+'" style="background:#f3e8ff;color:#6b21a8;font-weight:bold;padding:4px">0%</td></tr>';
-  }
-  document.getElementById(w).innerHTML=h+'<tr id="'+pfx+'Tot" style="background:#fef08a;font-weight:bold"></tr></table>';
+  lvls.forEach(function(l,r){
+    h+='<tr><td style="text-align:left"><b>'+l+'</b></td>';
+    grps.forEach(function(g){h+='<td><input type="number" id="'+g+'m'+r+'" oninput="calcP()" style="width:36px;padding:2px;margin:0;text-align:center"></td><td><input type="number" id="'+g+'f'+r+'" oninput="calcP()" style="width:36px;padding:2px;margin:0;text-align:center"></td><td id="'+g+'t'+r+'" style="font-weight:bold">0</td>';});
+    h+='<td id="pct'+r+'" style="font-weight:bold;color:#15803d">0%</td></tr>';
+  });
+  h+='<tr id="pTot" style="background:#fef9c3;font-weight:bold"></tr></table>';
+  document.getElementById('planWrap').innerHTML=h;calcP();
 }
-
-function calcTbl(pfx){
+function calcP(){
   var tot={p:{m:0,f:0,t:0},r:{m:0,f:0,t:0},a:{m:0,f:0,t:0},d:{m:0,f:0,t:0}};
-  for(var r=0;r<4;r++){
-    for(var g=0;g<4;g++){var k=grps[g],m=+document.getElementById(pfx+k+'m'+r).value||0,f=+document.getElementById(pfx+k+'f'+r).value||0,t=m+f;document.getElementById(pfx+k+'t'+r).innerText=t;tot[k].m+=m;tot[k].f+=f;tot[k].t+=t;}
-    var pt=+document.getElementById(pfx+'pt'+r).innerText||0,rt=+document.getElementById(pfx+'rt'+r).innerText||0;
-    document.getElementById(pfx+'pct'+r).innerText=(pt>0?(rt/pt*100).toFixed(1):'0')+'%';
-  }
-  for(var r=0;r<4;r++){
-    for(var g=0;g<4;g++){
-      var k=grps[g],rowT=+document.getElementById(pfx+k+'t'+r).innerText||0,colT=tot[k].t;
-      document.getElementById(pfx+k+'p'+r).innerText=(colT>0?(rowT/colT*100).toFixed(1):'0')+'%';
-    }
-  }
-  var totPct=(tot.p.t>0?(tot.r.t/tot.p.t*100).toFixed(1):'0')+'%';
-  tot.pct=totPct;
-  var h='<td style="padding:5px">ጠቅላላ ድምር</td>';
-  for(var g=0;g<4;g++){var x=tot[grps[g]];h+='<td style="padding:5px">'+x.m+'</td><td style="padding:5px">'+x.f+'</td><td style="padding:5px">'+x.t+'</td><td style="padding:5px;background:#fde047">'+(x.t>0?'100%':'0%')+'</td>';}
-  h+='<td style="background:#e9d5ff;color:#581c87;padding:5px">'+totPct+'</td>';
-  document.getElementById(pfx+'Tot').innerHTML=h;return tot;
+  lvls.forEach(function(l,r){
+    grps.forEach(function(g){
+      var m=+document.getElementById(g+'m'+r).value||0,f=+document.getElementById(g+'f'+r).value||0,t=m+f;
+      document.getElementById(g+'t'+r).innerText=t;tot[g].m+=m;tot[g].f+=f;tot[g].t+=t;
+    });
+    var p=tot.p.t?Math.round((+document.getElementById('rt'+r).innerText/(+document.getElementById('pt'+r).innerText||1))*100):0;
+    document.getElementById('pct'+r).innerText=p+'%';
+  });
+  var tp=tot.p.t?Math.round((tot.r.t/tot.p.t)*100):0,row='<td>ድምር</td>';
+  grps.forEach(function(g){row+='<td>'+tot[g].m+'</td><td>'+tot[g].f+'</td><td>'+tot[g].t+'</td>';});
+  document.getElementById('pTot').innerHTML=row+'<td>'+tp+'%</td>';return tot;
 }
-
-function clearTblInputs(pfx,orgId,fn){
-  document.getElementById(orgId).value='';
-  for(var r=0;r<4;r++)for(var g=0;g<4;g++){var k=grps[g];document.getElementById(pfx+k+'m'+r).value='';document.getElementById(pfx+k+'f'+r).value='';}
-  window[fn]();
-}
-
-function initPlan(){buildTbl('planWrap','','የክፍል ደረጃ',["የምዝገባ ዕቅድ","የተመዘገቡ","በመማር ላይ ያሉ","ያቋረጡ"],lvls,'calcP');calcP();}
-function calcP(){return calcTbl('');}
-function openSecForm(k){curKey=k;var c=secCfg[k];document.getElementById('sTitle').innerText=c.t;buildTbl('sWrap','s_',c.rh,c.cols,c.rows,'calcS');calcS();openBox('b-sec');}
-function calcS(){return calcTbl('s_');}
-
 function savePlan(){
-  var w=document.getElementById('rw').value.trim()||'ካማሺ ዞን',t=calcP();
-  svQuick('📊 የተማሪዎች ቅበላ',w,'ዕቅድ: '+t.p.t+' | የተመዘገቡ: '+t.r.t+' ('+t.pct+') | በመማር ላይ: '+t.a.t+' | ያቋረጡ: '+t.d.t);
-  clearTblInputs('','rw','calcP');
+  var w=document.getElementById('rw').value.trim()||'ካማሺ',t=calcP(),a=JSON.parse(localStorage.getItem('Kamashi_Plans')||'[]');
+  a.unshift({w:w,p:t.p.t,r:t.r.t,d:new Date().toLocaleDateString()});localStorage.setItem('Kamashi_Plans',JSON.stringify(a));renderSaved();alert('✅ ተመዝግቧል!');
+}
+function dlPlanCSV(){
+  var c='\uFEFFደረጃ,ዕቅድ(ድ),የተመዘገቡ(ድ),በመማር ላይ(ድ),ያቋረጡ(ድ)\n';
+  lvls.forEach(function(l,r){c+='"'+l+'",'+document.getElementById('pt'+r).innerText+','+document.getElementById('rt'+r).innerText+','+document.getElementById('at'+r).innerText+','+document.getElementById('dt'+r).innerText+'\n';});
+  dlCSV(c,'Plan.csv');
+}
+
+function openSecForm(k){
+  curKey=k;var c=secCfg[k];document.getElementById('sTitle').innerText=c.t;
+  var h='<table border="1" style="width:100%;border-collapse:collapse;font-size:.73rem;text-align:center"><tr style="background:#0f3c68;color:#fff"><th rowspan="2">'+c.rh+'</th>';
+  c.cols.forEach(function(col){h+='<th colspan="3">'+col+'</th>';});
+  h+='<th rowspan="2">%</th></tr><tr style="background:#1e40af;color:#fff">';
+  for(var i=0;i<4;i++)h+='<th>ወ</th><th>ሴ</th><th>ድ</th>';
+  h+='</tr>';
+  c.rows.forEach(function(rw,r){
+    h+='<tr><td style="text-align:left"><b>'+rw+'</b></td>';
+    for(var g=0;g<4;g++)h+='<td><input type="number" id="sm_'+g+'_'+r+'" oninput="calcS()" style="width:36px;padding:2px;margin:0;text-align:center"></td><td><input type="number" id="sf_'+g+'_'+r+'" oninput="calcS()" style="width:36px;padding:2px;margin:0;text-align:center"></td><td id="st_'+g+'_'+r+'" style="font-weight:bold">0</td>';
+    h+='<td id="spct_'+r+'" style="font-weight:bold;color:#15803d">0%</td></tr>';
+  });
+  document.getElementById('sWrap').innerHTML=h+'</table>';openBox('b-sec');
+}
+function calcS(){
+  var c=secCfg[curKey];
+  c.rows.forEach(function(rw,r){
+    for(var g=0;g<4;g++){var m=+document.getElementById('sm_'+g+'_'+r).value||0,f=+document.getElementById('sf_'+g+'_'+r).value||0;document.getElementById('st_'+g+'_'+r).innerText=m+f;}
+    var p0=+document.getElementById('st_0_'+r).innerText,p1=+document.getElementById('st_1_'+r).innerText;
+    document.getElementById('spct_'+r).innerText=(p0?Math.round((p1/p0)*100):0)+'%';
+  });
 }
 function saveSecForm(){
-  var c=secCfg[curKey],w=document.getElementById('sOrg').value.trim()||'ካማሺ ዞን',t=calcS();
-  svQuick(c.t,w,c.cols[0]+': '+t.p.t+' | '+c.cols[1]+': '+t.r.t+' ('+t.pct+') | '+c.cols[2]+': '+t.a.t+' | '+c.cols[3]+': '+t.d.t);
-  clearTblInputs('s_','sOrg','calcS');
+  var org=document.getElementById('sOrg').value.trim()||'ተቋም',c=secCfg[curKey],a=JSON.parse(localStorage.getItem('Kamashi_Sec')||'[]');
+  a.unshift({sec:c.t,org:org,d:new Date().toLocaleDateString()});localStorage.setItem('Kamashi_Sec',JSON.stringify(a));renderSaved();alert('✅ ተመዝግቧል!');
+}
+function dlSecCSV(){
+  var c=secCfg[curKey],csv='\uFEFF'+c.rh+','+c.cols.join(',')+'\n';
+  c.rows.forEach(function(rw,r){csv+='"'+rw+'",'+document.getElementById('st_0_'+r).innerText+','+document.getElementById('st_1_'+r).innerText+','+document.getElementById('st_2_'+r).innerText+','+document.getElementById('st_3_'+r).innerText+'\n';});
+  dlCSV(csv,curKey+'.csv');
 }
 
-function mkCSV(pfx,rh,cols,rows,tot){
-  var csv='\uFEFF'+rh;for(var c=0;c<4;c++)csv+=','+cols[c]+'(ወ),'+cols[c]+'(ሴ),'+cols[c]+'(ድ),'+cols[c]+'(%)';csv+=',አፈጻጸም(%)\n';
-  for(var r=0;r<4;r++){
-    var row=['"'+rows[r]+'"'];
-    for(var g=0;g<4;g++){var k=grps[g];row.push(+document.getElementById(pfx+k+'m'+r).value||0,+document.getElementById(pfx+k+'f'+r).value||0,document.getElementById(pfx+k+'t'+r).innerText,document.getElementById(pfx+k+'p'+r).innerText);}
-    row.push(document.getElementById(pfx+'pct'+r).innerText);csv+=row.join(',')+'\n';
-  }
-  return csv+'"ጠቅላላ ድምር",'+tot.p.m+','+tot.p.f+','+tot.p.t+',100%,'+tot.r.m+','+tot.r.f+','+tot.r.t+',100%,'+tot.a.m+','+tot.a.f+','+tot.a.t+',100%,'+tot.d.m+','+tot.d.f+','+tot.d.t+',100%,'+tot.pct+'\n';
+function postPublicMsg(){
+  var n=document.getElementById('chatName').value.trim(),s=document.getElementById('chatSec').value,m=document.getElementById('chatMsg').value.trim(),fi=document.getElementById('chatFile');
+  if(!n||(!m&&!fi.files.length)){alert('ስምና መልዕክት ያስገቡ!');return;}
+  var sv=function(fn,fd){
+    var a=JSON.parse(localStorage.getItem('Kamashi_Chat')||'[]');
+    a.unshift({n:n,s:s,m:m,fn:fn,fd:fd,d:new Date().toLocaleString()});
+    localStorage.setItem('Kamashi_Chat',JSON.stringify(a));
+    document.getElementById('chatMsg').value='';fi.value='';renderChat();
+  };
+  if(fi.files.length){var r=new FileReader();r.onload=function(e){sv(fi.files[0].name,e.target.result);};r.readAsDataURL(fi.files[0]);}else sv('','');
 }
-function dlPlanCSV(){dlFile(mkCSV('','የክፍል ደረጃ',["የምዝገባ ዕቅድ","የተመዘገቡ","በመማር ላይ ያሉ","ያቋረጡ"],lvls,calcP()),'Yetemariwoch_Qibela.csv');}
-function dlSecCSV(){var c=secCfg[curKey];dlFile(mkCSV('s_',c.rh,c.cols,c.rows,calcS()),'Kamashi_'+curKey+'.csv');}
-function dlSchCSV(){var csv='\uFEFFCode,School,Char,Level,Region,Zone,Woreda,Loc\n';schList.forEach(function(s){csv+='"'+s.c+'","'+s.n+'","'+s.ch+'","'+s.t+'","'+s.r+'","'+s.z+'","'+s.w+'","'+s.l+'"\n';});dlFile(csv,'All_Schools.csv');}
-
-function saveTum1(){
-  var n=document.getElementById('tum_name').value.trim();if(!n){alert('የሰራተኛውን ስም ያስገቡ!');return;}
-  svQuick('🪪 ቅፅ ጡም/1',n,'ጾታ:'+document.getElementById('tum_sex').value+' | ትውልድ:'+document.getElementById('tum_dob').value+' | TIN:'+document.getElementById('tum_tin').value+' | Fayda:'+document.getElementById('tum_fayda').value+' | መ/ቤት:'+document.getElementById('tum_org').value);
-  ['tum_name','tum_sex','tum_dob','tum_pob','tum_mother','tum_tin','tum_fayda','tum_org','tum_pos','tum_sal','tum_hdate','tum_prev','tum_spouse','tum_mdate','tum_kids'].forEach(function(id){document.getElementById(id).value='';});
+function renderChat(){
+  var a=JSON.parse(localStorage.getItem('Kamashi_Chat')||'[]'),h='';
+  a.forEach(function(x){h+='<div class="itm"><b>'+x.n+'</b> ('+x.s+')<br>'+x.m+(x.fn?'<br><a href="'+x.fd+'" download="'+x.fn+'">📎 '+x.fn+'</a>':'')+'<br><small>'+x.d+'</small></div>';});
+  document.getElementById('publicFeed').innerHTML=h;
 }
-function dlTumCSV(){
-  var n=document.getElementById('tum_name').value.trim()||'Tum1';
-  var csv='\uFEFFሙሉ ስም,ጾታ,የትውልድ ዘመን,የትውልድ ቦታ,እናት,TIN,Fayda,መስሪያ ቤት,ስራ መደብ,ደመወዝ,ቅጥር ቀን,ቀድሞ አገልግሎት,ጋብቻ,ትዳር አጋር,ጋብቻ ቀን,ልጆች\n';
-function changeLang(l){
-  var d=dict[l]||dict.am;
-  localStorage.setItem('Kamashi_Lang',l);
-  document.querySelector('.hd strong').innerText=d.org;
-  document.querySelector('.hd small').innerText=d.sub;
-  document.querySelector('.hero h2').innerText=d.hero;
-  document.querySelector('.ybtn').innerText=d.btn;
-  document.querySelectorAll('.pill').forEach(function(el,idx){if(d.p[idx])el.innerText=d.p[idx];});
-  document.querySelectorAll('table th').forEach(function(th){
-    if(['ወ','M','Dh','ተባ','Lab','Att','Gon','Ade'].indexOf(th.innerText)>-1)th.innerText=d.m;
-    if(['ሴ','F','Du','ኣን','Dhed','Say','Mey','Mac','Men'].indexOf(th.innerText)>-1)th.innerText=d.f;
-    if(['ድ','T','Id','ድምር','Wad','Sitt','Xaph','Dmm'].indexOf(th.innerText)>-1)th.innerText=d.t;
-    if(th.innerText.indexOf('%')>-1 && th.innerText!=='%')th.innerText=d.perf;
-  });
-  ['pTot','s_Tot'].forEach(function(id){var r=document.getElementById(id);if(r&&r.firstChild)r.firstChild.innerText=d.tot;});
-  var ch=document.querySelector('.wrap:nth-of-type(2) h4');if(ch)ch.innerText=d.chat;
-  var pb=document.querySelector('button[onclick="postPublicMsg()"]');if(pb)pb.innerText=d.post;
+function exportChatCSV(){
+  var a=JSON.parse(localStorage.getItem('Kamashi_Chat')||'[]'),c='\uFEFFስም,ዘርፍ,መልዕክት,ፋይል,ቀን\n';
+  a.forEach(function(x){c+='"'+x.n+'","'+x.s+'","'+x.m+'","'+x.fn+'","'+x.d+'"\n';});
+  dlCSV(c,'Chat.csv');
 }
 
-renderSch();initPlan();renderPublicFeed();
-var savedL=localStorage.getItem('Kamashi_Lang');
-if(savedL){document.getElementById('langSel').value=savedL;changeLang(savedL);}
+function renderSaved(){
+  var t=JSON.parse(localStorage.getItem('Kamashi_Tum1')||'[]'),th='';t.forEach(function(x){th+='<div>• '+x.n+' ('+x.org+')</div>';});document.getElementById('saved_tum').innerHTML=th;
+  var p=JSON.parse(localStorage.getItem('Kamashi_Plans')||'[]'),ph='';p.forEach(function(x){ph+='<div>• '+x.w+': '+x.r+'/'+x.p+' ('+x.d+')</div>';});document.getElementById('savedPlanList').innerHTML=ph;
+  var s=JSON.parse(localStorage.getItem('Kamashi_Sec')||'[]'),sh='';s.forEach(function(x){sh+='<div>• '+x.sec+' - '+x.org+' ('+x.d+')</div>';});document.getElementById('savedSecList').innerHTML=sh;
+}
+function dlCSV(c,f){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/csv;charset=utf-8;'}));a.download=f;a.click();}
+initPlan();renderSch();renderChat();renderSaved();showMsgs();
 </script>
 </body>
 </html>
