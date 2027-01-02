@@ -37,7 +37,24 @@ input,select,textarea{width:100%;padding:9px;margin-bottom:8px;border:1px solid 
 <div class="top"><span>📍 ካማሺ ዞን ትምህርት፣ አቅም ግንባታና ሲቪል ሰርቪስ መምሪያ</span><span>ሰኞ - አርብ: 2:30 - 11:30</span></div>
 <div class="hd">
   <div><strong style="color:#0f3c68;font-size:1rem">🏛️ ካማሺ ዞን መምሪያ</strong><br><small style="color:#64748b">ዘመናዊ ባለብዙ ዘርፍ ዲጂታል ፖርታል</small></div>
-  <button type="button" class="mbtn" onclick="openBox('b-admin')">☰</button>
+  <div style="display:flex;gap:6px;align-items:center">
+    <select id="langSel" onchange="changeLang(this.value)" style="margin:0;padding:5px;font-size:.8rem;font-weight:bold;color:#0f3c68;width:auto">
+      <option value="am">🇪🇹 አማርኛ</option>
+      <option value="om">🇪🇹 Afaan Oromoo</option>
+      <option value="en">🇺🇸 English (USA)</option>
+      <option value="ti">🇪🇹 ትግርኛ</option>
+      <option value="gm">🇪🇹 ጉሙዝኛ (Gumuz)</option>
+      <option value="so">🇪🇹 Soomaali</option>
+      <option value="aa">🇪🇹 Qafar af</option>
+      <option value="sd">🇪🇹 Sidaamu Afoo</option>
+      <option value="wl">🇪🇹 Wolayttatto</option>
+      <option value="hd">🇪🇹 Hadiyyisa</option>
+      <option value="gr">🇪🇹 ጉራጊኛ</option>
+      <option value="ga">🇪🇹 Gamo</option>
+    </select>
+    <button type="button" class="mbtn" onclick="openBox('b-admin')">☰</button>
+  </div>
+
 </div>
 <div class="hero">
   <h2>ቀልጣፋ፣ ወረቀት አልባ እና ዘመናዊ ዲጂታል አገልግሎት ለሁሉም ተቋማት!</h2>
