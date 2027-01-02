@@ -261,18 +261,26 @@ function renderSch(){
   if(i===0)h+='<tr><td colspan="10" style="padding:10px;color:#64748b">እስካሁን የተመዘገበ ትምህርት ቤት የለም።</td></tr>';
   document.getElementById('schWrap').innerHTML=h+'</table>';
 }
-
 function buildTbl(w,pfx,rh,cols,rows,fn){
-  var bg=["#15803d","#0369a1","#1d4ed8","#b91c1c"],h='<table border="1" style="width:100%;border-collapse:collapse;font-size:.73rem;text-align:center"><tr style="color:#fff"><th rowspan="2" style="background:#0f3c68">'+rh+'</th>';
-  for(var c=0;c<4;c++)h+='<th colspan="3" style="background:'+bg[c]+'">'+cols[c]+'</th>';
-  h+='<th rowspan="2" style="background:#7e22ce;padding:4px">አፈጻጸም (%)</th></tr><tr style="background:#1e293b;color:#fff"><th>ወ</th><th>ሴ</th><th>ድ</th><th>ወ</th><th>ሴ</th><th>ድ</th><th>ወ</th><th>ሴ</th><th>ድ</th><th>ወ</th><th>ሴ</th><th>ድ</th></tr>';
+  var bg=["#15803d","#0369a1","#1d4ed8","#b91c1c"],h='<table border="1" style="width:100%;border-collapse:collapse;font-size:.72rem;text-align:center"><tr style="color:#fff"><th rowspan="2" style="background:#0f3c68">'+rh+'</th>';
+  for(var c=0;c<4;c++)h+='<th colspan="4" style="background:'+bg[c]+'">'+cols[c]+'</th>';
+  h+='<th rowspan="2" style="background:#7e22ce;padding:4px">አፈጻጸም (%)</th></tr><tr style="background:#1e293b;color:#fff">';
+  for(var c=0;c<4;c++)h+='<th>ወ</th><th>ሴ</th><th>ድ</th><th style="background:#334155">%</th>';
+  h+='</tr>';
   for(var r=0;r<4;r++){
     h+='<tr><td style="text-align:left;padding:4px"><b>'+rows[r]+'</b></td>';
-    for(var g=0;g<4;g++){var k=grps[g];h+='<td><input type="number" id="'+pfx+k+'m'+r+'" oninput="'+fn+'()" style="width:44px;padding:3px;margin:0;text-align:center"></td><td><input type="number" id="'+pfx+k+'f'+r+'" oninput="'+fn+'()" style="width:44px;padding:3px;margin:0;text-align:center"></td><td id="'+pfx+k+'t'+r+'" style="background:#e2e8f0;font-weight:bold;padding:4px">0</td>';}
+    for(var g=0;g<4;g++){
+      var k=grps[g];
+      h+='<td><input type="number" id="'+pfx+k+'m'+r+'" oninput="'+fn+'()" style="width:40px;padding:3px;margin:0;text-align:center"></td>';
+      h+='<td><input type="number" id="'+pfx+k+'f'+r+'" oninput="'+fn+'()" style="width:40px;padding:3px;margin:0;text-align:center"></td>';
+      h+='<td id="'+pfx+k+'t'+r+'" style="background:#e2e8f0;font-weight:bold;padding:3px">0</td>';
+      h+='<td id="'+pfx+k+'p'+r+'" style="background:#f1f5f9;color:#0f3c68;font-weight:bold;padding:3px">0%</td>';
+    }
     h+='<td id="'+pfx+'pct'+r+'" style="background:#f3e8ff;color:#6b21a8;font-weight:bold;padding:4px">0%</td></tr>';
   }
   document.getElementById(w).innerHTML=h+'<tr id="'+pfx+'Tot" style="background:#fef08a;font-weight:bold"></tr></table>';
 }
+
 function calcTbl(pfx){
   var tot={p:{m:0,f:0,t:0},r:{m:0,f:0,t:0},a:{m:0,f:0,t:0},d:{m:0,f:0,t:0}};
   for(var r=0;r<4;r++){
@@ -280,12 +288,24 @@ function calcTbl(pfx){
     var pt=+document.getElementById(pfx+'pt'+r).innerText||0,rt=+document.getElementById(pfx+'rt'+r).innerText||0;
     document.getElementById(pfx+'pct'+r).innerText=(pt>0?(rt/pt*100).toFixed(1):'0')+'%';
   }
+  for(var r=0;r<4;r++){
+    for(var g=0;g<4;g++){
+      var k=grps[g],rowT=+document.getElementById(pfx+k+'t'+r).innerText||0,colT=tot[k].t;
+      document.getElementById(pfx+k+'p'+r).innerText=(colT>0?(rowT/colT*100).toFixed(1):'0')+'%';
+    }
+  }
   var totPct=(tot.p.t>0?(tot.r.t/tot.p.t*100).toFixed(1):'0')+'%';
   tot.pct=totPct;
   var h='<td style="padding:5px">ጠቅላላ ድምር</td>';
-  for(var g=0;g<4;g++){var x=tot[grps[g]];h+='<td style="padding:5px">'+x.m+'</td><td style="padding:5px">'+x.f+'</td><td style="padding:5px">'+x.t+'</td>';}
+  for(var g=0;g<4;g++){var x=tot[grps[g]];h+='<td style="padding:5px">'+x.m+'</td><td style="padding:5px">'+x.f+'</td><td style="padding:5px">'+x.t+'</td><td style="padding:5px;background:#fde047">'+(x.t>0?'100%':'0%')+'</td>';}
   h+='<td style="background:#e9d5ff;color:#581c87;padding:5px">'+totPct+'</td>';
   document.getElementById(pfx+'Tot').innerHTML=h;return tot;
+}
+
+function clearTblInputs(pfx,orgId,fn){
+  document.getElementById(orgId).value='';
+  for(var r=0;r<4;r++)for(var g=0;g<4;g++){var k=grps[g];document.getElementById(pfx+k+'m'+r).value='';document.getElementById(pfx+k+'f'+r).value='';}
+  window[fn]();
 }
 
 function initPlan(){buildTbl('planWrap','','የክፍል ደረጃ',["የምዝገባ ዕቅድ","የተመዘገቡ","በመማር ላይ ያሉ","ያቋረጡ"],lvls,'calcP');calcP();}
@@ -296,16 +316,22 @@ function calcS(){return calcTbl('s_');}
 function savePlan(){
   var w=document.getElementById('rw').value.trim()||'ካማሺ ዞን',t=calcP();
   svQuick('📊 የተማሪዎች ቅበላ',w,'ዕቅድ: '+t.p.t+' | የተመዘገቡ: '+t.r.t+' ('+t.pct+') | በመማር ላይ: '+t.a.t+' | ያቋረጡ: '+t.d.t);
+  clearTblInputs('','rw','calcP');
 }
 function saveSecForm(){
   var c=secCfg[curKey],w=document.getElementById('sOrg').value.trim()||'ካማሺ ዞን',t=calcS();
   svQuick(c.t,w,c.cols[0]+': '+t.p.t+' | '+c.cols[1]+': '+t.r.t+' ('+t.pct+') | '+c.cols[2]+': '+t.a.t+' | '+c.cols[3]+': '+t.d.t);
+  clearTblInputs('s_','sOrg','calcS');
 }
 
 function mkCSV(pfx,rh,cols,rows,tot){
-  var csv='\uFEFF'+rh;for(var c=0;c<4;c++)csv+=','+cols[c]+'(ወ),'+cols[c]+'(ሴ),'+cols[c]+'(ድ)';csv+=',አፈጻጸም(%)\n';
-  for(var r=0;r<4;r++){var row=['"'+rows[r]+'"'];for(var g=0;g<4;g++){var k=grps[g];row.push(+document.getElementById(pfx+k+'m'+r).value||0,+document.getElementById(pfx+k+'f'+r).value||0,document.getElementById(pfx+k+'t'+r).innerText);}row.push(document.getElementById(pfx+'pct'+r).innerText);csv+=row.join(',')+'\n';}
-  return csv+'"ጠቅላላ ድምር",'+tot.p.m+','+tot.p.f+','+tot.p.t+','+tot.r.m+','+tot.r.f+','+tot.r.t+','+tot.a.m+','+tot.a.f+','+tot.a.t+','+tot.d.m+','+tot.d.f+','+tot.d.t+','+tot.pct+'\n';
+  var csv='\uFEFF'+rh;for(var c=0;c<4;c++)csv+=','+cols[c]+'(ወ),'+cols[c]+'(ሴ),'+cols[c]+'(ድ),'+cols[c]+'(%)';csv+=',አፈጻጸም(%)\n';
+  for(var r=0;r<4;r++){
+    var row=['"'+rows[r]+'"'];
+    for(var g=0;g<4;g++){var k=grps[g];row.push(+document.getElementById(pfx+k+'m'+r).value||0,+document.getElementById(pfx+k+'f'+r).value||0,document.getElementById(pfx+k+'t'+r).innerText,document.getElementById(pfx+k+'p'+r).innerText);}
+    row.push(document.getElementById(pfx+'pct'+r).innerText);csv+=row.join(',')+'\n';
+  }
+  return csv+'"ጠቅላላ ድምር",'+tot.p.m+','+tot.p.f+','+tot.p.t+',100%,'+tot.r.m+','+tot.r.f+','+tot.r.t+',100%,'+tot.a.m+','+tot.a.f+','+tot.a.t+',100%,'+tot.d.m+','+tot.d.f+','+tot.d.t+',100%,'+tot.pct+'\n';
 }
 function dlPlanCSV(){dlFile(mkCSV('','የክፍል ደረጃ',["የምዝገባ ዕቅድ","የተመዘገቡ","በመማር ላይ ያሉ","ያቋረጡ"],lvls,calcP()),'Yetemariwoch_Qibela.csv');}
 function dlSecCSV(){var c=secCfg[curKey];dlFile(mkCSV('s_',c.rh,c.cols,c.rows,calcS()),'Kamashi_'+curKey+'.csv');}
@@ -314,6 +340,7 @@ function dlSchCSV(){var csv='\uFEFFCode,School,Char,Level,Region,Zone,Woreda,Loc
 function saveTum1(){
   var n=document.getElementById('tum_name').value.trim();if(!n){alert('የሰራተኛውን ስም ያስገቡ!');return;}
   svQuick('🪪 ቅፅ ጡም/1',n,'ጾታ:'+document.getElementById('tum_sex').value+' | ትውልድ:'+document.getElementById('tum_dob').value+' | TIN:'+document.getElementById('tum_tin').value+' | Fayda:'+document.getElementById('tum_fayda').value+' | መ/ቤት:'+document.getElementById('tum_org').value);
+  ['tum_name','tum_sex','tum_dob','tum_pob','tum_mother','tum_tin','tum_fayda','tum_org','tum_pos','tum_sal','tum_hdate','tum_prev','tum_spouse','tum_mdate','tum_kids'].forEach(function(id){document.getElementById(id).value='';});
 }
 function dlTumCSV(){
   var n=document.getElementById('tum_name').value.trim()||'Tum1';
@@ -327,18 +354,19 @@ function svQuick(sec,dt,db){
   if(!dt.trim()&&!db.trim()){alert('መረጃ ያስገቡ!');return;}
   var now=new Date(),tm=now.toLocaleDateString()+' '+now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
   var tx=dbObj.transaction(['p'],'readwrite');tx.objectStore('p').add({id:Date.now(),cat:'d',sec:sec,dt:dt||'ያለ ርዕስ',db:db,t:tm});
-  tx.oncomplete=function(){alert('✅ ሪፖርቱ በማህደር ውስጥ ተመዝግቧል!');showMsgs();};
+  tx.oncomplete=function(){alert('✅ ሪፖርቱ በማህደር ውስጥ ተመዝግቧል! ቅጹም ለቀጣይ ምዝገባ ጸድቷል።');showMsgs();};
 }
 function showMsgs(){
   if(!dbObj)return;
-  var out=document.getElementById('dOut'),pBox=document.getElementById('savedPlanList'),sBox=document.getElementById('savedSecList');
-  if(out)out.innerHTML='';if(pBox)pBox.innerHTML='';if(sBox)sBox.innerHTML='';
+  var out=document.getElementById('dOut'),pBox=document.getElementById('savedPlanList'),sBox=document.getElementById('savedSecList'),tBox=document.getElementById('saved_tum');
+  if(out)out.innerHTML='';if(pBox)pBox.innerHTML='';if(sBox)sBox.innerHTML='';if(tBox)tBox.innerHTML='';
   dbObj.transaction(['p'],'readonly').objectStore('p').openCursor(null,'prev').onsuccess=function(e){
     var cur=e.target.result;if(!cur)return;
     var p=cur.value;
     var html='<div class="itm"><button class="del" onclick="delM('+p.id+')">🗑️</button><small><b>'+p.sec+'</b> • '+(p.t||'')+'</small><h4>'+p.dt+'</h4><p>'+p.db+'</p></div>';
     if(out)out.innerHTML+=html;
     if(pBox && p.sec.indexOf('ቅበላ')>-1)pBox.innerHTML+=html;
+    if(tBox && p.sec.indexOf('ጡም')>-1)tBox.innerHTML+=html;
     if(sBox && p.sec.indexOf('ቅበላ')===-1 && p.sec.indexOf('ጡም')===-1)sBox.innerHTML+=html;
     cur.continue();
   };
@@ -371,7 +399,8 @@ function renderPublicFeed(){
   var h='';
   sharedPosts.forEach(function(p){
     var fLink=p.fname?'<div style="margin-top:6px"><a href="'+p.fdata+'" download="'+p.fname+'" style="display:inline-block;background:#e0f2fe;color:#0369a1;padding:4px 9px;border-radius:5px;font-size:.78rem;font-weight:bold;text-decoration:none;border:1px solid #bae6fd">📎 '+p.fname+' (አውርድ)</a></div>':'';
-    h+='<div style="background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0f3c68;border-radius:6px;padding:10px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:.75rem;color:#475569;margin-bottom:4px"><span><b style="color:#0f3c68">'+p.name+'</b> • '+p.sec+'</span><span>'+p.time+'</span></div><p style="font-size:.85rem;color:#1e293b;white-space:pre-wrap">'+p.msg+'</p>'+fLink+'</div>';
+
+        h+='<div style="background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0f3c68;border-radius:6px;padding:10px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:.75rem;color:#475569;margin-bottom:4px"><span><b style="color:#0f3c68">'+p.name+'</b> • '+p.sec+'</span><span>'+p.time+'</span></div><p style="font-size:.85rem;color:#1e293b;white-space:pre-wrap">'+p.msg+'</p>'+fLink+'</div>';
   });
   box.innerHTML=h;
 }
