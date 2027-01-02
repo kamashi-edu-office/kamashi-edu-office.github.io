@@ -54,7 +54,6 @@ input,select,textarea{width:100%;padding:9px;margin-bottom:8px;border:1px solid 
     </select>
     <button type="button" class="mbtn" onclick="openBox('b-admin')">☰</button>
   </div>
-
 </div>
 <div class="hero">
   <h2>ቀልጣፋ፣ ወረቀት አልባ እና ዘመናዊ ዲጂታል አገልግሎት ለሁሉም ተቋማት!</h2>
@@ -135,7 +134,9 @@ input,select,textarea{width:100%;padding:9px;margin-bottom:8px;border:1px solid 
     <input type="text" id="tum_spouse" placeholder="13. የትዳር አጋር ሙሉ ስም...">
     <input type="text" id="tum_mdate" placeholder="14. ጋብቻ የተፈጸመበት ቀን...">
     <textarea id="tum_kids" rows="2" placeholder="15. የልጆች ዝርዝር (ሙሉ ስም፣ ጾታ እና የትውልድ ዘመን)..."></textarea>
-     <div class="nrow"><button type="button" class="nbtn" style="background:#64748b" onclick="openBox('b-admin')">⬅ Back</button><button type="button" class="nbtn" style="background:#0f3c68" onclick="openBox('b-hr')">Next (ምልመላ) ➡</button></div>
+    <div style="display:flex;gap:8px"><button type="button" class="gbtn" style="flex:1" onclick="saveTum1()">💾 ቅፅ ጡም/1 መዝግብ</button><button type="button" class="cbtn" style="flex:1;margin-bottom:8px" onclick="dlTumCSV()">📥 Excel</button></div>
+    <div id="saved_tum" class="saved-box"></div>
+    <div class="nrow"><button type="button" class="nbtn" style="background:#64748b" onclick="openBox('b-admin')">⬅ Back</button><button type="button" class="nbtn" style="background:#0f3c68" onclick="openBox('b-hr')">Next (ምልመላ) ➡</button></div>
   </div>
 
   <div id="b-hr" class="box">
@@ -238,7 +239,6 @@ input,select,textarea{width:100%;padding:9px;margin-bottom:8px;border:1px solid 
     ይህንን ዘመናዊ ሶፍትዌር ለተቋምዎ ማሰራት ወይም መግዛት ከፈለጉ በቴሌግራም ያግኙን፦ <b style="color:#0f3c68">@EthioSmartStoreET</b>
   </div>
 </div>
-   <div style="display:flex;gap:8px"><button type="button" class="gbtn" style="flex:1" onclick="saveTum1()">💾 ቅፅ ጡም/1 መዝግብ</button><button type="button" class="cbtn" style="flex:1;margin-bottom:8px" onclick="dlTumCSV()">📥 Excel</button></div>
 <script>
 var schList=JSON.parse(localStorage.getItem('Kamashi_All_Schools')||'[]');
 var lvls=["ክላስ 0 (O-Class)","ከ 1 - 5 ክፍል","ከ 6 - 8 ክፍል","ከ 9 - 12 ክፍል"],grps=["p","r","a","d"],dbObj=null,curKey="col";
@@ -278,6 +278,7 @@ function renderSch(){
   if(i===0)h+='<tr><td colspan="10" style="padding:10px;color:#64748b">እስካሁን የተመዘገበ ትምህርት ቤት የለም።</td></tr>';
   document.getElementById('schWrap').innerHTML=h+'</table>';
 }
+
 function buildTbl(w,pfx,rh,cols,rows,fn){
   var bg=["#15803d","#0369a1","#1d4ed8","#b91c1c"],h='<table border="1" style="width:100%;border-collapse:collapse;font-size:.72rem;text-align:center"><tr style="color:#fff"><th rowspan="2" style="background:#0f3c68">'+rh+'</th>';
   for(var c=0;c<4;c++)h+='<th colspan="4" style="background:'+bg[c]+'">'+cols[c]+'</th>';
@@ -362,6 +363,9 @@ function saveTum1(){
 function dlTumCSV(){
   var n=document.getElementById('tum_name').value.trim()||'Tum1';
   var csv='\uFEFFሙሉ ስም,ጾታ,የትውልድ ዘመን,የትውልድ ቦታ,እናት,TIN,Fayda,መስሪያ ቤት,ስራ መደብ,ደመወዝ,ቅጥር ቀን,ቀድሞ አገልግሎት,ጋብቻ,ትዳር አጋር,ጋብቻ ቀን,ልጆች\n';
+function dlTumCSV(){
+  var n=document.getElementById('tum_name').value.trim()||'Tum1';
+  var csv='\uFEFFሙሉ ስም,ጾታ,የትውልድ ዘመን,የትውልድ ቦታ,እናት,TIN,Fayda,መስሪያ ቤት,ስራ መደብ,ደመወዝ,ቅጥር ቀን,ቀድሞ አገልግሎት,ጋብቻ,ትዳር አጋር,ጋብቻ ቀን,ልጆች\n';
   var row=['tum_name','tum_sex','tum_dob','tum_pob','tum_mother','tum_tin','tum_fayda','tum_org','tum_pos','tum_sal','tum_hdate','tum_prev','tum_mar','tum_spouse','tum_mdate','tum_kids'].map(function(id){return '"'+(document.getElementById(id).value||'').replace(/"/g,'""')+'"';}).join(',');
   dlFile(csv+row+'\n','Qits_Tum1_'+n+'.csv');
 }
@@ -394,7 +398,7 @@ var sharedPosts=JSON.parse(localStorage.getItem('Kamashi_Shared_Wall')||'[]');
 function postPublicMsg(){
   var name=document.getElementById('chatName').value.trim(),sec=document.getElementById('chatSec').value,msg=document.getElementById('chatMsg').value.trim();
   var fileInp=document.getElementById('chatFile'),file=fileInp&&fileInp.files?fileInp.files[0]:null;
-  if(!name||(!msg&&!file)){alert('እባክዎ ስምዎን እና መልዕክት ወይም ፋይል ያስገቡ!');return;}
+  if(!name||(!msg&&!file)){alert('ስምዎን እና መልዕክት ወይም ፋይል ያስገቡ!');return;}
   var now=new Date(),timeStr=now.toLocaleDateString()+' '+now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
   if(file){
     if(file.size>2500000){alert('ፋይሉ ከ2.5MB መብለጥ የለበትም!');return;}
@@ -416,8 +420,7 @@ function renderPublicFeed(){
   var h='';
   sharedPosts.forEach(function(p){
     var fLink=p.fname?'<div style="margin-top:6px"><a href="'+p.fdata+'" download="'+p.fname+'" style="display:inline-block;background:#e0f2fe;color:#0369a1;padding:4px 9px;border-radius:5px;font-size:.78rem;font-weight:bold;text-decoration:none;border:1px solid #bae6fd">📎 '+p.fname+' (አውርድ)</a></div>':'';
-
-        h+='<div style="background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0f3c68;border-radius:6px;padding:10px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:.75rem;color:#475569;margin-bottom:4px"><span><b style="color:#0f3c68">'+p.name+'</b> • '+p.sec+'</span><span>'+p.time+'</span></div><p style="font-size:.85rem;color:#1e293b;white-space:pre-wrap">'+p.msg+'</p>'+fLink+'</div>';
+    h+='<div style="background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0f3c68;border-radius:6px;padding:10px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:.75rem;color:#475569;margin-bottom:4px"><span><b style="color:#0f3c68">'+p.name+'</b> • '+p.sec+'</span><span>'+p.time+'</span></div><p style="font-size:.85rem;color:#1e293b;white-space:pre-wrap">'+p.msg+'</p>'+fLink+'</div>';
   });
   box.innerHTML=h;
 }
@@ -427,7 +430,43 @@ function exportChatCSV(){
   dlFile(csv,'Portal_Messages.csv');
 }
 
+var dict={
+  am:{org:"🏛️ ካማሺ ዞን መምሪያ",sub:"ዘመናዊ ባለብዙ ዘርፍ ዲጂታል ፖርታል",hero:"ቀልጣፋ፣ ወረቀት አልባ እና ዘመናዊ ዲጂታል አገልግሎት ለሁሉም ተቋማት!",btn:"ዘርፍዎን ይምረጡ",p:["🏛️ ሲቪል ሰርቪስ","🎓 ትምህርት (1ኛ-12ኛ)","🏛️ ኮሌጆች","🏥 ጤና ጣቢያ","🏢 ማዘጋጃ ቤት","🌾 ግብርና ቢሮ"],m:"ወ",f:"ሴ",t:"ድ",tot:"ጠቅላላ ድምር",perf:"አፈጻጸም (%)",chat:"💬 የጋራ የመረጃ መለዋወጫና የሪፖርት ፋይል መላኪያ",post:"📤 መረጃውንና ፋይሉን አጋራ (Post)"},
+  om:{org:"🏛️ Waajjira Godina Kamaashii",sub:"Poortaalii Diijitaalaa Ammayyaa",hero:"Tajaajila Diijitaalaa Saffisaa, Waraqaa Maleessaa fi Ammayyaa Dhaabbilee Hundaaf!",btn:"Damee Keessan Filadhaa",p:["🏛️ Siiviil Sarviisii","🎓 Barnoota (1ffaa-12ffaa)","🏛️ Koolleejjota","🏥 Buufata Fayyaa","🏢 Mana Qopheessaa","🌾 Biiroo Qonnaa"],m:"Dh",f:"Du",t:"Id",tot:"Ida'ama Waliigalaa",perf:"Raawwii (%)",chat:"💬 Waltajjii Waljijjiirraa Odeeffannoo fi Faayilii",post:"📤 Odeeffannoo Ergi (Post)"},
+  en:{org:"🏛️ Kamashi Zone Department",sub:"Modern Multi-Sector Digital Portal",hero:"Fast, Paperless, and Modern Digital Services for All Institutions!",btn:"Select Your Sector",p:["🏛️ Civil Service","🎓 Education (1-12)","🏛️ Colleges","🏥 Health Center","🏢 Municipality","🌾 Agriculture Office"],m:"M",f:"F",t:"T",tot:"Grand Total",perf:"Perf (%)",chat:"💬 Shared Information & File Exchange Portal",post:"📤 Share Info & File (Post)"},
+  ti:{org:"🏛️ ቤት ፅሕፈት ዞባ ካማሺ",sub:"ዘመናዊ ዲጂታል ፖርታል",hero:"ቅልጡፍ፣ ወረቐት ኣልቦን ዘመናዊን ዲጂታል ኣገልግሎት ንኹሎም ትካላት!",btn:"ዓውድኹም ምረፁ",p:["🏛️ ሲቪል ሰርቪስ","🎓 ትምህርቲ (1ይ-12ይ)","🏛️ ኮሌጃት","🏥 ጥዕና ጣብያ","🏢 ምምሕዳር ከተማ","🌾 ቢሮ ሕርሻ"],m:"ተባ",f:"ኣን",t:"ድምር",tot:"ጠቕላላ ድምር",perf:"ኣፈፃፅማ (%)",chat:"💬 ናይ ሓባር ሓበሬታን ፋይልን መለዋወጢ",post:"📤 ሓበሬታ ኣካፍል (Post)"},
+  gm:{org:"🏛️ ካማሺ ዞን ቢሮ (Gumuz)",sub:"ዳጋ ዲጂታል ፖርታል",hero:"ኤልሳ ዲጂታል አገልግሎት ኤምባ ባጋ ኩላ ተቋማት!",btn:"ዘርፍ ካጋ ሜጫ",p:["🏛️ ሲቪል ሰርቪስ","🎓 ትምህርት (1-12)","🏛️ ኮሌጆች","🏥 ጤና ጣቢያ","🏢 ማዘጋጃ ቤት","🌾 ግብርና ቢሮ"],m:"ወ",f:"ሴ",t:"ድ",tot:"ኩላ ድምር",perf:"አፈጻጸም (%)",chat:"💬 ባጋ ኩላ መረጃ መለዋወጫ",post:"📤 መረጃ ላክ (Post)"},
+  so:{org:"🏛️ Xafiiska Gobolka Kamashi",sub:"Barta Dijitaalka ee Casriga ah",hero:"Adeeg Dijitaal ah oo Degdeg ah oo aan Waraaqo Lahayn!",btn:"Dooro Qaybtaada",p:["🏛️ Shaqaalaha Dawladda","🎓 Waxbarashada","🏛️ Kulliyadaha","🏥 Xarunta Caafimaadka","🏢 Dawladda Hoose","🌾 Xafiiska Beeraha"],m:"Lab",f:"Dhed",t:"Wad",tot:"Wadarta Guud",perf:"Waxqabad (%)",chat:"💬 Madasha Wadaagga Xogta iyo Faylasha",post:"📤 La Wadaag Xogta (Post)"},
+  aa:{org:"🏛️ Kamashi Rakaakayih Kutbe",sub:"Casri Dijitaal Poortaal",hero:"Sissik Dijitaal Ayfaaf Inkiimih Daddosuh!",btn:"Isi Exxa Doorit",p:["🏛️ Siiviil Sarviis","🎓 Baritto (1-12)","🏛️ Kolleejitte","🏥 Qaafiyat Buura","🏢 Magaala Xiinisso","🌾 Buqre Kutbe"],m:"Lab",f:"Say",t:"Sitt",tot:"Inkih Sittat",perf:"Abnisso (%)",chat:"💬 Sittallih Oyti Korossuh Arooca",post:"📤 Oyti Rub (Post)"},
+  sd:{org:"🏛️ Kamaashi Zoone Biiro",sub:"Yannate Dijitaale Poortaale",hero:"Rahamino, Waraqatu Hoogino Dijitaale Owaante!",btn:"Handaakki Doori",p:["🏛️ Siiviil Sarviise","🎓 Rosu (1-12)","🏛️ Kolleejjuwa","🏥 Fayyimmate Xaawiya","🏢 Quchumu Mini","🌾 Baatto Loosu Biiro"],m:"Lab",f:"Mey",t:"Xaph",tot:"Xaphoomu Gumulo",perf:"Gumulsho (%)",chat:"💬 Gutu Mashalaqqe Soorraancho",post:"📤 Mashalaqqe Soorri (Post)"},
+  wl:{org:"🏛️ Kamaashi Zoone Biiruwaa",sub:"Haahissaa Dijitaale Poortaaliyaa",hero:"Eesuwanne Woraqati Baynna Dijitaale Oosuwaa!",btn:"Ne Zaarppaa Doora",p:["🏛️ Siiviil Sarviisiyaa","🎓 Timirttiyaa (1-12)","🏛️ Kolleejjiyaa","🏥 Payyatettaa Xaabiyaa","🏢 Katamaa Ooso Keettaa","🌾 Goshshaa Biiruwaa"],m:"Att",f:"Mac",t:"Dmm",tot:"Muleera Dmm",perf:"Poluwaa (%)",chat:"💬 Issippe Oduwaa Laammiyoosan",post:"📤 Oduwaa Yedda (Post)"},
+  hd:{org:"🏛️ Kamaashi Zoone Biiro",sub:"Haareech Dijitaale Poortaala",hero:"Maccishshaa Waraqati Be'e Dijitaale Oogato!",btn:"Ki'n Zaarffa Doorre",p:["🏛️ Siiviil Sarviisa","🎓 Losano (1-12)","🏛️ Kolleejjuwwa","🏥 Fayya'oom Xaabiyya","🏢 Beero Mine","🌾 Abuullaan Biiro"],m:"Gon",f:"Men",t:"Xaph",tot:"Hundam Xaph",perf:"Baxxo (%)",chat:"💬 Mattoom Odeessaa La'mmancho",post:"📤 Odeessaa La'mme (Post)"},
+  gr:{org:"🏛️ የካማሺ ዞን ቢሮ (ጉራጊኛ)",sub:"ዘመናዊ ዲጂታል ፖርታል",hero:"ፈጣን ባወረቀት አልባ ዲጂታል አገልግሎት!",btn:"ዘርፍዎ ይምረጡ",p:["🏛️ ሲቪል ሰርቪስ","🎓 ትምህርት (1-12)","🏛️ ኮሌጆች","🏥 ጤና ጣቢያ","🏢 ማዘጋጃ ቤት","🌾 ግብርና ቢሮ"],m:"ወ",f:"ሴ",t:"ድ",tot:"ጠቅላላ ድምር",perf:"አፈጻጸም (%)",chat:"💬 የጋራ መረጃ መለዋወጫ",post:"📤 መረጃ አጋራ (Post)"},
+  ga:{org:"🏛️ Kamaashi Zoone Biiro",sub:"Ooratha Dijitaale Poortaale",hero:"Eesuwaanne Woraqati Baynna Dijitaale Ooso!",btn:"Ne Zaarppaa Doora",p:["🏛️ Siiviil Sarviise","🎓 Timirtte (1-12)","🏛️ Kolleejje","🏥 Payyatetta Xaabiya","🏢 Katama Keetta","🌾 Goshsha Biiro"],m:"Ade",f:"Mac",t:"Dmm",tot:"Mule Dmm",perf:"Poluwa (%)",chat:"💬 Issippe Oduwa Laammiyoosa",post:"📤 Oduwa Yedda (Post)"}
+};
+
+function changeLang(l){
+  var d=dict[l]||dict.am;
+  localStorage.setItem('Kamashi_Lang',l);
+  document.querySelector('.hd strong').innerText=d.org;
+  document.querySelector('.hd small').innerText=d.sub;
+  document.querySelector('.hero h2').innerText=d.hero;
+  document.querySelector('.ybtn').innerText=d.btn;
+  document.querySelectorAll('.pill').forEach(function(el,idx){if(d.p[idx])el.innerText=d.p[idx];});
+  document.querySelectorAll('table th').forEach(function(th){
+    if(['ወ','M','Dh','ተባ','Lab','Att','Gon','Ade'].indexOf(th.innerText)>-1)th.innerText=d.m;
+    if(['ሴ','F','Du','ኣን','Dhed','Say','Mey','Mac','Men'].indexOf(th.innerText)>-1)th.innerText=d.f;
+    if(['ድ','T','Id','ድምር','Wad','Sitt','Xaph','Dmm'].indexOf(th.innerText)>-1)th.innerText=d.t;
+    if(th.innerText.indexOf('%')>-1 && th.innerText!=='%')th.innerText=d.perf;
+  });
+  ['pTot','s_Tot'].forEach(function(id){var r=document.getElementById(id);if(r&&r.firstChild)r.firstChild.innerText=d.tot;});
+  var ch=document.querySelector('.wrap:nth-of-type(2) h4');if(ch)ch.innerText=d.chat;
+  var pb=document.querySelector('button[onclick="postPublicMsg()"]');if(pb)pb.innerText=d.post;
+}
+
 renderSch();initPlan();renderPublicFeed();
+var savedL=localStorage.getItem('Kamashi_Lang');
+if(savedL){document.getElementById('langSel').value=savedL;changeLang(savedL);}
 </script>
 </body>
 </html>
